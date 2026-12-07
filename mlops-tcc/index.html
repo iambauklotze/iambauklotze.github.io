@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ship Queue Forecast — MLOps with AIS data (capstone)</title>
+<meta name="description" content="Capstone project: a production MLOps system that forecasts the queue of anchored ships at the ports of Santos and Rio de Janeiro 12 hours ahead, from live AIS data, with delayed-label monitoring, calibrated drift and retraining.">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #fbf8f3; --surface: #fffdf9; --ink: #3c4250; --muted: #646c79; --line: #e4ddd2; --grid: #ece6db;
+    --blue: #257de0; --blue-ink: #1b64be; --orange: #f47230; --orange-ink: #b4521c;
+    --blue-soft: #dce9f6; --green-soft: #d6eddf; --peach-soft: #fbe3d4; --sand-soft: #f3ede2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.6;
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--blue-ink); }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1rem; }
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; font-size: .92rem; }
+  .top a { text-decoration: none; }
+  .lang, .seg button { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 2rem;
+          padding: .3rem .8rem; font: inherit; cursor: pointer; }
+  header.hero { text-align: center; padding: 2rem 0 1rem; }
+  .eyebrow { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--orange-ink); font-weight: 600; }
+  h1 { font-weight: 700; color: var(--ink); font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; margin: .5rem 0 .6rem; }
+  h1 span { color: var(--blue); }
+  .tagline { font-size: 1.1rem; color: var(--muted); max-width: 44rem; margin: 0 auto; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+  .chips li { background: var(--surface); border: 1px solid var(--line); border-radius: 2rem; padding: .2rem .75rem; font-size: .85rem; }
+  .note { margin: 1.5rem auto 0; max-width: 44rem; font-size: .85rem; color: var(--muted); background: var(--blue-soft);
+          border-radius: .75rem; padding: .6rem .9rem; text-align: center; }
+  section { padding: 2.75rem 0 0; }
+  h2 { font-size: 1.35rem; margin: 0 0 .25rem; }
+  .lead { color: var(--muted); margin: 0 0 1.25rem; max-width: 50rem; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; padding: 1.1rem 1.2rem 1rem;
+           box-shadow: 0 18px 40px -28px rgb(31 59 92 / .35); }
+  .controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: .5rem; }
+  .seg { display: inline-flex; gap: .35rem; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  .legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .85rem; color: var(--ink); margin: 0; padding: 0; list-style: none; }
+  .legend li { display: inline-flex; align-items: center; gap: .4rem; }
+  .legend svg { width: 26px; height: 10px; }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; height: auto; }
+  .tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: .6rem;
+         padding: .45rem .65rem; font-size: .8rem; line-height: 1.45; box-shadow: 0 8px 24px -12px rgb(31 59 92 / .45);
+         white-space: nowrap; display: none; }
+  .tip b { font-weight: 600; }
+  .tip .sw { display: inline-block; width: 10px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: .35rem; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .9rem; margin-top: 1rem; }
+  .stat { background: var(--sand-soft); border-radius: .8rem; padding: .7rem .9rem; }
+  .stat .v { font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+  .stat .k { font-size: .82rem; color: var(--muted); }
+  .callout { margin-top: 1rem; background: var(--peach-soft); border-radius: .8rem; padding: .75rem 1rem; font-size: .95rem; }
+  details { margin-top: .9rem; font-size: .88rem; }
+  summary { cursor: pointer; color: var(--blue-ink); }
+  .tbl { max-height: 18rem; overflow: auto; margin-top: .5rem; border: 1px solid var(--line); border-radius: .6rem; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: .3rem .6rem; border-bottom: 1px solid var(--grid); }
+  th:first-child, td:first-child { text-align: left; }
+  th { position: sticky; top: 0; background: var(--surface); color: var(--muted); font-weight: 600; }
+  .fine { font-size: .82rem; color: var(--muted); margin-top: .6rem; }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .feature { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; padding: 1rem 1.1rem; }
+  .feature h3 { font-size: 1rem; margin: 0 0 .3rem; }
+  .feature p { margin: 0; font-size: .92rem; color: var(--muted); }
+  .feature:nth-child(3n+1) { background: linear-gradient(var(--blue-soft), var(--surface) 60%); }
+  .feature:nth-child(3n+2) { background: linear-gradient(var(--green-soft), var(--surface) 60%); }
+  .feature:nth-child(3n) { background: linear-gradient(var(--peach-soft), var(--surface) 60%); }
+  .shot { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; overflow: hidden;
+          box-shadow: 0 18px 40px -28px rgb(31 59 92 / .35); }
+  .shot img { display: block; width: 100%; height: auto; }
+  figure { margin: 0; }
+  figcaption { font-size: .88rem; color: var(--muted); margin-top: .5rem; }
+  .grid-2 { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem; align-items: start; }
+  .endpoints { list-style: none; margin: 0; padding: 0; }
+  .endpoints li { padding: .5rem 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
+  .endpoints code { background: var(--sand-soft); border-radius: .35rem; padding: .05rem .4rem; font-size: .85rem; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 3rem 0 2rem; }
+  @media (max-width: 800px) {
+    .grid-2, .features { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top">
+    <a href="../" data-i18n="back">← Portfolio</a>
+    <button class="lang" type="button" id="langBtn" aria-label="Switch language">PT</button>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow" data-i18n="eyebrow">Capstone · Machine Learning in Production (UFSCar)</div>
+    <h1 data-i18n-html="title">How many ships will be <span>waiting at anchor</span> in 12 hours?</h1>
+    <p class="tagline" data-i18n="tagline">An end-to-end MLOps system for the ports of Santos and Rio de Janeiro: live AIS ship positions in, an hourly 12-hour forecast of the anchorage queue out — monitored against reality, hour after hour.</p>
+    <ul class="chips">
+      <li>Python</li><li>Polars</li><li>Shapely</li><li>scikit-learn</li><li>MLflow</li><li>FastAPI</li>
+      <li>Docker</li><li>GitHub Actions</li><li>gitleaks · Trivy</li><li>AWS Lightsail</li>
+    </ul>
+    <p class="note" data-i18n="note">The API runs privately on the server (SSH tunnel only), so this page shows a snapshot of real production data, aggregated per port: queue counts only, no individual vessel positions. Data source: AISStream.</p>
+  </header>
+
+  <section>
+    <h2 data-i18n="demo_t">Forecast vs. reality</h2>
+    <p class="lead" data-i18n="demo_d">Each hour the job predicts the anchorage queue 12 hours ahead. Twelve hours later the real queue arrives as the label, and the forecast is scored against the simplest baseline: “the queue will be the same as now” (persistence).</p>
+    <div class="panel">
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Port">
+          <button type="button" data-port="rio" aria-pressed="true">Rio de Janeiro</button>
+          <button type="button" data-port="santos" aria-pressed="false">Santos</button>
+        </div>
+        <ul class="legend" id="legend"></ul>
+      </div>
+      <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+      <div class="stats" id="stats"></div>
+      <div class="callout" id="callout"></div>
+      <details>
+        <summary data-i18n="table_s">Show the data as a table</summary>
+        <div class="tbl" id="tbl"></div>
+      </details>
+      <p class="fine" id="fine"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="how_t">What runs in production</h2>
+    <p class="lead" data-i18n="how_d">Most of the work is not the model: it is collecting, checking, serving and watching it.</p>
+    <div class="features">
+      <div class="feature"><h3 data-i18n="f1_t">24/7 AIS collector</h3><p data-i18n="f1_d">A Docker WebSocket client running since 7 Nov 2026, with automatic reconnection. Raw data is written hourly as gzip JSONL with SHA-256 checksums and never overwritten.</p></div>
+      <div class="feature"><h3 data-i18n="f2_t">From positions to a queue</h3><p data-i18n="f2_d">Validated anchorage and berth polygons turn ship positions into an hourly count of cargo ships and tankers waiting at anchor, per port.</p></div>
+      <div class="feature"><h3 data-i18n="f3_t">Walk-forward training</h3><p data-i18n="f3_d">Four models against two baselines, trained on the past and tested on the following week, as in production. One champion per port, tracked in MLflow.</p></div>
+      <div class="feature"><h3 data-i18n="f4_t">Delayed-label monitoring</h3><p data-i18n="f4_d">Every forecast is logged and scored when its label arrives 12 hours later: MAE, MASE, RMSE and bias against persistence and a seasonal baseline.</p></div>
+      <div class="feature"><h3 data-i18n="f5_t">Calibrated drift and anomalies</h3><p data-i18n="f5_d">PSI thresholds calibrated on the training data itself, plus a robust z-score that flags unusual flows of ships.</p></div>
+      <div class="feature"><h3 data-i18n="f6_t">Champion vs. challenger</h3><p data-i18n="f6_d">Drift or a losing champion triggers retraining. A new model replaces the current one only if it wins on the same data. Train/serve parity is tested.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="arch_t">Architecture</h2>
+    <p class="lead" data-i18n="arch_d">The collector, the hourly job and the API run alone on a 1 GB server; training and retraining run on a notebook. Each component has one responsibility, so the API went live without restarting the collector.</p>
+    <figure>
+      <a class="shot" href="images/architecture.webp"><img src="images/architecture.webp" width="1920" height="1080" loading="lazy" alt="Architecture diagram: AISStream source, collector and raw layer, hourly job, monitoring and FastAPI on the AWS server; treated layer, Plan B target, walk-forward training and MLflow on the notebook"></a>
+      <figcaption data-i18n="cap_arch">From the AIS signal to a monitored forecast (diagram labels in Portuguese).</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="grid-2">
+      <div>
+        <h2 data-i18n="mon_t">The monitoring report</h2>
+        <p class="lead" data-i18n="mon_d">Served by the API and refreshed every hour. The screenshot is the real report at the time of the snapshot: it is the report that raised the retraining recommendation.</p>
+        <h2 style="margin-top:1.5rem" data-i18n="api_t">API endpoints</h2>
+        <ul class="endpoints">
+          <li><code>GET /predictions/latest</code> <span data-i18n="e1">queue forecast for t + 12 h, per port</span></li>
+          <li><code>GET /predictions</code> <span data-i18n="e2">the prediction log</span></li>
+          <li><code>GET /monitoring</code> · <code>/monitoring/report</code> <span data-i18n="e3">delayed-label performance, drift, data quality</span></li>
+          <li><code>GET /anomalies</code> <span data-i18n="e4">unusual ship flows right now</span></li>
+          <li><code>GET /champion</code> · <code>/health</code> <span data-i18n="e5">current model, freshness of forecasts and collector</span></li>
+        </ul>
+        <h2 style="margin-top:1.5rem" data-i18n="sec_t">Security</h2>
+        <p class="lead" data-i18n="sec_d">The API listens only on localhost; non-root containers; secrets kept out of code and images; gitleaks on every commit and on the full history; Trivy scans the repository and the image on every push.</p>
+      </div>
+      <figure>
+        <a class="shot" href="images/monitoring-report.webp"><img src="images/monitoring-report.webp" width="1060" height="1460" loading="lazy" alt="Monitoring report: retraining recommended, flow anomalies, real performance with delayed labels, input drift and prediction drift tables"></a>
+        <figcaption data-i18n="cap_rep">The real monitoring report (in Portuguese).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <footer>
+    <a href="https://github.com/iambauklotze/mlops-tcc" data-i18n="code">Source code on GitHub</a> ·
+    <span data-i18n="authors">Luiz Eduardo and Aliclei · MIT license</span> ·
+    <a href="../" data-i18n="back">← Portfolio</a>
+  </footer>
+</div>
+<script>
+  // Aggregated snapshot of production (per-port hourly counts only). Built once from the API.
+  const SNAP = {"generated_at":"2026-12-07T20:00:00+00:00","ports":{"rio":{"kind":"forest","series":[{"t":"2026-12-06T03:00Z","obs":21,"model":null,"pers":null},{"t":"2026-12-06T04:00Z","obs":22,"model":null,"pers":null},{"t":"2026-12-06T05:00Z","obs":23,"model":null,"pers":null},{"t":"2026-12-06T06:00Z","obs":23,"model":null,"pers":null},{"t":"2026-12-06T07:00Z","obs":23,"model":null,"pers":null},{"t":"2026-12-06T08:00Z","obs":22,"model":null,"pers":null},{"t":"2026-12-06T09:00Z","obs":22,"model":null,"pers":null},{"t":"2026-12-06T10:00Z","obs":22,"model":null,"pers":null},{"t":"2026-12-06T11:00Z","obs":20,"model":null,"pers":null},{"t":"2026-12-06T12:00Z","obs":22,"model":null,"pers":null},{"t":"2026-12-06T13:00Z","obs":22,"model":null,"pers":null},{"t":"2026-12-06T14:00Z","obs":22,"model":null,"pers":null},{"t":"2026-12-06T15:00Z","obs":22,"model":19.25,"pers":21},{"t":"2026-12-06T16:00Z","obs":22,"model":19.68,"pers":22},{"t":"2026-12-06T17:00Z","obs":22,"model":19.81,"pers":23},{"t":"2026-12-06T18:00Z","obs":21,"model":19.64,"pers":23},{"t":"2026-12-06T19:00Z","obs":23,"model":19.56,"pers":23},{"t":"2026-12-06T20:00Z","obs":24,"model":18.78,"pers":22},{"t":"2026-12-06T21:00Z","obs":24,"model":19.94,"pers":22},{"t":"2026-12-06T22:00Z","obs":23,"model":19.64,"pers":22},{"t":"2026-12-06T23:00Z","obs":25,"model":18.1,"pers":20},{"t":"2026-12-07T00:00Z","obs":24,"model":22.06,"pers":22},{"t":"2026-12-07T01:00Z","obs":24,"model":21.35,"pers":22},{"t":"2026-12-07T02:00Z","obs":26,"model":22.33,"pers":22},{"t":"2026-12-07T03:00Z","obs":25,"model":22.0,"pers":22},{"t":"2026-12-07T04:00Z","obs":25,"model":22.46,"pers":22},{"t":"2026-12-07T05:00Z","obs":25,"model":22.66,"pers":22},{"t":"2026-12-07T06:00Z","obs":24,"model":21.63,"pers":21},{"t":"2026-12-07T07:00Z","obs":24,"model":23.65,"pers":23},{"t":"2026-12-07T08:00Z","obs":24,"model":23.68,"pers":24},{"t":"2026-12-07T09:00Z","obs":25,"model":23.06,"pers":24},{"t":"2026-12-07T10:00Z","obs":25,"model":22.56,"pers":23},{"t":"2026-12-07T11:00Z","obs":27,"model":24.44,"pers":25},{"t":"2026-12-07T12:00Z","obs":27,"model":22.44,"pers":24},{"t":"2026-12-07T13:00Z","obs":27,"model":22.72,"pers":24},{"t":"2026-12-07T14:00Z","obs":28,"model":25.09,"pers":26},{"t":"2026-12-07T15:00Z","obs":26,"model":24.0,"pers":25},{"t":"2026-12-07T16:00Z","obs":24,"model":24.15,"pers":25},{"t":"2026-12-07T17:00Z","obs":24,"model":24.27,"pers":25},{"t":"2026-12-07T18:00Z","obs":24,"model":23.34,"pers":24},{"t":"2026-12-07T19:00Z","obs":26,"model":22.97,"pers":24},{"t":"2026-12-07T20:00Z","obs":26,"model":22.89,"pers":24},{"t":"2026-12-07T21:00Z","obs":null,"model":23.66,"pers":25},{"t":"2026-12-07T22:00Z","obs":null,"model":23.53,"pers":25},{"t":"2026-12-07T23:00Z","obs":null,"model":24.93,"pers":27},{"t":"2026-12-08T00:00Z","obs":null,"model":24.15,"pers":27},{"t":"2026-12-08T01:00Z","obs":null,"model":24.07,"pers":27},{"t":"2026-12-08T02:00Z","obs":null,"model":24.92,"pers":28},{"t":"2026-12-08T03:00Z","obs":null,"model":22.91,"pers":26},{"t":"2026-12-08T04:00Z","obs":null,"model":20.92,"pers":24},{"t":"2026-12-08T05:00Z","obs":null,"model":21.29,"pers":24},{"t":"2026-12-08T06:00Z","obs":null,"model":21.27,"pers":24},{"t":"2026-12-08T07:00Z","obs":null,"model":23.31,"pers":26},{"t":"2026-12-08T08:00Z","obs":null,"model":23.39,"pers":26}],"official_72h":{"n":30,"mae_champion":2.623,"mae_persistence":1.833,"mae_seasonal":4.933,"bias":-2.595},"walk_forward":{"champion":2.671,"persistence":2.794}},"santos":{"kind":"linear","series":[{"t":"2026-12-06T03:00Z","obs":25,"model":null,"pers":null},{"t":"2026-12-06T04:00Z","obs":29,"model":null,"pers":null},{"t":"2026-12-06T05:00Z","obs":32,"model":null,"pers":null},{"t":"2026-12-06T06:00Z","obs":32,"model":null,"pers":null},{"t":"2026-12-06T07:00Z","obs":33,"model":null,"pers":null},{"t":"2026-12-06T08:00Z","obs":34,"model":null,"pers":null},{"t":"2026-12-06T09:00Z","obs":32,"model":null,"pers":null},{"t":"2026-12-06T10:00Z","obs":31,"model":null,"pers":null},{"t":"2026-12-06T11:00Z","obs":31,"model":null,"pers":null},{"t":"2026-12-06T12:00Z","obs":30,"model":null,"pers":null},{"t":"2026-12-06T13:00Z","obs":29,"model":null,"pers":null},{"t":"2026-12-06T14:00Z","obs":29,"model":null,"pers":null},{"t":"2026-12-06T15:00Z","obs":29,"model":25.1,"pers":25},{"t":"2026-12-06T16:00Z","obs":29,"model":27.84,"pers":29},{"t":"2026-12-06T17:00Z","obs":28,"model":28.61,"pers":32},{"t":"2026-12-06T18:00Z","obs":28,"model":28.85,"pers":32},{"t":"2026-12-06T19:00Z","obs":29,"model":29.13,"pers":33},{"t":"2026-12-06T20:00Z","obs":27,"model":29.5,"pers":34},{"t":"2026-12-06T21:00Z","obs":29,"model":28.53,"pers":32},{"t":"2026-12-06T22:00Z","obs":29,"model":27.34,"pers":31},{"t":"2026-12-06T23:00Z","obs":31,"model":26.48,"pers":31},{"t":"2026-12-07T00:00Z","obs":30,"model":27.63,"pers":30},{"t":"2026-12-07T01:00Z","obs":28,"model":26.86,"pers":29},{"t":"2026-12-07T02:00Z","obs":27,"model":26.84,"pers":29},{"t":"2026-12-07T03:00Z","obs":26,"model":26.74,"pers":29},{"t":"2026-12-07T04:00Z","obs":29,"model":26.74,"pers":29},{"t":"2026-12-07T05:00Z","obs":29,"model":26.41,"pers":28},{"t":"2026-12-07T06:00Z","obs":30,"model":26.91,"pers":28},{"t":"2026-12-07T07:00Z","obs":29,"model":27.9,"pers":29},{"t":"2026-12-07T08:00Z","obs":28,"model":26.98,"pers":27},{"t":"2026-12-07T09:00Z","obs":28,"model":28.29,"pers":29},{"t":"2026-12-07T10:00Z","obs":32,"model":27.78,"pers":29},{"t":"2026-12-07T11:00Z","obs":30,"model":29.03,"pers":31},{"t":"2026-12-07T12:00Z","obs":30,"model":27.84,"pers":30},{"t":"2026-12-07T13:00Z","obs":32,"model":26.58,"pers":28},{"t":"2026-12-07T14:00Z","obs":31,"model":26.19,"pers":27},{"t":"2026-12-07T15:00Z","obs":31,"model":25.56,"pers":26},{"t":"2026-12-07T16:00Z","obs":30,"model":26.68,"pers":29},{"t":"2026-12-07T17:00Z","obs":30,"model":25.75,"pers":29},{"t":"2026-12-07T18:00Z","obs":29,"model":25.58,"pers":30},{"t":"2026-12-07T19:00Z","obs":28,"model":24.9,"pers":29},{"t":"2026-12-07T20:00Z","obs":28,"model":24.64,"pers":28},{"t":"2026-12-07T21:00Z","obs":null,"model":25.31,"pers":28},{"t":"2026-12-07T22:00Z","obs":null,"model":28.23,"pers":32},{"t":"2026-12-07T23:00Z","obs":null,"model":26.4,"pers":30},{"t":"2026-12-08T00:00Z","obs":null,"model":29.09,"pers":30},{"t":"2026-12-08T01:00Z","obs":null,"model":29.24,"pers":32},{"t":"2026-12-08T02:00Z","obs":null,"model":27.59,"pers":31},{"t":"2026-12-08T03:00Z","obs":null,"model":28.18,"pers":31},{"t":"2026-12-08T04:00Z","obs":null,"model":28.66,"pers":30},{"t":"2026-12-08T05:00Z","obs":null,"model":28.46,"pers":30},{"t":"2026-12-08T06:00Z","obs":null,"model":28.57,"pers":29},{"t":"2026-12-08T07:00Z","obs":null,"model":27.76,"pers":28},{"t":"2026-12-08T08:00Z","obs":null,"model":28.68,"pers":28}],"official_72h":{"n":30,"mae_champion":2.362,"mae_persistence":1.833,"mae_seasonal":2.367,"bias":-2.193},"walk_forward":{"champion":3.507,"persistence":3.558}}},"retrain_reasons":["rio: campeão pior que o melhor baseline nas últimas 72 h (2.62 contra 1.83)","santos: campeão pior que o melhor baseline nas últimas 72 h (2.36 contra 1.83)","rio: PSI de berthed = 4.73 (limiar calibrado 4.47)","rio: PSI de arrivals_24h = 3.80 (limiar calibrado 2.57)"],"data_quality":{"disconnects_24h":0,"max_gap_s_24h":0.0,"volume_ratio":0.98,"level":"ok"},"collector_heartbeat_age_s":10.4};
+
+  const pt = {
+    back: "← Portfólio",
+    eyebrow: "TCC · Machine Learning in Production (UFSCar)",
+    title: 'Quantos navios estarão <span>esperando no fundeio</span> daqui a 12 horas?',
+    tagline: "Um sistema de MLOps de ponta a ponta para os portos de Santos e do Rio de Janeiro: entram as posições AIS dos navios ao vivo, sai a cada hora a previsão da fila do fundeio para daqui a 12 horas — monitorada contra a realidade, hora após hora.",
+    note: "A API roda de forma privada no servidor (só por túnel SSH), então esta página mostra um retrato dos dados reais de produção, agregados por porto: só a contagem da fila, sem posições de navios individuais. Fonte dos dados: AISStream.",
+    demo_t: "Previsão × realidade",
+    demo_d: "A cada hora o job prevê a fila do fundeio para daqui a 12 horas. Doze horas depois a fila real chega como rótulo, e a previsão é comparada com o baseline mais simples: “a fila será igual à de agora” (persistência).",
+    table_s: "Ver os dados em tabela",
+    how_t: "O que roda em produção",
+    how_d: "A maior parte do trabalho não é o modelo: é coletar, checar, servir e vigiar.",
+    f1_t: "Coletor AIS 24/7",
+    f1_d: "Um cliente WebSocket em Docker rodando desde 07/11/2026, com reconexão automática. O dado bruto é gravado por hora em JSONL gzip com SHA-256, sem nunca sobrescrever.",
+    f2_t: "De posições a uma fila",
+    f2_d: "Polígonos validados de fundeio e de cais transformam as posições em uma contagem horária de navios de carga e tanque esperando no fundeio, por porto.",
+    f3_t: "Treino walk-forward",
+    f3_d: "Quatro modelos contra dois baselines, treinados no passado e testados na semana seguinte, como em produção. Um campeão por porto, registrado no MLflow.",
+    f4_t: "Monitoramento com rótulo atrasado",
+    f4_d: "Toda previsão fica registrada e é avaliada quando o rótulo chega, 12 horas depois: MAE, MASE, RMSE e viés contra a persistência e um baseline sazonal.",
+    f5_t: "Drift calibrado e anomalias",
+    f5_d: "Limiares de PSI calibrados no próprio treino, e um z-score robusto que sinaliza fluxos incomuns de navios.",
+    f6_t: "Campeão × desafiante",
+    f6_d: "Drift ou um campeão perdendo disparam o retreino. Um modelo novo só substitui o atual se vencer nos mesmos dados. A paridade entre treino e produção é testada.",
+    arch_t: "Arquitetura",
+    arch_d: "O coletor, o job horário e a API rodam sozinhos num servidor de 1 GB; treino e retreino rodam no notebook. Cada componente tem uma responsabilidade, por isso a API entrou no ar sem reiniciar o coletor.",
+    cap_arch: "Do sinal AIS à previsão monitorada.",
+    mon_t: "O relatório de monitoramento",
+    mon_d: "Servido pela API e atualizado a cada hora. A captura é o relatório real no momento do retrato: foi ele que recomendou o retreino.",
+    api_t: "Endpoints da API",
+    e1: "previsão da fila em t + 12 h, por porto",
+    e2: "o log de previsões",
+    e3: "desempenho com rótulo atrasado, drift e qualidade do dado",
+    e4: "fluxos incomuns de navios agora",
+    e5: "modelo atual e frescor das previsões e do coletor",
+    sec_t: "Segurança",
+    sec_d: "A API só escuta em localhost; containers sem root; segredos fora do código e das imagens; gitleaks em todo commit e no histórico inteiro; Trivy varre o repositório e a imagem a cada push.",
+    cap_rep: "O relatório real de monitoramento.",
+    code: "Código no GitHub",
+    authors: "Luiz Eduardo e Aliclei · licença MIT",
+  };
+  const D = {
+    en: {
+      obs: "Real queue", model: "Model forecast", pers: "Persistence", now: "snapshot", future: "not labeled yet",
+      ships: "ships", err: "error",
+      s_model: "Model MAE (72 h)", s_pers: "Persistence MAE (72 h)", s_n: "scored hours", s_bias: "model bias (ships)",
+      kinds: { forest: "random forest", linear: "linear regression" },
+      call_lose: (p, m, b, wf, wp) => `<b>Honest result:</b> in production the ${p} champion is <b>losing to persistence</b> (MAE ${m} vs. ${b} ships) and consistently under-forecasts the queue. In walk-forward testing it had won (${wf} vs. ${wp}). Catching exactly this is what the monitoring is for: the retraining trigger fired, and a challenger will only replace the champion if it wins on the same data.`,
+      call_win: (p, m, b) => `In production the ${p} champion beats persistence (MAE ${m} vs. ${b} ships).`,
+      fine: (t, n) => `Snapshot of ${t} UTC. Official metrics come from the monitoring endpoint (last 72 h, ${n} labeled forecasts per port). The chart's real queue is the count logged by the hourly job at that hour; for Santos it can differ slightly from the recounted label used by the official metrics. Times in UTC.`,
+      th: ["Hour (UTC)", "Real", "Model", "Persistence"],
+    },
+    pt: {
+      obs: "Fila real", model: "Previsão do modelo", pers: "Persistência", now: "retrato", future: "ainda sem rótulo",
+      ships: "navios", err: "erro",
+      s_model: "MAE do modelo (72 h)", s_pers: "MAE da persistência (72 h)", s_n: "horas avaliadas", s_bias: "viés do modelo (navios)",
+      kinds: { forest: "random forest", linear: "regressão linear" },
+      call_lose: (p, m, b, wf, wp) => `<b>Resultado honesto:</b> em produção o campeão de ${p} está <b>perdendo para a persistência</b> (MAE ${m} contra ${b} navios) e subestima a fila de forma consistente. No teste walk-forward ele tinha vencido (${wf} contra ${wp}). Pegar exatamente isso é o papel do monitoramento: o gatilho de retreino disparou, e um desafiante só substitui o campeão se vencer nos mesmos dados.`,
+      call_win: (p, m, b) => `Em produção o campeão de ${p} vence a persistência (MAE ${m} contra ${b} navios).`,
+      fine: (t, n) => `Retrato de ${t} UTC. As métricas oficiais vêm do endpoint de monitoramento (últimas 72 h, ${n} previsões com rótulo por porto). A fila real do gráfico é a contagem registrada pelo job naquela hora; em Santos ela pode diferir um pouco do rótulo recontado usado nas métricas oficiais. Horários em UTC.`,
+      th: ["Hora (UTC)", "Real", "Modelo", "Persistência"],
+    },
+  };
+  const PORT_NAME = { en: { rio: "Rio de Janeiro", santos: "Santos" }, pt: { rio: "Rio de Janeiro", santos: "Santos" } };
+  const COLORS = { obs: "#3c4250", model: "#257de0", pers: "#f47230" };
+  const DASH = { obs: "", model: "", pers: "6 5" };
+
+  const en = {};
+  document.querySelectorAll('[data-i18n]').forEach(el => { en[el.dataset.i18n] = el.textContent; });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { en[el.dataset.i18nHtml] = el.innerHTML; });
+  let lang = 'en', port = 'rio';
+  try { lang = localStorage.getItem('tcc-lang') || 'en'; } catch (e) {}
+  const qs = new URLSearchParams(location.search);
+  if (['en', 'pt'].includes(qs.get('lang'))) lang = qs.get('lang');
+  if (['rio', 'santos'].includes(qs.get('port'))) port = qs.get('port');
+
+  const fmt = (v, d = 1) => v == null ? '—' : (lang === 'pt' ? v.toFixed(d).replace('.', ',') : v.toFixed(d));
+  const hourLabel = t => `${t.slice(8, 10)}/${t.slice(5, 7)} ${t.slice(11, 16)}`;
+
+  function renderChart() {
+    const d = D[lang], P = SNAP.ports[port], S = P.series;
+    const W = 960, H = 340, m = { l: 44, r: 128, t: 16, b: 34 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const vals = S.flatMap(s => [s.obs, s.model, s.pers]).filter(v => v != null);
+    const lo = Math.floor(Math.min(...vals) - 1), hi = Math.ceil(Math.max(...vals) + 1);
+    const x = i => m.l + (i / (S.length - 1)) * iw;
+    const y = v => m.t + (1 - (v - lo) / (hi - lo)) * ih;
+    const snapT = SNAP.generated_at.slice(0, 16) + 'Z';
+    const nowI = S.findIndex(s => s.t === snapT);
+    let g = '';
+    // future (not yet labeled) band
+    if (nowI >= 0) {
+      g += `<rect x="${x(nowI)}" y="${m.t}" width="${x(S.length - 1) - x(nowI)}" height="${ih}" fill="#f3ede2"/>`;
+      g += `<text x="${x(nowI) + 6}" y="${m.t + 14}" font-size="12" fill="#646c79">${d.future} →</text>`;
+    }
+    // grid + y labels
+    const step = (hi - lo) > 12 ? 4 : 2;
+    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
+      g += `<line x1="${m.l}" x2="${m.l + iw}" y1="${y(v)}" y2="${y(v)}" stroke="#ece6db" stroke-width="1"/>`;
+      g += `<text x="${m.l - 8}" y="${y(v) + 4}" font-size="12" fill="#646c79" text-anchor="end">${v}</text>`;
+    }
+    // x labels at 00:00 and 12:00
+    S.forEach((s, i) => {
+      const hh = s.t.slice(11, 13);
+      if (hh === '00' || hh === '12') {
+        g += `<line x1="${x(i)}" x2="${x(i)}" y1="${m.t + ih}" y2="${m.t + ih + 4}" stroke="#b9b1a4"/>`;
+        g += `<text x="${x(i)}" y="${m.t + ih + 20}" font-size="12" fill="#646c79" text-anchor="middle">${hourLabel(s.t)}</text>`;
+      }
+    });
+    g += `<line x1="${m.l}" x2="${m.l + iw}" y1="${m.t + ih}" y2="${m.t + ih}" stroke="#b9b1a4"/>`;
+    // lines
+    const ends = [];
+    for (const k of ['pers', 'model', 'obs']) {
+      let path = '', pen = false, last = null;
+      S.forEach((s, i) => {
+        if (s[k] == null) { pen = false; return; }
+        path += `${pen ? 'L' : 'M'}${x(i).toFixed(1)},${y(s[k]).toFixed(1)}`; pen = true; last = i;
+      });
+      g += `<path d="${path}" fill="none" stroke="${COLORS[k]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" ${DASH[k] ? `stroke-dasharray="${DASH[k]}"` : ''}/>`;
+      if (last === S.length - 1) ends.push({ k, x: x(last), y: y(S[last][k]) });
+    }
+    // direct labels at line ends, nudged apart
+    ends.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
+    ends.forEach(e => {
+      g += `<circle cx="${e.x}" cy="${e.y}" r="4" fill="${COLORS[e.k]}" stroke="#fffdf9" stroke-width="2"/>`;
+      g += `<text x="${e.x + 9}" y="${e.y + 4}" font-size="12" fill="#3c4250">${d[e.k]}</text>`;
+    });
+    g += `<g id="hover" style="display:none"><line id="hx" y1="${m.t}" y2="${m.t + ih}" stroke="#646c79" stroke-width="1"/><g id="hdots"></g></g>`;
+    g += `<rect id="hit" x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent"/>`;
+    const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${d.obs}, ${d.model}, ${d.pers}: ${PORT_NAME[lang][port]}">${g}</svg>`;
+    const box = document.getElementById('chart');
+    box.querySelector('svg')?.remove();
+    box.insertAdjacentHTML('afterbegin', svg);
+    const el = box.querySelector('svg'), hit = el.querySelector('#hit'), hov = el.querySelector('#hover'), tip = document.getElementById('tip');
+    const move = ev => {
+      const r = el.getBoundingClientRect(), sx = (ev.clientX - r.left) * W / r.width;
+      const i = Math.max(0, Math.min(S.length - 1, Math.round((sx - m.l) / iw * (S.length - 1))));
+      const s = S[i];
+      hov.style.display = '';
+      el.querySelector('#hx').setAttribute('x1', x(i)); el.querySelector('#hx').setAttribute('x2', x(i));
+      el.querySelector('#hdots').innerHTML = ['obs', 'model', 'pers'].filter(k => s[k] != null)
+        .map(k => `<circle cx="${x(i)}" cy="${y(s[k])}" r="4.5" fill="${COLORS[k]}" stroke="#fffdf9" stroke-width="2"/>`).join('');
+      let h = `<b>${hourLabel(s.t)} UTC</b><br>`;
+      for (const k of ['obs', 'model', 'pers']) {
+        if (s[k] == null) continue;
+        const e = (k !== 'obs' && s.obs != null) ? ` <span style="color:#646c79">(${d.err} ${s[k] - s.obs > 0 ? '+' : ''}${fmt(s[k] - s.obs)})</span>` : '';
+        h += `<span class="sw" style="background:${COLORS[k]}"></span>${d[k]}: <b>${fmt(s[k], k === 'model' ? 1 : 0)}</b>${e}<br>`;
+      }
+      tip.innerHTML = h; tip.style.display = 'block';
+      const px = x(i) * r.width / W, left = px + 14 + tip.offsetWidth > r.width ? px - tip.offsetWidth - 14 : px + 14;
+      tip.style.left = left + 'px'; tip.style.top = '12px';
+    };
+    hit.addEventListener('mousemove', move);
+    hit.addEventListener('mouseleave', () => { hov.style.display = 'none'; tip.style.display = 'none'; });
+  }
+
+  function renderRest() {
+    const d = D[lang], P = SNAP.ports[port], o = P.official_72h, name = PORT_NAME[lang][port];
+    document.getElementById('legend').innerHTML = ['obs', 'model', 'pers'].map(k =>
+      `<li><svg viewBox="0 0 26 10" aria-hidden="true"><line x1="1" x2="25" y1="5" y2="5" stroke="${COLORS[k]}" stroke-width="2.5" stroke-linecap="round" ${DASH[k] ? 'stroke-dasharray="5 4"' : ''}/></svg>${d[k]}</li>`).join('');
+    document.getElementById('stats').innerHTML = [
+      [fmt(o.mae_champion, 2), `${d.s_model} · ${d.kinds[P.kind]}`],
+      [fmt(o.mae_persistence, 2), d.s_pers],
+      [String(o.n), d.s_n],
+      [(o.bias > 0 ? '+' : '') + fmt(o.bias, 2), d.s_bias],
+    ].map(([v, k]) => `<div class="stat"><div class="v">${v}</div><div class="k">${k}</div></div>`).join('');
+    document.getElementById('callout').innerHTML = o.mae_champion > o.mae_persistence
+      ? d.call_lose(name, fmt(o.mae_champion, 2), fmt(o.mae_persistence, 2), fmt(P.walk_forward.champion, 2), fmt(P.walk_forward.persistence, 2))
+      : d.call_win(name, fmt(o.mae_champion, 2), fmt(o.mae_persistence, 2));
+    document.getElementById('tbl').innerHTML = `<table><thead><tr>${d.th.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>` +
+      P.series.map(s => `<tr><td>${hourLabel(s.t)}</td><td>${fmt(s.obs, 0)}</td><td>${fmt(s.model, 2)}</td><td>${fmt(s.pers, 0)}</td></tr>`).join('') + '</tbody></table>';
+    const t = SNAP.generated_at;
+    document.getElementById('fine').textContent = d.fine(`${t.slice(8, 10)}/${t.slice(5, 7)}/${t.slice(0, 4)} ${t.slice(11, 16)}`, o.n);
+  }
+
+  function apply() {
+    const dict = lang === 'pt' ? pt : en;
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = dict[el.dataset.i18n]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = dict[el.dataset.i18nHtml]; });
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    document.getElementById('langBtn').textContent = lang === 'pt' ? 'EN' : 'PT';
+    renderChart(); renderRest();
+  }
+  document.getElementById('langBtn').addEventListener('click', () => {
+    lang = lang === 'pt' ? 'en' : 'pt';
+    try { localStorage.setItem('tcc-lang', lang); } catch (e) {}
+    apply();
+  });
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    port = b.dataset.port;
+    document.querySelectorAll('.seg button').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+    renderChart(); renderRest();
+  }));
+  document.querySelectorAll('.seg button').forEach(o => o.setAttribute('aria-pressed', String(o.dataset.port === port)));
+  apply();
+</script>
+</body>
+</html>
