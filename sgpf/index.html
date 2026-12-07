@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S.G.P.F — inventory and orders for a fruit pulp distributor</title>
+<meta name="description" content="An internal web system for a frozen fruit pulp distributor in Brazil: freezer inventory as a ledger, order picking with FEFO, approvals, finance and analytics. Plus the company's public landing page. Django, PostgreSQL, HTMX.">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #fffaf3; --surface: #ffffff; --ink: #2b2622; --muted: #6b6159; --line: #f0e4d6;
+    --orange: #ffb381; --orange-ink: #b23a0a; --orange-soft: #fff1e6; --leaf-soft: #eaf4e6; --sun-soft: #fdf3d6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.6;
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--orange-ink); }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1rem; }
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; font-size: .92rem; }
+  .top a { text-decoration: none; }
+  .lang { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 2rem;
+          padding: .3rem .8rem; font: inherit; cursor: pointer; }
+  header.hero { text-align: center; padding: 2rem 0 1.5rem; }
+  .mark { width: min(9rem, 40vw); height: auto; color: var(--orange-ink); opacity: .85; }
+  h1 { font-weight: 800; color: var(--orange-ink); font-size: clamp(2.2rem, 7vw, 3.4rem); letter-spacing: .02em; margin: .25rem 0 .25rem; }
+  .tagline { font-size: 1.1rem; color: var(--muted); max-width: 42rem; margin: 0 auto; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+  .chips li { background: var(--surface); border: 1px solid var(--line); border-radius: 2rem; padding: .2rem .75rem; font-size: .85rem; }
+  .note { margin: 1.5rem auto 0; max-width: 42rem; font-size: .85rem; color: var(--muted); background: var(--orange-soft);
+          border-radius: .75rem; padding: .6rem .9rem; text-align: center; }
+  section { padding: 2.5rem 0 0; }
+  h2 { font-size: 1.35rem; margin: 0 0 .25rem; }
+  .lead { color: var(--muted); margin: 0 0 1.25rem; }
+  .shot { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; overflow: hidden;
+          box-shadow: 0 18px 40px -28px rgb(120 50 10 / .35); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .tall { max-height: 46rem; overflow: hidden; position: relative; }
+  .tall::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5rem; background: linear-gradient(transparent, var(--surface)); }
+  figure { margin: 0; }
+  figcaption { font-size: .88rem; color: var(--muted); margin-top: .5rem; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; }
+  .stack { display: grid; gap: 1.25rem; }
+  .phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .phones .shot { border-radius: 1.5rem; }
+  .site { display: grid; grid-template-columns: 2fr 2fr 1fr; gap: 1rem; align-items: start; }
+  .site .phone { border-radius: 1.5rem; }
+  .cta { display: inline-block; margin-top: 1rem; padding: .55rem 1.1rem; border-radius: 2rem; background: var(--orange); color: var(--ink);
+         font-weight: 700; text-decoration: none; }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .feature { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; padding: 1rem 1.1rem; }
+  .feature h3 { font-size: 1rem; margin: 0 0 .3rem; }
+  .feature p { margin: 0; font-size: .92rem; color: var(--muted); }
+  .feature:nth-child(3n+1) { background: linear-gradient(var(--orange-soft), var(--surface) 60%); }
+  .feature:nth-child(3n+2) { background: linear-gradient(var(--leaf-soft), var(--surface) 60%); }
+  .feature:nth-child(3n) { background: linear-gradient(var(--sun-soft), var(--surface) 60%); }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 3rem 0 2rem; }
+  @media (max-width: 800px) {
+    .grid-2, .features, .site { grid-template-columns: 1fr; }
+    .phones { grid-template-columns: 1fr 1fr; }
+    .site .phone { max-width: 16rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top">
+    <a href="../" data-i18n="back">← Portfolio</a>
+    <button class="lang" type="button" id="langBtn" aria-label="Switch language">PT</button>
+  </nav>
+
+  <header class="hero">
+    <!-- Delivery mark from the company's landing page (own drawing). -->
+    <svg class="mark" viewBox="0 0 64 40" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke-width="3.6" opacity=".5" d="M2 13h7M0 20h8M2 27h6"/>
+        <circle cx="21" cy="33" r="4.4" stroke-width="4.2"/><circle cx="51" cy="33" r="4.4" stroke-width="4.2"/>
+        <path stroke-width="4.2" d="M45 29 48.4 15M45.6 14h7"/><path stroke-width="3.6" d="M45.6 26.4c3.2-1.4 7.2-.6 9.6 2.4"/>
+        <path stroke-width="5" d="M27 19 36.5 20.4l1.8 6"/><path stroke-width="7" d="M27.4 17 30.8 12"/><path stroke-width="4" d="M32 12.8 47 14.4"/>
+      </g>
+      <g fill="currentColor">
+        <circle cx="31.4" cy="4.8" r="4.4"/>
+        <path d="M11 30c0-6.5 4.8-10.2 11.8-10.2h10c2.2 0 3.8 1.6 3.8 3.8V26.6h11l-2 5.4H13c-1.2 0-2-.8-2-2Z"/>
+        <rect x="10.5" y="8.5" width="13.5" height="11.5" rx="2.2" opacity=".55"/>
+      </g>
+    </svg>
+    <h1>S.G.P.F</h1>
+    <p class="tagline" data-i18n="tagline">The internal system of Polpas Show Delivery - Vale do Aço, a frozen fruit pulp distributor in Brazil: freezer inventory, orders from WhatsApp, Instagram and the website, picking, deliveries, finance and analytics — in production since November 2026.</p>
+    <ul class="chips">
+      <li>Python</li><li>Django 5.2</li><li>PostgreSQL 16</li><li>HTMX</li><li>Django Admin</li>
+      <li>Gunicorn · Nginx</li><li>AWS Lightsail</li><li>Let's Encrypt</li><li>rclone (encrypted backups)</li>
+    </ul>
+    <p class="note" data-i18n="note">A real business system: the source code is private and the data belongs to the company and its customers. Every screenshot comes from a throwaway demo database with fictitious customers and orders.</p>
+  </header>
+
+  <section>
+    <h2 data-i18n="dash_t">The day's board</h2>
+    <p class="lead" data-i18n="dash_d">Each order is a card colored by what it needs next — new, picking, ready, out for delivery, or attention (delivered but unpaid). Delivery address, payment and items with picked/ordered counts are copied into the order at creation time.</p>
+    <figure><a class="shot" href="images/painel.webp"><img src="images/painel.webp" width="1280" height="1500" loading="lazy" alt="Dashboard with order cards colored by status"></a></figure>
+  </section>
+
+  <section>
+    <h2 data-i18n="mobile_t">Built for the people at the freezer</h2>
+    <p class="lead" data-i18n="mobile_d">Two operators in Ipatinga run the warehouse from their phones: simple screens, big buttons, no cost or profit in sight. Barcode scanning or manual mode — the packages don't carry barcodes yet.</p>
+    <div class="phones">
+      <figure><a class="shot" href="images/phone-painel.webp"><img src="images/phone-painel.webp" width="780" height="1688" loading="lazy" alt="Dashboard on the phone"></a><figcaption data-i18n="cap_board">Board on the phone.</figcaption></figure>
+      <figure><a class="shot" href="images/phone-novo-pedido.webp"><img src="images/phone-novo-pedido.webp" width="780" height="1688" loading="lazy" alt="Quick order form"></a><figcaption data-i18n="cap_order">Quick order: phone number finds the customer, ZIP code fills the address.</figcaption></figure>
+      <figure><a class="shot" href="images/phone-separacao.webp"><img src="images/phone-separacao.webp" width="780" height="1688" loading="lazy" alt="Picking checklist"></a><figcaption data-i18n="cap_pick">Picking checklist: scan or tap "Pick"; shortages are recorded.</figcaption></figure>
+      <figure><a class="shot" href="images/phone-estoque.webp"><img src="images/phone-estoque.webp" width="780" height="1688" loading="lazy" alt="Stock with a traffic light by minimum stock"></a><figcaption data-i18n="cap_stock">Stock traffic light by each flavor's minimum.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="ops_t">Inventory and history</h2>
+    <p class="lead" data-i18n="ops_d">Lots listed first-expiring-first (FEFO), and a read-only archive of finished orders the operators can search by code, name or phone.</p>
+    <div class="grid-2">
+      <figure><a class="shot tall" href="images/estoque.webp"><img src="images/estoque.webp" width="1280" height="1733" loading="lazy" alt="Stock table with lots and expiry dates"></a><figcaption data-i18n="cap_stock2">Balance per flavor and lots by expiry date.</figcaption></figure>
+      <figure><a class="shot tall" href="images/finalizados.webp"><img src="images/finalizados.webp" width="1280" height="1400" loading="lazy" alt="Finished orders grouped by day"></a><figcaption data-i18n="cap_done">Finished orders, grouped by day.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="mgmt_t">For the owner: finance and analytics</h2>
+    <p class="lead" data-i18n="mgmt_d">Only the manager sees money. Profit is not cash: factory consignment is paid as pulp sells, and the result counts the cost of what actually left the freezer, lot by lot.</p>
+    <div class="grid-2">
+      <figure><a class="shot tall" href="images/analises.webp"><img src="images/analises.webp" width="1280" height="3200" loading="lazy" alt="Analytics: revenue, orders, channels, flavors, customers and stock coverage"></a><figcaption data-i18n="cap_an">Analytics vs. the previous period: channels, weekdays, flavors with shortages, best and lapsed customers, days of stock left.</figcaption></figure>
+      <div class="stack">
+        <figure><a class="shot" href="images/financeiro.webp"><img src="images/financeiro.webp" width="1280" height="921" loading="lazy" alt="Finance summary: result vs. cash"></a><figcaption data-i18n="cap_fin">Result (profit) side by side with cash.</figcaption></figure>
+        <figure><a class="shot tall" href="images/precos.webp"><img src="images/precos.webp" width="1280" height="1582" loading="lazy" alt="Prices and margins table"></a><figcaption data-i18n="cap_price">Prices and margins: markup ⇄ selling price.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="site_t">And the public face: the landing page</h2>
+    <p class="lead" data-i18n="site_d">A static page served by Nginx, outside Django, so no system data can ever leak into it: hand-drawn watercolor fruits in SVG, a parallax watercolor of Ipatinga's Ipanema Park, WhatsApp ordering and a link preview made for sharing.</p>
+    <div class="site">
+      <figure><a class="shot" href="images/site.webp"><img src="images/site.webp" width="1280" height="800" loading="lazy" alt="Landing page hero: Só fruta. Mais nada."></a></figure>
+      <figure><a class="shot" href="images/site-sabores.webp"><img src="images/site-sabores.webp" width="1280" height="800" loading="lazy" alt="Flavor cards with watercolor fruits"></a></figure>
+      <figure><a class="shot phone" href="images/phone-site.webp"><img src="images/phone-site.webp" width="780" height="1688" loading="lazy" alt="Landing page on the phone"></a></figure>
+    </div>
+    <a class="cta" href="https://polpashow.com.br/valedoaco/" target="_blank" rel="noopener" data-i18n="visit">Visit polpashow.com.br/valedoaco →</a>
+  </section>
+
+  <section>
+    <h2 data-i18n="eng_t">Engineering highlights</h2>
+    <p class="lead" data-i18n="eng_d">Small, tested increments for a first web project — simple on purpose.</p>
+    <div class="features">
+      <div class="feature"><h3 data-i18n="f1_t">Stock is a ledger</h3><p data-i18n="f1_d">The balance is never a field: it is the sum of immutable stock movements, all created by one service that refuses negative stock. Mistakes are fixed with an adjustment, never an edit.</p></div>
+      <div class="feature"><h3 data-i18n="f2_t">FEFO picking</h3><p data-i18n="f2_d">Packages leave from the lot that expires first, with scanned or manual picking going through the same rules, and every shortage recorded for future demand forecasting.</p></div>
+      <div class="feature"><h3 data-i18n="f3_t">Approval thresholds</h3><p data-i18n="f3_d">What keeps the operation moving never waits for the owner; losses, adjustments and discounts above a limit do — and the order keeps going meanwhile.</p></div>
+      <div class="feature"><h3 data-i18n="f4_t">History that doesn't change</h3><p data-i18n="f4_d">Orders copy the address and price; lots copy the unit cost. Changing a product later never rewrites past reports. Money is always Decimal, never float.</p></div>
+      <div class="feature"><h3 data-i18n="f5_t">Security and privacy</h3><p data-i18n="f5_d">Login + TOTP 2FA on every page (enrollment on first access), roles for owner and operators, activity log with IP, no customer data in logs (LGPD).</p></div>
+      <div class="feature"><h3 data-i18n="f6_t">281 tests, one-command deploy</h3><p data-i18n="f6_d">Gunicorn + Nginx on AWS Lightsail; the deploy script refuses uncommitted code or failing tests and backs up the database first. Daily encrypted backups to Google Drive, with a tested restore.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <a href="../" data-i18n="back">← Portfolio</a> · bauklotze engineering · 2026
+  </footer>
+</div>
+
+<script>
+  // Inglês por padrão, como o portfólio; o botão alterna para português.
+  const pt = {
+    back: "← Portfólio",
+    tagline: "O sistema interno da Polpas Show Delivery - Vale do Aço, distribuidora de polpas de fruta congeladas: estoque dos freezers, pedidos do WhatsApp, Instagram e site, separação, entregas, financeiro e análises — em produção desde novembro de 2026.",
+    note: "Um sistema de um negócio real: o código-fonte é privado e os dados são da empresa e dos clientes dela. Todas as capturas vêm de um banco de demonstração descartável, com clientes e pedidos fictícios.",
+    dash_t: "O quadro do dia",
+    dash_d: "Cada pedido é um cartão com a cor do próximo passo — novo, em separação, pronto, na rua ou atenção (entregue sem pagamento). Endereço, pagamento e itens com separado/pedido são copiados para o pedido na criação.",
+    mobile_t: "Feito para quem está no freezer",
+    mobile_d: "Dois operadores em Ipatinga tocam o depósito pelo celular: telas simples, botões grandes e nada de custo ou lucro à vista. Leitura de código de barras ou modo manual — as embalagens ainda não têm código.",
+    cap_board: "O quadro no celular.",
+    cap_order: "Pedido rápido: o telefone acha o cliente e o CEP preenche o endereço.",
+    cap_pick: "Checklist de separação: bipar ou tocar em \"Separar\"; faltas ficam registradas.",
+    cap_stock: "Semáforo do estoque pelo mínimo de cada sabor.",
+    ops_t: "Estoque e histórico",
+    ops_d: "Lotes listados do que vence primeiro (FEFO) e um arquivo só de consulta dos pedidos finalizados, com busca por código, nome ou telefone.",
+    cap_stock2: "Saldo por sabor e lotes por validade.",
+    cap_done: "Pedidos finalizados, agrupados por dia.",
+    mgmt_t: "Para o dono: financeiro e análises",
+    mgmt_d: "Só o gestor vê dinheiro. Lucro não é caixa: a consignação da fábrica é paga conforme a polpa vende, e o resultado conta o custo do que de fato saiu do freezer, lote a lote.",
+    cap_an: "Análises × período anterior: canais, dias da semana, sabores com faltas, melhores clientes e os sumidos, dias de estoque.",
+    cap_fin: "Resultado (lucro) ao lado do caixa.",
+    cap_price: "Preços e margens: markup ⇄ preço de venda.",
+    site_t: "E a cara pública: a página de divulgação",
+    site_d: "Uma página estática servida pelo Nginx, fora do Django, para que nenhum dado do sistema vaze para ela: frutas em aquarela desenhadas em SVG, uma aquarela do Parque Ipanema em parallax, pedido pelo WhatsApp e prévia de link feita para compartilhar.",
+    visit: "Visitar polpashow.com.br/valedoaco →",
+    eng_t: "Destaques de engenharia",
+    eng_d: "Incrementos pequenos e testados num primeiro projeto web — simples de propósito.",
+    f1_t: "Estoque é um livro-razão",
+    f1_d: "O saldo nunca é um campo: é a soma de movimentações imutáveis, todas criadas por um único serviço que recusa saldo negativo. Engano se corrige com ajuste, nunca com edição.",
+    f2_t: "Separação FEFO",
+    f2_d: "O pacote sai do lote que vence primeiro, com leitura ou modo manual passando pelas mesmas regras, e toda falta registrada para a futura previsão de demanda.",
+    f3_t: "Alçadas de aprovação",
+    f3_d: "O que mantém a operação andando não espera o dono; perdas, ajustes e descontos acima do limite esperam — e o pedido segue enquanto isso.",
+    f4_t: "Histórico que não muda",
+    f4_d: "O pedido copia endereço e preço; o lote copia o custo. Mudar o produto depois nunca reescreve relatórios passados. Dinheiro sempre em Decimal, nunca float.",
+    f5_t: "Segurança e privacidade",
+    f5_d: "Login + 2FA (TOTP) em todas as páginas (ativação no primeiro acesso), papéis de dono e operador, histórico de ações com IP e nenhum dado de cliente em logs (LGPD).",
+    f6_t: "281 testes, publicação com um comando",
+    f6_d: "Gunicorn + Nginx na AWS Lightsail; o script de publicação recusa código sem commit ou teste falhando e faz backup do banco antes. Backup diário cifrado no Google Drive, com restauração testada."
+  };
+  const en = {};
+  document.querySelectorAll('[data-i18n]').forEach(el => { en[el.dataset.i18n] = el.textContent; });
+  let lang = 'en';
+  try { lang = localStorage.getItem('jl-lang') || 'en'; } catch (e) {}
+  function apply() {
+    const dict = lang === 'pt' ? pt : en;
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = dict[el.dataset.i18n]; });
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    document.getElementById('langBtn').textContent = lang === 'pt' ? 'EN' : 'PT';
+  }
+  document.getElementById('langBtn').addEventListener('click', () => {
+    lang = lang === 'pt' ? 'en' : 'pt';
+    try { localStorage.setItem('jl-lang', lang); } catch (e) {}
+    apply();
+  });
+  apply();
+</script>
+</body>
+</html>
