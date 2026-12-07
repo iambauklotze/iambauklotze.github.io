@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnxSol — Lean Manufacturing Solutions Platform</title>
+<meta name="description" content="A web platform of Lean tools for consulting work: Value Stream Mapping, 5S, daily management, statistical process control, standard operating procedures and a shared action plan. Django, PostgreSQL, HTMX, server-side SVG and PDF.">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #fbf8f3; --surface: #fffdf9; --ink: #3c4250; --muted: #646c79; --line: #e4ddd2;
+    --blue: #6f9fd3; --blue-ink: #3f72b0; --blue-soft: #dce9f6; --green-soft: #d6eddf; --peach-soft: #fbe3d4;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.6;
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--blue-ink); }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1rem; }
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; font-size: .92rem; }
+  .top a { text-decoration: none; }
+  .lang { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 2rem;
+          padding: .3rem .8rem; font: inherit; cursor: pointer; }
+  header.hero { text-align: center; padding: 2.5rem 0 1.5rem; }
+  .blocks { width: min(18rem, 70vw); height: auto; }
+  h1 { font-family: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif; font-weight: 300;
+       color: var(--blue); font-size: clamp(2.2rem, 7vw, 3.4rem); letter-spacing: .04em; margin: .5rem 0 .25rem; }
+  .tagline { font-size: 1.1rem; color: var(--muted); max-width: 40rem; margin: 0 auto; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+  .chips li { background: var(--surface); border: 1px solid var(--line); border-radius: 2rem; padding: .2rem .75rem; font-size: .85rem; }
+  .note { margin: 1.5rem auto 0; max-width: 40rem; font-size: .85rem; color: var(--muted); background: var(--blue-soft);
+          border-radius: .75rem; padding: .6rem .9rem; text-align: center; }
+  section { padding: 2.5rem 0 0; }
+  h2 { font-size: 1.35rem; margin: 0 0 .25rem; }
+  .lead { color: var(--muted); margin: 0 0 1.25rem; }
+  .shot { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; overflow: hidden;
+          box-shadow: 0 18px 40px -28px rgb(31 59 92 / .35); }
+  .shot img { display: block; width: 100%; height: auto; }
+  figure { margin: 0; }
+  figcaption { font-size: .88rem; color: var(--muted); margin-top: .5rem; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; align-items: start; }
+  .spaced { margin-top: 1.25rem; }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .feature { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; padding: 1rem 1.1rem; }
+  .feature h3 { font-size: 1rem; margin: 0 0 .3rem; }
+  .feature p { margin: 0; font-size: .92rem; color: var(--muted); }
+  .feature:nth-child(3n+1) { background: linear-gradient(var(--blue-soft), var(--surface) 60%); }
+  .feature:nth-child(3n+2) { background: linear-gradient(var(--green-soft), var(--surface) 60%); }
+  .feature:nth-child(3n) { background: linear-gradient(var(--peach-soft), var(--surface) 60%); }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 3rem 0 2rem; }
+  @media (max-width: 800px) {
+    .grid-2, .grid-3, .features { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top">
+    <a href="../" data-i18n="back">← Portfolio</a>
+    <button class="lang" type="button" id="langBtn" aria-label="Switch language">PT</button>
+  </nav>
+
+  <header class="hero">
+    <!-- Um fluxo de valor em aquarela: três processos, dois estoques e a régua de tempo -->
+    <svg class="blocks" viewBox="0 0 400 200" role="img" aria-hidden="true">
+      <defs>
+        <filter id="aquarela" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="ruido"/>
+          <feDisplacementMap in="SourceGraphic" in2="ruido" scale="7" xChannelSelector="R" yChannelSelector="G" result="borda"/>
+          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="3" seed="9" result="manchas"/>
+          <feColorMatrix in="manchas" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 0.35" result="alfa"/>
+          <feComposite in="borda" in2="alfa" operator="in" result="tinta"/>
+          <feMorphology in="borda" operator="erode" radius="2.5" result="miolo"/>
+          <feComposite in="borda" in2="miolo" operator="out" result="contorno"/>
+          <feGaussianBlur in="contorno" stdDeviation="0.8" result="contornoSuave"/>
+          <feMerge><feMergeNode in="tinta"/><feMergeNode in="contornoSuave"/></feMerge>
+        </filter>
+      </defs>
+      <g filter="url(#aquarela)" style="mix-blend-mode: multiply">
+        <rect x="30" y="52" width="80" height="22" fill="#f5d78e"/><rect x="30" y="76" width="80" height="52" fill="#9cc3e6"/>
+        <rect x="160" y="52" width="80" height="22" fill="#f5d78e"/><rect x="160" y="76" width="80" height="52" fill="#b5dcc5"/>
+        <rect x="290" y="52" width="80" height="22" fill="#f5d78e"/><rect x="290" y="76" width="80" height="52" fill="#c9b8e8"/>
+        <path d="M135 70 L154 104 H116 Z" fill="#f6c3a3"/>
+        <path d="M265 70 L284 104 H246 Z" fill="#f2b5c4"/>
+        <path d="M30 170 H110 V150 H160 V170 H240 V150 H290 V170 H370 V180 H280 V160 H250 V180 H150 V160 H120 V180 H30 Z" fill="#9cc3e6"/>
+      </g>
+    </svg>
+    <h1>EnxSol</h1>
+    <p class="tagline" data-i18n="tagline">Lean Manufacturing Solutions Platform: a web app of Lean tools for consulting work. Fill in the client's process data once and hand back maps, indicators and professional reports.</p>
+    <ul class="chips">
+      <li>Python</li><li>Django 5.2</li><li>PostgreSQL</li><li>HTMX</li><li>Server-side SVG</li><li>WeasyPrint</li>
+      <li>Gunicorn · Nginx</li><li>AWS Lightsail</li><li>PT · EN</li>
+    </ul>
+    <p class="note" data-i18n="note">The source code is private and the platform is not open to public sign-up. All screenshots show the Portuguese interface with fictitious sample data.</p>
+  </header>
+
+  <section>
+    <h2 data-i18n="hub_t">One project, several tools</h2>
+    <p class="lead" data-i18n="hub_d">Client → project (a product family) → one instance of each tool. Every tool is an independent module that publishes a few key indicators for the others to read.</p>
+    <figure><a class="shot" href="images/projeto.webp"><img src="images/projeto.webp" width="1280" height="1391" loading="lazy" alt="Project page listing the tools: Value Stream Map, 5S, daily management, SPC, standard operating procedures, shared indicators and action plan"></a></figure>
+  </section>
+
+  <section>
+    <h2 data-i18n="vsm_t">Value Stream Mapping</h2>
+    <p class="lead" data-i18n="vsm_d">Shifts, demand, process steps and inventories go in; takt time, line balancing, lead time and productivity gain come out — for the current and the future state, with the map drawn automatically.</p>
+    <figure><a class="shot" href="images/vsm-mapa.webp"><img src="images/vsm-mapa.webp" width="1538" height="812" loading="lazy" alt="Value stream map with supplier, customer, production control, process boxes, inventory triangles, a Kaizen burst and the timeline"></a><figcaption data-i18n="cap_map">The generated map. Elements can be dragged, with mouse or touch, and the arrows follow.</figcaption></figure>
+    <div class="grid-2 spaced">
+      <figure><a class="shot" href="images/vsm-gbo.webp"><img src="images/vsm-gbo.webp" width="1016" height="1217" loading="lazy" alt="Line balancing table and chart of cycle time per step against takt time"></a><figcaption data-i18n="cap_gbo">Line balancing against takt time. A step can have its own schedule, such as a machine running 24 h.</figcaption></figure>
+      <figure><a class="shot" href="images/vsm-comparativo.webp"><img src="images/vsm-comparativo.webp" width="1280" height="1026" loading="lazy" alt="Current versus future state indicators side by side with productivity gain and lead time reduction"></a><figcaption data-i18n="cap_comp">Current × future state: what the Kaizen buys.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="pdf_t">The deliverable: a PDF report</h2>
+    <p class="lead" data-i18n="pdf_d">Generated on the server from the same calculation as the screens: cover with the results, both states, the comparison and the maps.</p>
+    <div class="grid-3">
+      <figure><a class="shot" href="images/pdf-1.webp"><img src="images/pdf-1.webp" width="834" height="1179" loading="lazy" alt="Report cover with a summary of results"></a><figcaption data-i18n="cap_pdf1">Cover and summary.</figcaption></figure>
+      <figure><a class="shot" href="images/pdf-3.webp"><img src="images/pdf-3.webp" width="834" height="1179" loading="lazy" alt="Report page with balancing chart and process flowchart"></a><figcaption data-i18n="cap_pdf2">Balancing chart and flowchart.</figcaption></figure>
+      <figure><a class="shot" href="images/pdf-8.webp"><img src="images/pdf-8.webp" width="834" height="1179" loading="lazy" alt="Report page comparing current and future state"></a><figcaption data-i18n="cap_pdf3">Current × future state.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="five_t">5S maturity assessment</h2>
+    <p class="lead" data-i18n="five_d">Audit by sector with photos as evidence, a score per sense, radar and trend between assessments, and a 5W2H action plan.</p>
+    <figure><a class="shot" href="images/5s-setor.webp"><img src="images/5s-setor.webp" width="1280" height="1235" loading="lazy" alt="5S sector history: latest and first score, radar chart and score trend"></a></figure>
+  </section>
+
+  <section>
+    <h2 data-i18n="daily_t">Daily management</h2>
+    <p class="lead" data-i18n="daily_d">The shop-floor meeting board: the team's commitment, daily indicators in green or orange against target, and problem solving with a Pareto chart.</p>
+    <figure><a class="shot" href="images/gd-quadro.webp"><img src="images/gd-quadro.webp" width="1280" height="1566" loading="lazy" alt="Daily management board with commitment, weekly indicator grid and monthly charts"></a><figcaption data-i18n="cap_board">The week at a glance; the same board prints as a PDF, filled in or blank.</figcaption></figure>
+    <figure class="spaced"><a class="shot" href="images/gd-problemas.webp"><img src="images/gd-problemas.webp" width="1016" height="519" loading="lazy" alt="Pareto chart of problem types"></a><figcaption data-i18n="cap_pareto">Which problems deserve root-cause analysis first.</figcaption></figure>
+  </section>
+
+  <section>
+    <h2 data-i18n="spc_t">Statistical process control and standard procedures</h2>
+    <p class="lead" data-i18n="spc_d">Control charts (X̄-R, I-MR, p) with Western Electric rules and capability indices; and operating procedures with revisions, training records and export to PDF and Word.</p>
+    <div class="grid-2">
+      <figure><a class="shot" href="images/cep.webp"><img src="images/cep.webp" width="1016" height="1039" loading="lazy" alt="X-bar and R control charts with one point out of control"></a><figcaption data-i18n="cap_spc">An out-of-control point, flagged with the rule it broke.</figcaption></figure>
+      <figure><a class="shot" href="images/pop.webp"><img src="images/pop.webp" width="1280" height="1400" loading="lazy" alt="Approved standard operating procedure document preview"></a><figcaption data-i18n="cap_pop">An approved revision is locked; changing it opens a new one.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="plan_t">One action plan, on notebook or tablet</h2>
+    <p class="lead" data-i18n="plan_d">Actions from every tool land in one panel, with overdue and rescheduled ones highlighted. Screens are built for notebooks and tablets, with touch-sized targets for use on the shop floor.</p>
+    <figure><a class="shot" href="images/plano.webp"><img src="images/plano.webp" width="1280" height="1112" loading="lazy" alt="Action plan panel gathering actions from daily management, 5S and SPC"></a></figure>
+    <figure class="spaced"><a class="shot" href="images/tablet-vsm.webp"><img src="images/tablet-vsm.webp" width="1180" height="820" loading="lazy" alt="Current state data entry on a tablet screen"></a><figcaption data-i18n="cap_tablet">Data entry on a tablet; everything is saved as you type.</figcaption></figure>
+  </section>
+
+  <section>
+    <h2 data-i18n="eng_t">Engineering highlights</h2>
+    <p class="lead" data-i18n="eng_d">A consultant's numbers end up in front of the business owner, so they have to be right.</p>
+    <div class="features">
+      <div class="feature"><h3 data-i18n="f1_t">One calculation engine</h3><p data-i18n="f1_d">Business math lives once, in pure Python with Decimal (never float). Screens, diagrams and PDF only consume it.</p></div>
+      <div class="feature"><h3 data-i18n="f2_t">Parity with the prototype</h3><p data-i18n="f2_d">The Value Stream Map was first a single-file HTML prototype, used as the specification; golden tests check the port gives the same numbers.</p></div>
+      <div class="feature"><h3 data-i18n="f3_t">No JavaScript framework</h3><p data-i18n="f3_d">Django templates and HTMX, charts drawn as SVG on the server, fonts and scripts self-hosted — no CDN.</p></div>
+      <div class="feature"><h3 data-i18n="f4_t">Data isolation and security</h3><p data-i18n="f4_d">Each consultant sees only their own clients; no public sign-up, login rate limiting, optional 2FA, uploaded photos served only after an ownership check.</p></div>
+      <div class="feature"><h3 data-i18n="f5_t">Production on a VPS</h3><p data-i18n="f5_d">Gunicorn + Nginx under systemd on AWS Lightsail, HTTPS, daily backups of database and files, and a one-command deploy that runs the tests first.</p></div>
+      <div class="feature"><h3 data-i18n="f6_t">1,170 automated tests</h3><p data-i18n="f6_d">Calculations, services, permissions and translations — plus real-browser checks of the interactive screens with headless Chromium.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <a href="../" data-i18n="back">← Portfolio</a> · bauklotze engineering · 2026
+  </footer>
+</div>
+
+<script>
+  // Inglês por padrão, como o portfólio; o botão alterna para português.
+  const pt = {
+    back: "← Portfólio",
+    tagline: "Plataforma de Soluções em Manufatura Enxuta: um app web de ferramentas Lean para o trabalho de consultoria. Preencha uma vez os dados do processo do cliente e entregue mapas, indicadores e relatórios profissionais.",
+    note: "O código-fonte é privado e a plataforma não tem cadastro público. Todas as capturas usam dados fictícios de exemplo.",
+    hub_t: "Um projeto, várias ferramentas",
+    hub_d: "Cliente → projeto (família de produto) → uma instância de cada ferramenta. Cada ferramenta é um módulo independente que publica poucos indicadores-chave para as outras lerem.",
+    vsm_t: "Mapa de Fluxo de Valor",
+    vsm_d: "Entram turnos, demanda, etapas do processo e estoques; saem takt time, balanceamento, lead time e ganho de produtividade — no estado presente e no futuro, com o mapa desenhado automaticamente.",
+    cap_map: "O mapa gerado. Os elementos podem ser arrastados, com mouse ou toque, e as setas acompanham.",
+    cap_gbo: "Balanceamento contra o takt time. Uma etapa pode ter regime próprio, como uma máquina que roda 24 h.",
+    cap_comp: "Estado presente × futuro: o que o Kaizen entrega.",
+    pdf_t: "A entrega: um relatório em PDF",
+    pdf_d: "Gerado no servidor com o mesmo cálculo das telas: capa com os resultados, os dois estados, o comparativo e os mapas.",
+    cap_pdf1: "Capa e resumo.",
+    cap_pdf2: "Balanceamento e fluxograma.",
+    cap_pdf3: "Estado presente × futuro.",
+    five_t: "Diagnóstico de maturidade 5S",
+    five_d: "Auditoria por setor com fotos como evidência, nota por senso, radar e evolução entre diagnósticos e plano de ação 5W2H.",
+    daily_t: "Gerenciamento diário",
+    daily_d: "O quadro da reunião no chão de fábrica: o compromisso da equipe, indicadores do dia em verde ou laranja contra a meta e solução de problemas com gráfico de Pareto.",
+    cap_board: "A semana num olhar; o mesmo quadro sai em PDF, preenchido ou em branco.",
+    cap_pareto: "Quais problemas merecem análise de causa primeiro.",
+    spc_t: "Controle estatístico de processo e procedimentos padrão",
+    spc_d: "Cartas de controle (X̄-R, I-MR, p) com as regras de Western Electric e índices de capabilidade; e procedimentos operacionais com revisões, registro de treinamento e exportação em PDF e Word.",
+    cap_spc: "Um ponto fora de controle, apontado com a regra que ele quebrou.",
+    cap_pop: "Revisão aprovada fica travada; para mudar, abre-se uma nova.",
+    plan_t: "Um plano de ação só, no notebook ou no tablet",
+    plan_d: "As ações de todas as ferramentas caem num painel só, com as atrasadas e replanejadas em destaque. As telas são feitas para notebook e tablet, com alvos de toque para uso no chão de fábrica.",
+    cap_tablet: "Preenchimento num tablet; tudo é salvo enquanto se digita.",
+    eng_t: "Destaques de engenharia",
+    eng_d: "Os números do consultor vão parar na mesa do empresário, então precisam estar certos.",
+    f1_t: "Um único motor de cálculo",
+    f1_d: "As contas do negócio existem uma vez só, em Python puro com Decimal (nunca float). Telas, diagramas e PDF apenas as consomem.",
+    f2_t: "Paridade com o protótipo",
+    f2_d: "O Mapa de Fluxo de Valor nasceu como um protótipo em um único HTML, usado como especificação; testes de referência conferem que a versão nova dá os mesmos números.",
+    f3_t: "Sem framework JavaScript",
+    f3_d: "Templates do Django e HTMX, gráficos em SVG desenhados no servidor, fontes e scripts hospedados no próprio app — sem CDN.",
+    f4_t: "Isolamento de dados e segurança",
+    f4_d: "Cada consultor vê só os próprios clientes; sem cadastro público, limite de tentativas de login, 2FA opcional e fotos enviadas servidas só depois de conferir o dono.",
+    f5_t: "Produção numa VPS",
+    f5_d: "Gunicorn + Nginx com systemd na AWS Lightsail, HTTPS, backup diário do banco e dos arquivos e publicação com um comando que roda os testes antes.",
+    f6_t: "1.170 testes automatizados",
+    f6_d: "Cálculos, serviços, permissões e traduções — além de testes das telas interativas em navegador real com Chromium headless."
+  };
+  const en = {};
+  document.querySelectorAll('[data-i18n]').forEach(el => { en[el.dataset.i18n] = el.textContent; });
+  let lang = 'en';
+  try { lang = localStorage.getItem('enx-lang') || 'en'; } catch (e) {}
+  function apply() {
+    const dict = lang === 'pt' ? pt : en;
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = dict[el.dataset.i18n]; });
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    document.getElementById('langBtn').textContent = lang === 'pt' ? 'EN' : 'PT';
+  }
+  document.getElementById('langBtn').addEventListener('click', () => {
+    lang = lang === 'pt' ? 'en' : 'pt';
+    try { localStorage.setItem('enx-lang', lang); } catch (e) {}
+    apply();
+  });
+  apply();
+</script>
+</body>
+</html>
