@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Janus Ledger — double-entry personal finance app</title>
-<meta name="description" content="A personal finance web app that replaced GnuCash: double-entry bookkeeping, quick entry from the phone, dashboard and reports. Django, PostgreSQL, HTMX, PWA.">
+<meta name="description" content="A personal finance web app that replaced GnuCash: double-entry bookkeeping, quick entry from the phone, debt payoff planning, zero-based budget and reports. Django, PostgreSQL, HTMX, PWA.">
 <style>
   :root {
     color-scheme: light;
@@ -38,7 +38,7 @@
   figure { margin: 0; }
   figcaption { font-size: .88rem; color: var(--muted); margin-top: .5rem; }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-  .phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .phones { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
   .phones .shot { border-radius: 1.5rem; }
   .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
   .feature { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; padding: 1rem 1.1rem; }
@@ -97,9 +97,9 @@
 
   <section>
     <h2 data-i18n="dash_t">Dashboard</h2>
-    <p class="lead" data-i18n="dash_d">Net worth, income vs. spending, spending by category, upcoming installments and alerts — in one screen.</p>
+    <p class="lead" data-i18n="dash_d">Net worth, income vs. spending, spending by category, debts and plan status, upcoming installments and alerts — in one screen.</p>
     <figure>
-      <a class="shot" href="images/dashboard.webp"><img src="images/dashboard.webp" width="1280" height="1400" loading="lazy" alt="Dashboard with net worth, monthly income and spending charts, upcoming installments and recent entries"></a>
+      <a class="shot" href="images/dashboard.webp"><img src="images/dashboard.webp" width="1280" height="2131" loading="lazy" alt="Dashboard with net worth, monthly income and spending charts, debts, upcoming installments, alerts and recent entries"></a>
     </figure>
   </section>
 
@@ -109,17 +109,34 @@
     <div class="phones">
       <figure><a class="shot" href="images/phone-landing.webp"><img src="images/phone-landing.webp" width="780" height="1688" loading="lazy" alt="Landing page with watercolor building blocks"></a><figcaption data-i18n="cap_landing">Public landing — reveals nothing about the app.</figcaption></figure>
       <figure><a class="shot" href="images/phone-login.webp"><img src="images/phone-login.webp" width="780" height="1688" loading="lazy" alt="Login with a six-box verification code"></a><figcaption data-i18n="cap_login">Login + TOTP code (3–3 boxes).</figcaption></figure>
-      <figure><a class="shot" href="images/phone-lancar.webp"><img src="images/phone-lancar.webp" width="780" height="1688" loading="lazy" alt="Quick entry form"></a><figcaption data-i18n="cap_entry">Quick entry in a few taps.</figcaption></figure>
-      <figure><a class="shot" href="images/phone-painel.webp"><img src="images/phone-painel.webp" width="780" height="1688" loading="lazy" alt="Dashboard on the phone"></a><figcaption data-i18n="cap_dash">Dashboard on the go.</figcaption></figure>
+      <figure><a class="shot" href="images/phone-lancar.webp"><img src="images/phone-lancar.webp" width="780" height="1688" loading="lazy" alt="Quick entry form with both accounts pre-filled from the description"></a><figcaption data-i18n="cap_entry">A known description pre-fills both accounts (highlighted to double-check).</figcaption></figure>
+      <figure><a class="shot" href="images/phone-categoria.webp"><img src="images/phone-categoria.webp" width="780" height="1688" loading="lazy" alt="New category dialog opened from the account search"></a><figcaption data-i18n="cap_cat_new">No match? Create the category right there, like GnuCash.</figcaption></figure>
+      <figure><a class="shot" href="images/phone-painel.webp"><img src="images/phone-painel.webp" width="780" height="1688" loading="lazy" alt="Lean phone dashboard: total balance and recent entries, analyses folded"></a><figcaption data-i18n="cap_dash">Lean phone dashboard: balance first, analyses folded.</figcaption></figure>
     </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="debt_t">Getting out of debt</h2>
+    <p class="lead" data-i18n="debt_d">Mark accounts as debts with their rates: the app ranks what to attack first, simulates avalanche vs. snowball (and swapping overdraft for a cheaper loan), and tracks the adopted plan — forecast vs. actual, month by month.</p>
+    <figure><a class="shot" href="images/debts.webp"><img src="images/debts.webp" width="1280" height="1227" loading="lazy" alt="Debts page: total owed, monthly interest, installments, evolution chart and priority order"></a><figcaption data-i18n="cap_debts">Total owed, interest per month and the order of attack.</figcaption></figure>
+    <div class="grid-2" style="margin-top:1.25rem">
+      <figure><a class="shot" href="images/payoff-simulation.webp"><img src="images/payoff-simulation.webp" width="1280" height="1412" loading="lazy" alt="Payoff simulation comparing avalanche and snowball"></a><figcaption data-i18n="cap_sim">Avalanche vs. snowball: payoff date and total interest.</figcaption></figure>
+      <figure><a class="shot" href="images/payoff-plan.webp"><img src="images/payoff-plan.webp" width="1280" height="1073" loading="lazy" alt="Adopted payoff plan: forecast versus actual"></a><figcaption data-i18n="cap_plan">The adopted plan, checked against real entries.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="budget_t">Zero-based budget</h2>
+    <p class="lead" data-i18n="budget_d">Plan income and spending per main category each month; actuals come straight from the entries, so nothing is typed twice.</p>
+    <figure><a class="shot" href="images/budget.webp"><img src="images/budget.webp" width="1280" height="1360" loading="lazy" alt="Monthly budget: planned versus actual per category"></a><figcaption data-i18n="cap_budget">Planned vs. actual, with what is left in each category.</figcaption></figure>
   </section>
 
   <section>
     <h2 data-i18n="reports_t">Reports</h2>
     <p class="lead" data-i18n="reports_d">Balance sheet, income statement, spending by category (vs. the previous period) and a money-flow Sankey — every chart with a table view and CSV export.</p>
     <div class="grid-2">
-      <figure><a class="shot" href="images/money-flow.webp"><img src="images/money-flow.webp" width="1280" height="1000" loading="lazy" alt="Money flow Sankey diagram"></a><figcaption data-i18n="cap_flow">Where the money came from and where it went.</figcaption></figure>
-      <figure><a class="shot" href="images/categories.webp"><img src="images/categories.webp" width="1280" height="1100" loading="lazy" alt="Spending by category compared to the previous period"></a><figcaption data-i18n="cap_cat">Categories vs. the previous period.</figcaption></figure>
+      <figure><a class="shot" href="images/money-flow.webp"><img src="images/money-flow.webp" width="1280" height="1435" loading="lazy" alt="Money flow Sankey diagram"></a><figcaption data-i18n="cap_flow">Where the money came from and where it went.</figcaption></figure>
+      <figure><a class="shot" href="images/categories.webp"><img src="images/categories.webp" width="1280" height="1632" loading="lazy" alt="Spending by category compared to the previous period"></a><figcaption data-i18n="cap_cat">Categories vs. the previous period.</figcaption></figure>
     </div>
   </section>
 
@@ -127,8 +144,8 @@
     <h2 data-i18n="gnucash_t">GnuCash-inspired core</h2>
     <p class="lead" data-i18n="gnucash_d">A chart-of-accounts tree and a spreadsheet-like register, with running balance per account.</p>
     <div class="grid-2">
-      <figure><a class="shot" href="images/register.webp"><img src="images/register.webp" width="1280" height="1000" loading="lazy" alt="Account register with running balance"></a><figcaption data-i18n="cap_reg">Register (ledger) of a credit card.</figcaption></figure>
-      <figure><a class="shot" href="images/accounts.webp"><img src="images/accounts.webp" width="1280" height="1100" loading="lazy" alt="Chart of accounts tree"></a><figcaption data-i18n="cap_acc">Chart of accounts, collapsible.</figcaption></figure>
+      <figure><a class="shot" href="images/register.webp"><img src="images/register.webp" width="1280" height="1942" loading="lazy" alt="Account register with running balance"></a><figcaption data-i18n="cap_reg">Credit-card register: owed today and future installments on top.</figcaption></figure>
+      <figure><a class="shot" href="images/accounts.webp"><img src="images/accounts.webp" width="1280" height="1873" loading="lazy" alt="Chart of accounts tree"></a><figcaption data-i18n="cap_acc">Chart of accounts, collapsible.</figcaption></figure>
     </div>
   </section>
 
@@ -139,9 +156,9 @@
       <div class="feature"><h3 data-i18n="f1_t">Double entry, enforced twice</h3><p data-i18n="f1_d">Every transaction must sum to zero — validated in the service layer and again by a deferred PostgreSQL constraint trigger. Money is always Decimal, never float.</p></div>
       <div class="feature"><h3 data-i18n="f2_t">Immutable audit trail</h3><p data-i18n="f2_d">Each create/edit/delete stores before/after snapshots, source and device; a database trigger blocks any change to the history.</p></div>
       <div class="feature"><h3 data-i18n="f3_t">Security first</h3><p data-i18n="f3_d">Login + TOTP 2FA on every page, no public sign-up, login rate limiting, HTTPS with HSTS, secure cookies, secrets in environment variables.</p></div>
-      <div class="feature"><h3 data-i18n="f4_t">Fast data entry</h3><p data-i18n="f4_d">Accent-insensitive account search (Tab confirms), description memory that pre-fills the rest, split transactions with live balance check.</p></div>
+      <div class="feature"><h3 data-i18n="f4_t">Fast data entry</h3><p data-i18n="f4_d">Accent-insensitive account search (Tab confirms), description memory that pre-fills the rest, new categories created mid-entry, split transactions with live balance check.</p></div>
       <div class="feature"><h3 data-i18n="f5_t">Production on a VPS</h3><p data-i18n="f5_d">Gunicorn + Nginx under systemd on AWS Lightsail, Let's Encrypt, daily pg_dump backups with rotation, and a one-command deploy that runs the test suite first.</p></div>
-      <div class="feature"><h3 data-i18n="f6_t">392 automated tests</h3><p data-i18n="f6_d">Business rules (the zero-sum rule above all), reports, security and the production static build — plus real-browser checks with headless Edge.</p></div>
+      <div class="feature"><h3 data-i18n="f6_t">508 automated tests</h3><p data-i18n="f6_d">Business rules (the zero-sum rule above all), reports, security and the production static build — plus real-browser checks with headless Edge.</p></div>
     </div>
   </section>
 
@@ -157,20 +174,29 @@
     tagline: "Um app web de finanças pessoais que substituiu o GnuCash: contabilidade em partida dobrada, feito para lançar cada gasto em segundos, direto do celular.",
     note: "O código-fonte é privado: este app guarda dados financeiros pessoais reais. Todas as capturas usam dados fictícios de exemplo.",
     dash_t: "Painel",
-    dash_d: "Patrimônio líquido, entradas × saídas, gastos por categoria, próximas parcelas e alertas — numa tela só.",
+    dash_d: "Patrimônio líquido, entradas × saídas, gastos por categoria, dívidas e situação do plano, próximas parcelas e alertas — numa tela só.",
     mobile_t: "Feito para o celular",
     mobile_d: "Instalável como app (PWA). Login com autenticação em dois fatores e uma tela de lançamento rápido: valor, de, para e descrição — com padrões inteligentes.",
     cap_landing: "Landing pública — não revela nada do app.",
     cap_login: "Login + código TOTP (quadradinhos 3–3).",
-    cap_entry: "Lançamento rápido em poucos toques.",
-    cap_dash: "Painel na palma da mão.",
+    cap_entry: "Uma descrição conhecida preenche as duas contas (destacadas para conferir).",
+    cap_cat_new: "Não achou? Crie a categoria ali mesmo, como no GnuCash.",
+    cap_dash: "Painel enxuto no celular: saldo primeiro, análises recolhidas.",
+    debt_t: "Saindo das dívidas",
+    debt_d: "Marque as contas que são dívidas, com as taxas: o app mostra o que atacar primeiro, simula avalanche × bola de neve (e a troca do cheque especial por um empréstimo mais barato) e acompanha o plano adotado — previsto × realizado, mês a mês.",
+    cap_debts: "Total devido, juros por mês e a ordem de ataque.",
+    cap_sim: "Avalanche × bola de neve: data de quitação e juros no total.",
+    cap_plan: "O plano adotado, conferido com os lançamentos reais.",
+    budget_t: "Orçamento base zero",
+    budget_d: "Planeje receitas e gastos por categoria principal a cada mês; o realizado vem direto dos lançamentos, sem digitar nada duas vezes.",
+    cap_budget: "Previsto × realizado, com o que resta em cada categoria.",
     reports_t: "Relatórios",
     reports_d: "Balanço, receitas e despesas, gastos por categoria (comparados ao período anterior) e o fluxo do dinheiro em Sankey — todo gráfico com visão em tabela e exportação CSV.",
     cap_flow: "De onde o dinheiro veio e para onde foi.",
     cap_cat: "Categorias × período anterior.",
     gnucash_t: "Núcleo inspirado no GnuCash",
     gnucash_d: "Plano de contas em árvore e razão em formato de planilha, com saldo corrente por conta.",
-    cap_reg: "Razão de um cartão de crédito.",
+    cap_reg: "Razão do cartão: devido hoje e parcelas futuras no topo.",
     cap_acc: "Plano de contas recolhível.",
     eng_t: "Destaques de engenharia",
     eng_d: "Incrementos pequenos e testados — o básico bem-feito.",
@@ -181,10 +207,10 @@
     f3_t: "Segurança em primeiro lugar",
     f3_d: "Login + 2FA (TOTP) em todas as páginas, sem cadastro público, limite de tentativas, HTTPS com HSTS, cookies seguros e segredos em variáveis de ambiente.",
     f4_t: "Lançamento rápido",
-    f4_d: "Busca de contas sem acento (Tab confirma), memória de descrições que preenche o resto, lançamentos divididos com conferência de saldo ao vivo.",
+    f4_d: "Busca de contas sem acento (Tab confirma), memória de descrições que preenche o resto, categorias novas criadas no meio do lançamento, lançamentos divididos com conferência de saldo ao vivo.",
     f5_t: "Produção numa VPS",
     f5_d: "Gunicorn + Nginx com systemd na AWS Lightsail, Let's Encrypt, backup diário com pg_dump e rodízio, e publicação com um comando que roda os testes antes.",
-    f6_t: "392 testes automatizados",
+    f6_t: "508 testes automatizados",
     f6_d: "Regras de negócio (a soma zero acima de tudo), relatórios, segurança e o build de produção — além de testes em navegador real com Edge headless."
   };
   const en = {};
