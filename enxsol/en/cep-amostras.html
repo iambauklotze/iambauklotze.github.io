@@ -1,0 +1,1147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  
+  <meta name="viewport" content="width=1180">
+  <title>EnxSol · Samples · Diâmetro do eixo</title>
+  
+  <link rel="icon" href="../static/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../static/brand/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../static/brand/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../static/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#154193">
+  
+  
+  <meta name="description" content="Applied engineering for problem solving and decision making: value delivered to the client.">
+  
+  
+  
+  <link rel="stylesheet" href="../static/css/app.css">
+  <link rel="stylesheet" href="../static/spc/spc.css">
+</head>
+<body>
+  
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10.5h18" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.8"/><path d="M10 21v-4h4v4"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" style="fill:var(--ico-accent,#E67E22);stroke:var(--ico-accent,#E67E22)"/><path d="M12.5 11.5L20 4M16.2 4h3.8v3.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><rect x="3.5" y="11" width="4.5" height="9" rx="1.2"/><rect x="9.8" y="4" width="4.5" height="16" rx="1.2" style="stroke:var(--ico-accent,#E67E22)"/><rect x="16" y="8" width="4.5" height="12" rx="1.2"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><rect x="2.5" y="8" width="7" height="8" rx="1.8"/><rect x="14.5" y="8" width="7" height="8" rx="1.8"/><path d="M10.2 12h3.6M12.4 10l2 2-2 2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5.2 5 6 5 9s-5 3.8-5 9M17 3c0 5.2-5 6-5 9s5 3.8 5 9"/><path d="M9.6 18.4h4.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.5h12.5l-2.8 3.8 2.8 3.7H5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3.5" y="12.5" width="5" height="8" rx="1.2"/><rect x="15.5" y="4.5" width="5" height="16" rx="1.2"/><path d="M9.8 10.5l4-4M10.3 6.5h3.5v3.5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><rect x="2.5" y="4" width="6.5" height="5.5" rx="1.4"/><rect x="15" y="14.5" width="6.5" height="5.5" rx="1.4"/><path d="M9 6.8h3.5a3.5 3.5 0 0 1 3.5 3.5v4.2M13.9 12.6L16 14.6l2.1-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M9.3 13h6.4M9.3 17h6.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.8 17a8.2 8.2 0 1 1 16.4 0"/><path d="M12 17l4.2-5.2" style="stroke:var(--ico-accent,#E67E22)"/><circle cx="12" cy="17" r="1.4"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 2.8c3.6 1.9 5.6 5.3 5.6 9.4L12 17.2l-5.6-5c0-4.1 2-7.5 5.6-9.4z"/><circle cx="12" cy="9.4" r="1.9" style="stroke:var(--ico-accent,#E67E22)"/><path d="M8.2 19.2l-1 2.6M12 19.6v2.4M15.8 19.2l1 2.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-checklist" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="M8.6 12.6l2.2 2.2 4.6-4.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1.8"/><path d="M12 17v3.5M8.5 20.5h7"/><path d="M6.5 13.5l3-3.2 2.6 2 4.4-4.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-spc" viewBox="0 0 24 24"><path d="M3 5.5h3.5M9.5 5.5h3.5M16 5.5h3.5M3 18.5h3.5M9.5 18.5h3.5M16 18.5h3.5"/><path d="M3 12h18" style="opacity:.5"/><path d="M4 13l3.4-3.6 3.2 4.4 3.4-6 3.2 4.2 2.8-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-pop" viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14.5 3v4.5H19"/><path d="M9 11.5h1.4M9 15h1.4M9 18.4h1.4" style="stroke:var(--ico-accent,#E67E22)"/><path d="M12.6 11.5h3.6M12.6 15h3.6M12.6 18.4h3.6"/></symbol>
+    <symbol id="i-forecast" viewBox="0 0 24 24"><path d="M3 3.5V20.5H21"/><path d="M6 16l3.5-4.5 3 2.5 2-3"/><path d="M14.5 11l1.8-2M17.9 7.2l1.8-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-safety" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-quality" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6.5"/><path d="M8.5 15.5L7 21l5-2.5 5 2.5-1.5-5.5"/><path d="M9.4 10l1.8 1.8 3.4-3.5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-productivity" viewBox="0 0 24 24"><path d="M13.5 2.5L5 13.5h6l-1 8 8.5-11h-6z" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c2.8-1.2 5.5-1.2 8 .6v14c-2.5-1.8-5.2-1.8-8-.6z"/><path d="M20 5.5c-2.8-1.2-5.5-1.2-8 .6v14c2.5-1.8 5.2-1.8 8-.6z"/><path d="M14.6 9.2c1.3-.5 2.5-.5 3.6 0M14.6 12.4c1.3-.5 2.5-.5 3.6 0" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" style="stroke:var(--ico-accent,#E67E22)"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/><circle cx="12" cy="12" r="6.6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M14.8 4.8l3.4 3.4L8.6 17.8H5.2v-3.4z"/><path d="M12.6 7l3.4 3.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9.5 9v11"/><path d="M13 11.8h5M13 17.3h5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L21.5 20h-19z"/><path d="M12 9.5v5M12 17.4v.1" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8.5a2 2 0 0 1 2-2h2.3l1.6-2.2h5.2l1.6 2.2h2.3a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+  </defs>
+</svg>
+
+  
+  <div class="app">
+    <aside class="side">
+      <a class="side-brand" href="projetos.html" aria-label="EnxSol — home">
+        <svg class="logo" viewBox="0 0 42 42" aria-hidden="true">
+          <rect width="42" height="42" rx="11" fill="#154193"/>
+          <path d="M11 13l8 8-8 8" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 13l8 8-8 8" fill="none" stroke="#E67E22" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span><span class="mark">EnxSol</span><span class="sub">Lean Manufacturing Solutions</span></span>
+      </a>
+      <nav class="side-nav">
+        
+  <a class="navlink" href="projetos.html"><svg class="ico"><use href="#i-folder"/></svg>Clients and projects</a>
+  <div class="side-project"><strong>Semiconductors</strong><span>Cliente Exemplo (demonstração)</span></div>
+
+  <div class="navgroup-label">SPC</div>
+  <a class="navlink" href="cep.html"><svg class="ico"><use href="#i-spc"/></svg>Characteristics</a>
+  <a class="navlink" href="cep-tutorial.html"><svg class="ico"><use href="#i-book"/></svg>Tutorial</a>
+
+  <div class="navgroup-label">Project</div>
+  <a class="navlink" href="indicadores.html"><svg class="ico"><use href="#i-gauge"/></svg>Shared indicators</a>
+  <a class="navlink" href="plano-de-acao.html"><svg class="ico"><use href="#i-flag"/></svg>Action Plan</a>
+  <a class="navlink" href="projeto.html"><svg class="ico"><use href="#i-back"/></svg>Back to the project</a>
+
+      </nav>
+      <div class="side-user">
+        <span class="avatar" aria-hidden="true">d</span>
+        <span class="who">demo</span>
+        
+        <form method="post" action="#" data-demo-off><button type="submit">Sign out</button></form>
+      </div>
+      <div class="side-version"><span>EnxSol · v0.5.0</span><span class="lang-switch"><a class="lang-btn" style="text-decoration:none" href="../cep-amostras.html">PT</a></span>
+</div>
+    </aside>
+    <div class="app-main">
+  
+      <div class="page page-flush">
+        
+        
+<div class="spc">
+  <main class="spc-main">
+    <a class="back-link" href="cep-diametro.html"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>Back to the characteristic</a>
+
+    
+  <div class="crumbs"><a href="cep.html">SPC</a> ›
+    <a href="cep-diametro.html">Diâmetro do eixo</a> › Samples</div>
+  <header class="banner">
+    <div>
+      <div class="kicker">Cliente Exemplo (demonstração) · Semiconductors · SPC</div>
+      <h1>Diâmetro do eixo</h1>
+    </div>
+  </header>
+
+  
+
+  
+  <section class="card">
+    <h2 class="card-title"><svg class="ico"><use href="#i-spc"/></svg>Settings</h2>
+    
+    <form method="post" action="#" data-demo-off class="config-form" novalidate>
+      
+      <fieldset class="plain">
+        <div class="config-fields">
+          <label class="field grow">Chart type
+            
+              <input type="hidden" name="chart_type" value="xbar_r">
+              <select id="chart_type" disabled><option value="xbar_r" selected>X̄-R — means and ranges (subgroups of 2 to 10 parts)</option><option value="imr">I-MR — individual values (1 measurement per collection)</option><option value="p">p — proportion of defectives</option></select>
+            
+          </label>
+          <label class="field size">Parts per subgroup (X̄-R)
+            <input type="hidden" name="subgroup_size" value="5">
+            <select id="subgroup_size" disabled>
+              <option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+            </select></label>
+          
+            <label class="field unit">Unit
+              <input type="text" id="unit" name="unit" value="mm" maxlength="20" placeholder="mm"></label>
+            <label class="field spec">LSL <small>(lower specification limit)</small>
+              <input type="text" id="lsl" name="lsl" value="9.95" inputmode="decimal" maxlength="20"></label>
+            <label class="field spec">USL <small>(upper specification limit)</small>
+              <input type="text" id="usl" name="usl" value="10.05" inputmode="decimal" maxlength="20"></label>
+          
+        </div>
+        <p class="muted config-note">
+          There are samples already: the chart type and the subgroup size are locked. The unit and the specification limits can change.
+          
+          The specification limits (what the customer accepts) are optional and feed the capability; the control limits come from the samples.
+        </p>
+        <button type="submit" class="btn btn-primary">Save settings</button>
+      </fieldset>
+    </form>
+  </section>
+
+  
+  <section class="card grid-card">
+    <div class="grid-head">
+      <h2>Samples</h2>
+      <span id="save-status" class="savestatus">Each value is saved on its own; the order of the rows is the order of collection</span>
+    </div>
+    <div id="form-errors"></div>
+    
+<div id="samples-body">
+  <p class="sample-counts">Samples: <strong id="sample-count">25</strong> ·
+    complete (in the chart): <strong id="complete-count">25</strong></p>
+  
+    <fieldset class="plain">
+      <div class="grid-wrap">
+        <table class="grid samples-grid">
+          <thead>
+            <tr>
+              <th class="col-num">#</th>
+              <th class="col-when">Date and time</th>
+              <th class="col-value">1</th><th class="col-value">2</th><th class="col-value">3</th><th class="col-value">4</th><th class="col-value">5</th>
+              <th class="col-stats"><span class="stat">Mean</span><span class="stat">Range</span></th>
+              <th class="col-note">Note</th>
+              <th class="col-rm"><span class="visually-hidden">Remove</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            
+              <tr id="row-1"
+                 >
+                <th class="col-num" scope="row">1</th>
+                <td class="col-when"><input type="datetime-local" id="s-1-when" name="s-1-when" value="2026-11-03T07:00"
+                    aria-label="Sample 1: date and time"></td>
+                
+                  
+                    <td class="cell"><input type="text" id="s-1-v0" name="s-1-v0" value="9.992" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 1: value 1"></td>
+                  
+                    <td class="cell"><input type="text" id="s-1-v1" name="s-1-v1" value="10.001" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 1: value 2"></td>
+                  
+                    <td class="cell"><input type="text" id="s-1-v2" name="s-1-v2" value="9.985" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 1: value 3"></td>
+                  
+                    <td class="cell"><input type="text" id="s-1-v3" name="s-1-v3" value="10.003" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 1: value 4"></td>
+                  
+                    <td class="cell"><input type="text" id="s-1-v4" name="s-1-v4" value="10.016" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 1: value 5"></td>
+                  
+                
+                <td class="col-stats"><span id="st-1" class="row-stats"><span class="stat">9.9994</span><span class="stat">0.031</span></span>
+</td>
+                <td class="col-note"><input type="text" id="s-1-note" name="s-1-note" value="" maxlength="200"
+                    aria-label="Sample 1: note"></td>
+                <td class="col-rm">
+                  
+                    <button type="button" class="rmbtn" title="Remove sample" aria-label="Remove sample"
+                           
+                           
+                           ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                  
+                </td>
+              </tr>
+            
+              <tr id="row-2"
+                 >
+                <th class="col-num" scope="row">2</th>
+                <td class="col-when"><input type="datetime-local" id="s-2-when" name="s-2-when" value="2026-11-03T09:00"
+                    aria-label="Sample 2: date and time"></td>
+                
+                  
+                    <td class="cell"><input type="text" id="s-2-v0" name="s-2-v0" value="9.999" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 2: value 1"></td>
+                  
+                    <td class="cell"><input type="text" id="s-2-v1" name="s-2-v1" value="10.003" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 2: value 2"></td>
+                  
+                    <td class="cell"><input type="text" id="s-2-v2" name="s-2-v2" value="10.02" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 2: value 3"></td>
+                  
+                    <td class="cell"><input type="text" id="s-2-v3" name="s-2-v3" value="10.015" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 2: value 4"></td>
+                  
+                    <td class="cell"><input type="text" id="s-2-v4" name="s-2-v4" value="9.996" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 2: value 5"></td>
+                  
+                
+                <td class="col-stats"><span id="st-2" class="row-stats"><span class="stat">10.0066</span><span class="stat">0.024</span></span>
+</td>
+                <td class="col-note"><input type="text" id="s-2-note" name="s-2-note" value="" maxlength="200"
+                    aria-label="Sample 2: note"></td>
+                <td class="col-rm">
+                  
+                    <button type="button" class="rmbtn" title="Remove sample" aria-label="Remove sample"
+                           
+                           
+                           ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                  
+                </td>
+              </tr>
+            
+              <tr id="row-3"
+                 >
+                <th class="col-num" scope="row">3</th>
+                <td class="col-when"><input type="datetime-local" id="s-3-when" name="s-3-when" value="2026-11-03T11:00"
+                    aria-label="Sample 3: date and time"></td>
+                
+                  
+                    <td class="cell"><input type="text" id="s-3-v0" name="s-3-v0" value="10" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 3: value 1"></td>
+                  
+                    <td class="cell"><input type="text" id="s-3-v1" name="s-3-v1" value="10.005" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 3: value 2"></td>
+                  
+                    <td class="cell"><input type="text" id="s-3-v2" name="s-3-v2" value="10.009" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 3: value 3"></td>
+                  
+                    <td class="cell"><input type="text" id="s-3-v3" name="s-3-v3" value="9.998" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 3: value 4"></td>
+                  
+                    <td class="cell"><input type="text" id="s-3-v4" name="s-3-v4" value="9.989" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 3: value 5"></td>
+                  
+                
+                <td class="col-stats"><span id="st-3" class="row-stats"><span class="stat">10.0002</span><span class="stat">0.02</span></span>
+</td>
+                <td class="col-note"><input type="text" id="s-3-note" name="s-3-note" value="" maxlength="200"
+                    aria-label="Sample 3: note"></td>
+                <td class="col-rm">
+                  
+                    <button type="button" class="rmbtn" title="Remove sample" aria-label="Remove sample"
+                           
+                           
+                           ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                  
+                </td>
+              </tr>
+            
+              <tr id="row-4"
+                 >
+                <th class="col-num" scope="row">4</th>
+                <td class="col-when"><input type="datetime-local" id="s-4-when" name="s-4-when" value="2026-11-03T13:00"
+                    aria-label="Sample 4: date and time"></td>
+                
+                  
+                    <td class="cell"><input type="text" id="s-4-v0" name="s-4-v0" value="10.001" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 4: value 1"></td>
+                  
+                    <td class="cell"><input type="text" id="s-4-v1" name="s-4-v1" value="9.992" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 4: value 2"></td>
+                  
+                    <td class="cell"><input type="text" id="s-4-v2" name="s-4-v2" value="10.003" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 4: value 3"></td>
+                  
+                    <td class="cell"><input type="text" id="s-4-v3" name="s-4-v3" value="9.982" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 4: value 4"></td>
+                  
+                    <td class="cell"><input type="text" id="s-4-v4" name="s-4-v4" value="9.995" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 4: value 5"></td>
+                  
+                
+                <td class="col-stats"><span id="st-4" class="row-stats"><span class="stat">9.9946</span><span class="stat">0.021</span></span>
+</td>
+                <td class="col-note"><input type="text" id="s-4-note" name="s-4-note" value="" maxlength="200"
+                    aria-label="Sample 4: note"></td>
+                <td class="col-rm">
+                  
+                    <button type="button" class="rmbtn" title="Remove sample" aria-label="Remove sample"
+                           
+                           
+                           ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                  
+                </td>
+              </tr>
+            
+              <tr id="row-5"
+                 >
+                <th class="col-num" scope="row">5</th>
+                <td class="col-when"><input type="datetime-local" id="s-5-when" name="s-5-when" value="2026-11-03T15:00"
+                    aria-label="Sample 5: date and time"></td>
+                
+                  
+                    <td class="cell"><input type="text" id="s-5-v0" name="s-5-v0" value="9.993" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 5: value 1"></td>
+                  
+                    <td class="cell"><input type="text" id="s-5-v1" name="s-5-v1" value="9.992" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 5: value 2"></td>
+                  
+                    <td class="cell"><input type="text" id="s-5-v2" name="s-5-v2" value="10.008" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 5: value 3"></td>
+                  
+                    <td class="cell"><input type="text" id="s-5-v3" name="s-5-v3" value="10.017" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 5: value 4"></td>
+                  
+                    <td class="cell"><input type="text" id="s-5-v4" name="s-5-v4" value="10.012" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 5: value 5"></td>
+                  
+                
+                <td class="col-stats"><span id="st-5" class="row-stats"><span class="stat">10.0044</span><span class="stat">0.025</span></span>
+</td>
+                <td class="col-note"><input type="text" id="s-5-note" name="s-5-note" value="" maxlength="200"
+                    aria-label="Sample 5: note"></td>
+                <td class="col-rm">
+                  
+                    <button type="button" class="rmbtn" title="Remove sample" aria-label="Remove sample"
+                           
+                           
+                           ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                  
+                </td>
+              </tr>
+            
+              <tr id="row-6"
+                 >
+                <th class="col-num" scope="row">6</th>
+                <td class="col-when"><input type="datetime-local" id="s-6-when" name="s-6-when" value="2026-11-04T07:00"
+                    aria-label="Sample 6: date and time"></td>
+                
+                  
+                    <td class="cell"><input type="text" id="s-6-v0" name="s-6-v0" value="9.99" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 6: value 1"></td>
+                  
+                    <td class="cell"><input type="text" id="s-6-v1" name="s-6-v1" value="9.99" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 6: value 2"></td>
+                  
+                    <td class="cell"><input type="text" id="s-6-v2" name="s-6-v2" value="10.005" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 6: value 3"></td>
+                  
+                    <td class="cell"><input type="text" id="s-6-v3" name="s-6-v3" value="9.998" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 6: value 4"></td>
+                  
+                    <td class="cell"><input type="text" id="s-6-v4" name="s-6-v4" value="10.025" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 6: value 5"></td>
+                  
+                
+                <td class="col-stats"><span id="st-6" class="row-stats"><span class="stat">10.0016</span><span class="stat">0.035</span></span>
+</td>
+                <td class="col-note"><input type="text" id="s-6-note" name="s-6-note" value="" maxlength="200"
+                    aria-label="Sample 6: note"></td>
+                <td class="col-rm">
+                  
+                    <button type="button" class="rmbtn" title="Remove sample" aria-label="Remove sample"
+                           
+                           
+                           ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                  
+                </td>
+              </tr>
+            
+              <tr id="row-7"
+                 >
+                <th class="col-num" scope="row">7</th>
+                <td class="col-when"><input type="datetime-local" id="s-7-when" name="s-7-when" value="2026-11-04T09:00"
+                    aria-label="Sample 7: date and time"></td>
+                
+                  
+                    <td class="cell"><input type="text" id="s-7-v0" name="s-7-v0" value="9.99" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 7: value 1"></td>
+                  
+                    <td class="cell"><input type="text" id="s-7-v1" name="s-7-v1" value="10.008" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 7: value 2"></td>
+                  
+                    <td class="cell"><input type="text" id="s-7-v2" name="s-7-v2" value="9.993" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 7: value 3"></td>
+                  
+                    <td class="cell"><input type="text" id="s-7-v3" name="s-7-v3" value="9.997" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 7: value 4"></td>
+                  
+                    <td class="cell"><input type="text" id="s-7-v4" name="s-7-v4" value="10.015" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 7: value 5"></td>
+                  
+                
+                <td class="col-stats"><span id="st-7" class="row-stats"><span class="stat">10.0006</span><span class="stat">0.025</span></span>
+</td>
+                <td class="col-note"><input type="text" id="s-7-note" name="s-7-note" value="" maxlength="200"
+                    aria-label="Sample 7: note"></td>
+                <td class="col-rm">
+                  
+                    <button type="button" class="rmbtn" title="Remove sample" aria-label="Remove sample"
+                           
+                           
+                           ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                  
+                </td>
+              </tr>
+            
+              <tr id="row-8"
+                 >
+                <th class="col-num" scope="row">8</th>
+                <td class="col-when"><input type="datetime-local" id="s-8-when" name="s-8-when" value="2026-11-04T11:00"
+                    aria-label="Sample 8: date and time"></td>
+                
+                  
+                    <td class="cell"><input type="text" id="s-8-v0" name="s-8-v0" value="10.002" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 8: value 1"></td>
+                  
+                    <td class="cell"><input type="text" id="s-8-v1" name="s-8-v1" value="9.986" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 8: value 2"></td>
+                  
+                    <td class="cell"><input type="text" id="s-8-v2" name="s-8-v2" value="10.011" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 8: value 3"></td>
+                  
+                    <td class="cell"><input type="text" id="s-8-v3" name="s-8-v3" value="10.006" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 8: value 4"></td>
+                  
+                    <td class="cell"><input type="text" id="s-8-v4" name="s-8-v4" value="10.003" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 8: value 5"></td>
+                  
+                
+                <td class="col-stats"><span id="st-8" class="row-stats"><span class="stat">10.0016</span><span class="stat">0.025</span></span>
+</td>
+                <td class="col-note"><input type="text" id="s-8-note" name="s-8-note" value="" maxlength="200"
+                    aria-label="Sample 8: note"></td>
+                <td class="col-rm">
+                  
+                    <button type="button" class="rmbtn" title="Remove sample" aria-label="Remove sample"
+                           
+                           
+                           ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                  
+                </td>
+              </tr>
+            
+              <tr id="row-9"
+                 >
+                <th class="col-num" scope="row">9</th>
+                <td class="col-when"><input type="datetime-local" id="s-9-when" name="s-9-when" value="2026-11-04T13:00"
+                    aria-label="Sample 9: date and time"></td>
+                
+                  
+                    <td class="cell"><input type="text" id="s-9-v0" name="s-9-v0" value="9.993" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 9: value 1"></td>
+                  
+                    <td class="cell"><input type="text" id="s-9-v1" name="s-9-v1" value="9.995" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 9: value 2"></td>
+                  
+                    <td class="cell"><input type="text" id="s-9-v2" name="s-9-v2" value="10.001" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 9: value 3"></td>
+                  
+                    <td class="cell"><input type="text" id="s-9-v3" name="s-9-v3" value="9.99" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 9: value 4"></td>
+                  
+                    <td class="cell"><input type="text" id="s-9-v4" name="s-9-v4" value="9.991" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 9: value 5"></td>
+                  
+                
+                <td class="col-stats"><span id="st-9" class="row-stats"><span class="stat">9.994</span><span class="stat">0.011</span></span>
+</td>
+                <td class="col-note"><input type="text" id="s-9-note" name="s-9-note" value="" maxlength="200"
+                    aria-label="Sample 9: note"></td>
+                <td class="col-rm">
+                  
+                    <button type="button" class="rmbtn" title="Remove sample" aria-label="Remove sample"
+                           
+                           
+                           ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                  
+                </td>
+              </tr>
+            
+              <tr id="row-10"
+                 >
+                <th class="col-num" scope="row">10</th>
+                <td class="col-when"><input type="datetime-local" id="s-10-when" name="s-10-when" value="2026-11-04T15:00"
+                    aria-label="Sample 10: date and time"></td>
+                
+                  
+                    <td class="cell"><input type="text" id="s-10-v0" name="s-10-v0" value="9.999" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 10: value 1"></td>
+                  
+                    <td class="cell"><input type="text" id="s-10-v1" name="s-10-v1" value="9.992" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 10: value 2"></td>
+                  
+                    <td class="cell"><input type="text" id="s-10-v2" name="s-10-v2" value="10.014" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 10: value 3"></td>
+                  
+                    <td class="cell"><input type="text" id="s-10-v3" name="s-10-v3" value="10.003" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 10: value 4"></td>
+                  
+                    <td class="cell"><input type="text" id="s-10-v4" name="s-10-v4" value="9.995" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 10: value 5"></td>
+                  
+                
+                <td class="col-stats"><span id="st-10" class="row-stats"><span class="stat">10.0006</span><span class="stat">0.022</span></span>
+</td>
+                <td class="col-note"><input type="text" id="s-10-note" name="s-10-note" value="" maxlength="200"
+                    aria-label="Sample 10: note"></td>
+                <td class="col-rm">
+                  
+                    <button type="button" class="rmbtn" title="Remove sample" aria-label="Remove sample"
+                           
+                           
+                           ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                  
+                </td>
+              </tr>
+            
+              <tr id="row-11"
+                 >
+                <th class="col-num" scope="row">11</th>
+                <td class="col-when"><input type="datetime-local" id="s-11-when" name="s-11-when" value="2026-11-05T07:00"
+                    aria-label="Sample 11: date and time"></td>
+                
+                  
+                    <td class="cell"><input type="text" id="s-11-v0" name="s-11-v0" value="9.996" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 11: value 1"></td>
+                  
+                    <td class="cell"><input type="text" id="s-11-v1" name="s-11-v1" value="9.99" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 11: value 2"></td>
+                  
+                    <td class="cell"><input type="text" id="s-11-v2" name="s-11-v2" value="9.998" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 11: value 3"></td>
+                  
+                    <td class="cell"><input type="text" id="s-11-v3" name="s-11-v3" value="9.992" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 11: value 4"></td>
+                  
+                    <td class="cell"><input type="text" id="s-11-v4" name="s-11-v4" value="10.004" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 11: value 5"></td>
+                  
+                
+                <td class="col-stats"><span id="st-11" class="row-stats"><span class="stat">9.996</span><span class="stat">0.014</span></span>
+</td>
+                <td class="col-note"><input type="text" id="s-11-note" name="s-11-note" value="" maxlength="200"
+                    aria-label="Sample 11: note"></td>
+                <td class="col-rm">
+                  
+                    <button type="button" class="rmbtn" title="Remove sample" aria-label="Remove sample"
+                           
+                           
+                           ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                  
+                </td>
+              </tr>
+            
+              <tr id="row-12"
+                 >
+                <th class="col-num" scope="row">12</th>
+                <td class="col-when"><input type="datetime-local" id="s-12-when" name="s-12-when" value="2026-11-05T09:00"
+                    aria-label="Sample 12: date and time"></td>
+                
+                  
+                    <td class="cell"><input type="text" id="s-12-v0" name="s-12-v0" value="10.006" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 12: value 1"></td>
+                  
+                    <td class="cell"><input type="text" id="s-12-v1" name="s-12-v1" value="10.019" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 12: value 2"></td>
+                  
+                    <td class="cell"><input type="text" id="s-12-v2" name="s-12-v2" value="10.007" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 12: value 3"></td>
+                  
+                    <td class="cell"><input type="text" id="s-12-v3" name="s-12-v3" value="9.982" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 12: value 4"></td>
+                  
+                    <td class="cell"><input type="text" id="s-12-v4" name="s-12-v4" value="9.994" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 12: value 5"></td>
+                  
+                
+                <td class="col-stats"><span id="st-12" class="row-stats"><span class="stat">10.0016</span><span class="stat">0.037</span></span>
+</td>
+                <td class="col-note"><input type="text" id="s-12-note" name="s-12-note" value="" maxlength="200"
+                    aria-label="Sample 12: note"></td>
+                <td class="col-rm">
+                  
+                    <button type="button" class="rmbtn" title="Remove sample" aria-label="Remove sample"
+                           
+                           
+                           ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                  
+                </td>
+              </tr>
+            
+              <tr id="row-13"
+                 >
+                <th class="col-num" scope="row">13</th>
+                <td class="col-when"><input type="datetime-local" id="s-13-when" name="s-13-when" value="2026-11-05T11:00"
+                    aria-label="Sample 13: date and time"></td>
+                
+                  
+                    <td class="cell"><input type="text" id="s-13-v0" name="s-13-v0" value="9.992" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 13: value 1"></td>
+                  
+                    <td class="cell"><input type="text" id="s-13-v1" name="s-13-v1" value="9.992" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 13: value 2"></td>
+                  
+                    <td class="cell"><input type="text" id="s-13-v2" name="s-13-v2" value="9.984" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 13: value 3"></td>
+                  
+                    <td class="cell"><input type="text" id="s-13-v3" name="s-13-v3" value="10.011" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 13: value 4"></td>
+                  
+                    <td class="cell"><input type="text" id="s-13-v4" name="s-13-v4" value="10.001" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 13: value 5"></td>
+                  
+                
+                <td class="col-stats"><span id="st-13" class="row-stats"><span class="stat">9.996</span><span class="stat">0.027</span></span>
+</td>
+                <td class="col-note"><input type="text" id="s-13-note" name="s-13-note" value="" maxlength="200"
+                    aria-label="Sample 13: note"></td>
+                <td class="col-rm">
+                  
+                    <button type="button" class="rmbtn" title="Remove sample" aria-label="Remove sample"
+                           
+                           
+                           ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                  
+                </td>
+              </tr>
+            
+              <tr id="row-14"
+                 >
+                <th class="col-num" scope="row">14</th>
+                <td class="col-when"><input type="datetime-local" id="s-14-when" name="s-14-when" value="2026-11-05T13:00"
+                    aria-label="Sample 14: date and time"></td>
+                
+                  
+                    <td class="cell"><input type="text" id="s-14-v0" name="s-14-v0" value="10.011" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 14: value 1"></td>
+                  
+                    <td class="cell"><input type="text" id="s-14-v1" name="s-14-v1" value="9.992" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 14: value 2"></td>
+                  
+                    <td class="cell"><input type="text" id="s-14-v2" name="s-14-v2" value="9.976" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 14: value 3"></td>
+                  
+                    <td class="cell"><input type="text" id="s-14-v3" name="s-14-v3" value="9.996" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 14: value 4"></td>
+                  
+                    <td class="cell"><input type="text" id="s-14-v4" name="s-14-v4" value="9.99" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 14: value 5"></td>
+                  
+                
+                <td class="col-stats"><span id="st-14" class="row-stats"><span class="stat">9.993</span><span class="stat">0.035</span></span>
+</td>
+                <td class="col-note"><input type="text" id="s-14-note" name="s-14-note" value="" maxlength="200"
+                    aria-label="Sample 14: note"></td>
+                <td class="col-rm">
+                  
+                    <button type="button" class="rmbtn" title="Remove sample" aria-label="Remove sample"
+                           
+                           
+                           ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                  
+                </td>
+              </tr>
+            
+              <tr id="row-15"
+                 >
+                <th class="col-num" scope="row">15</th>
+                <td class="col-when"><input type="datetime-local" id="s-15-when" name="s-15-when" value="2026-11-05T15:00"
+                    aria-label="Sample 15: date and time"></td>
+                
+                  
+                    <td class="cell"><input type="text" id="s-15-v0" name="s-15-v0" value="10.009" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 15: value 1"></td>
+                  
+                    <td class="cell"><input type="text" id="s-15-v1" name="s-15-v1" value="9.982" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 15: value 2"></td>
+                  
+                    <td class="cell"><input type="text" id="s-15-v2" name="s-15-v2" value="10" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 15: value 3"></td>
+                  
+                    <td class="cell"><input type="text" id="s-15-v3" name="s-15-v3" value="10.004" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 15: value 4"></td>
+                  
+                    <td class="cell"><input type="text" id="s-15-v4" name="s-15-v4" value="9.98" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 15: value 5"></td>
+                  
+                
+                <td class="col-stats"><span id="st-15" class="row-stats"><span class="stat">9.995</span><span class="stat">0.029</span></span>
+</td>
+                <td class="col-note"><input type="text" id="s-15-note" name="s-15-note" value="" maxlength="200"
+                    aria-label="Sample 15: note"></td>
+                <td class="col-rm">
+                  
+                    <button type="button" class="rmbtn" title="Remove sample" aria-label="Remove sample"
+                           
+                           
+                           ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                  
+                </td>
+              </tr>
+            
+              <tr id="row-16"
+                 >
+                <th class="col-num" scope="row">16</th>
+                <td class="col-when"><input type="datetime-local" id="s-16-when" name="s-16-when" value="2026-11-06T07:00"
+                    aria-label="Sample 16: date and time"></td>
+                
+                  
+                    <td class="cell"><input type="text" id="s-16-v0" name="s-16-v0" value="10" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 16: value 1"></td>
+                  
+                    <td class="cell"><input type="text" id="s-16-v1" name="s-16-v1" value="10.002" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 16: value 2"></td>
+                  
+                    <td class="cell"><input type="text" id="s-16-v2" name="s-16-v2" value="9.992" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 16: value 3"></td>
+                  
+                    <td class="cell"><input type="text" id="s-16-v3" name="s-16-v3" value="9.973" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 16: value 4"></td>
+                  
+                    <td class="cell"><input type="text" id="s-16-v4" name="s-16-v4" value="10.007" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 16: value 5"></td>
+                  
+                
+                <td class="col-stats"><span id="st-16" class="row-stats"><span class="stat">9.9948</span><span class="stat">0.034</span></span>
+</td>
+                <td class="col-note"><input type="text" id="s-16-note" name="s-16-note" value="" maxlength="200"
+                    aria-label="Sample 16: note"></td>
+                <td class="col-rm">
+                  
+                    <button type="button" class="rmbtn" title="Remove sample" aria-label="Remove sample"
+                           
+                           
+                           ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                  
+                </td>
+              </tr>
+            
+              <tr id="row-17"
+                 >
+                <th class="col-num" scope="row">17</th>
+                <td class="col-when"><input type="datetime-local" id="s-17-when" name="s-17-when" value="2026-11-06T09:00"
+                    aria-label="Sample 17: date and time"></td>
+                
+                  
+                    <td class="cell"><input type="text" id="s-17-v0" name="s-17-v0" value="9.981" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 17: value 1"></td>
+                  
+                    <td class="cell"><input type="text" id="s-17-v1" name="s-17-v1" value="10.005" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 17: value 2"></td>
+                  
+                    <td class="cell"><input type="text" id="s-17-v2" name="s-17-v2" value="10.017" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 17: value 3"></td>
+                  
+                    <td class="cell"><input type="text" id="s-17-v3" name="s-17-v3" value="9.994" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 17: value 4"></td>
+                  
+                    <td class="cell"><input type="text" id="s-17-v4" name="s-17-v4" value="10.018" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 17: value 5"></td>
+                  
+                
+                <td class="col-stats"><span id="st-17" class="row-stats"><span class="stat">10.003</span><span class="stat">0.037</span></span>
+</td>
+                <td class="col-note"><input type="text" id="s-17-note" name="s-17-note" value="" maxlength="200"
+                    aria-label="Sample 17: note"></td>
+                <td class="col-rm">
+                  
+                    <button type="button" class="rmbtn" title="Remove sample" aria-label="Remove sample"
+                           
+                           
+                           ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                  
+                </td>
+              </tr>
+            
+              <tr id="row-18"
+                 >
+                <th class="col-num" scope="row">18</th>
+                <td class="col-when"><input type="datetime-local" id="s-18-when" name="s-18-when" value="2026-11-06T11:00"
+                    aria-label="Sample 18: date and time"></td>
+                
+                  
+                    <td class="cell"><input type="text" id="s-18-v0" name="s-18-v0" value="10.04" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 18: value 1"></td>
+                  
+                    <td class="cell"><input type="text" id="s-18-v1" name="s-18-v1" value="10.022" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 18: value 2"></td>
+                  
+                    <td class="cell"><input type="text" id="s-18-v2" name="s-18-v2" value="10.021" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 18: value 3"></td>
+                  
+                    <td class="cell"><input type="text" id="s-18-v3" name="s-18-v3" value="10.027" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 18: value 4"></td>
+                  
+                    <td class="cell"><input type="text" id="s-18-v4" name="s-18-v4" value="10.047" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 18: value 5"></td>
+                  
+                
+                <td class="col-stats"><span id="st-18" class="row-stats"><span class="stat">10.0314</span><span class="stat">0.026</span></span>
+</td>
+                <td class="col-note"><input type="text" id="s-18-note" name="s-18-note" value="" maxlength="200"
+                    aria-label="Sample 18: note"></td>
+                <td class="col-rm">
+                  
+                    <button type="button" class="rmbtn" title="Remove sample" aria-label="Remove sample"
+                           
+                           
+                           ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                  
+                </td>
+              </tr>
+            
+              <tr id="row-19"
+                 >
+                <th class="col-num" scope="row">19</th>
+                <td class="col-when"><input type="datetime-local" id="s-19-when" name="s-19-when" value="2026-11-06T13:00"
+                    aria-label="Sample 19: date and time"></td>
+                
+                  
+                    <td class="cell"><input type="text" id="s-19-v0" name="s-19-v0" value="9.993" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 19: value 1"></td>
+                  
+                    <td class="cell"><input type="text" id="s-19-v1" name="s-19-v1" value="9.991" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 19: value 2"></td>
+                  
+                    <td class="cell"><input type="text" id="s-19-v2" name="s-19-v2" value="9.989" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 19: value 3"></td>
+                  
+                    <td class="cell"><input type="text" id="s-19-v3" name="s-19-v3" value="10.021" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 19: value 4"></td>
+                  
+                    <td class="cell"><input type="text" id="s-19-v4" name="s-19-v4" value="9.999" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 19: value 5"></td>
+                  
+                
+                <td class="col-stats"><span id="st-19" class="row-stats"><span class="stat">9.9986</span><span class="stat">0.032</span></span>
+</td>
+                <td class="col-note"><input type="text" id="s-19-note" name="s-19-note" value="" maxlength="200"
+                    aria-label="Sample 19: note"></td>
+                <td class="col-rm">
+                  
+                    <button type="button" class="rmbtn" title="Remove sample" aria-label="Remove sample"
+                           
+                           
+                           ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                  
+                </td>
+              </tr>
+            
+              <tr id="row-20"
+                 >
+                <th class="col-num" scope="row">20</th>
+                <td class="col-when"><input type="datetime-local" id="s-20-when" name="s-20-when" value="2026-11-06T15:00"
+                    aria-label="Sample 20: date and time"></td>
+                
+                  
+                    <td class="cell"><input type="text" id="s-20-v0" name="s-20-v0" value="9.993" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 20: value 1"></td>
+                  
+                    <td class="cell"><input type="text" id="s-20-v1" name="s-20-v1" value="10.003" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 20: value 2"></td>
+                  
+                    <td class="cell"><input type="text" id="s-20-v2" name="s-20-v2" value="9.992" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 20: value 3"></td>
+                  
+                    <td class="cell"><input type="text" id="s-20-v3" name="s-20-v3" value="9.985" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 20: value 4"></td>
+                  
+                    <td class="cell"><input type="text" id="s-20-v4" name="s-20-v4" value="10.01" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 20: value 5"></td>
+                  
+                
+                <td class="col-stats"><span id="st-20" class="row-stats"><span class="stat">9.9966</span><span class="stat">0.025</span></span>
+</td>
+                <td class="col-note"><input type="text" id="s-20-note" name="s-20-note" value="" maxlength="200"
+                    aria-label="Sample 20: note"></td>
+                <td class="col-rm">
+                  
+                    <button type="button" class="rmbtn" title="Remove sample" aria-label="Remove sample"
+                           
+                           
+                           ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                  
+                </td>
+              </tr>
+            
+              <tr id="row-21"
+                 >
+                <th class="col-num" scope="row">21</th>
+                <td class="col-when"><input type="datetime-local" id="s-21-when" name="s-21-when" value="2026-11-07T07:00"
+                    aria-label="Sample 21: date and time"></td>
+                
+                  
+                    <td class="cell"><input type="text" id="s-21-v0" name="s-21-v0" value="10.014" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 21: value 1"></td>
+                  
+                    <td class="cell"><input type="text" id="s-21-v1" name="s-21-v1" value="10.005" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 21: value 2"></td>
+                  
+                    <td class="cell"><input type="text" id="s-21-v2" name="s-21-v2" value="9.996" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 21: value 3"></td>
+                  
+                    <td class="cell"><input type="text" id="s-21-v3" name="s-21-v3" value="9.991" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 21: value 4"></td>
+                  
+                    <td class="cell"><input type="text" id="s-21-v4" name="s-21-v4" value="9.987" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 21: value 5"></td>
+                  
+                
+                <td class="col-stats"><span id="st-21" class="row-stats"><span class="stat">9.9986</span><span class="stat">0.027</span></span>
+</td>
+                <td class="col-note"><input type="text" id="s-21-note" name="s-21-note" value="" maxlength="200"
+                    aria-label="Sample 21: note"></td>
+                <td class="col-rm">
+                  
+                    <button type="button" class="rmbtn" title="Remove sample" aria-label="Remove sample"
+                           
+                           
+                           ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                  
+                </td>
+              </tr>
+            
+              <tr id="row-22"
+                 >
+                <th class="col-num" scope="row">22</th>
+                <td class="col-when"><input type="datetime-local" id="s-22-when" name="s-22-when" value="2026-11-07T09:00"
+                    aria-label="Sample 22: date and time"></td>
+                
+                  
+                    <td class="cell"><input type="text" id="s-22-v0" name="s-22-v0" value="9.99" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 22: value 1"></td>
+                  
+                    <td class="cell"><input type="text" id="s-22-v1" name="s-22-v1" value="10.004" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 22: value 2"></td>
+                  
+                    <td class="cell"><input type="text" id="s-22-v2" name="s-22-v2" value="9.985" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 22: value 3"></td>
+                  
+                    <td class="cell"><input type="text" id="s-22-v3" name="s-22-v3" value="9.99" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 22: value 4"></td>
+                  
+                    <td class="cell"><input type="text" id="s-22-v4" name="s-22-v4" value="9.996" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 22: value 5"></td>
+                  
+                
+                <td class="col-stats"><span id="st-22" class="row-stats"><span class="stat">9.993</span><span class="stat">0.019</span></span>
+</td>
+                <td class="col-note"><input type="text" id="s-22-note" name="s-22-note" value="" maxlength="200"
+                    aria-label="Sample 22: note"></td>
+                <td class="col-rm">
+                  
+                    <button type="button" class="rmbtn" title="Remove sample" aria-label="Remove sample"
+                           
+                           
+                           ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                  
+                </td>
+              </tr>
+            
+              <tr id="row-23"
+                 >
+                <th class="col-num" scope="row">23</th>
+                <td class="col-when"><input type="datetime-local" id="s-23-when" name="s-23-when" value="2026-11-07T11:00"
+                    aria-label="Sample 23: date and time"></td>
+                
+                  
+                    <td class="cell"><input type="text" id="s-23-v0" name="s-23-v0" value="10.002" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 23: value 1"></td>
+                  
+                    <td class="cell"><input type="text" id="s-23-v1" name="s-23-v1" value="9.996" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 23: value 2"></td>
+                  
+                    <td class="cell"><input type="text" id="s-23-v2" name="s-23-v2" value="9.993" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 23: value 3"></td>
+                  
+                    <td class="cell"><input type="text" id="s-23-v3" name="s-23-v3" value="10.001" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 23: value 4"></td>
+                  
+                    <td class="cell"><input type="text" id="s-23-v4" name="s-23-v4" value="9.995" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 23: value 5"></td>
+                  
+                
+                <td class="col-stats"><span id="st-23" class="row-stats"><span class="stat">9.9974</span><span class="stat">0.009</span></span>
+</td>
+                <td class="col-note"><input type="text" id="s-23-note" name="s-23-note" value="" maxlength="200"
+                    aria-label="Sample 23: note"></td>
+                <td class="col-rm">
+                  
+                    <button type="button" class="rmbtn" title="Remove sample" aria-label="Remove sample"
+                           
+                           
+                           ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                  
+                </td>
+              </tr>
+            
+              <tr id="row-24"
+                 >
+                <th class="col-num" scope="row">24</th>
+                <td class="col-when"><input type="datetime-local" id="s-24-when" name="s-24-when" value="2026-11-07T13:00"
+                    aria-label="Sample 24: date and time"></td>
+                
+                  
+                    <td class="cell"><input type="text" id="s-24-v0" name="s-24-v0" value="10.007" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 24: value 1"></td>
+                  
+                    <td class="cell"><input type="text" id="s-24-v1" name="s-24-v1" value="10.003" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 24: value 2"></td>
+                  
+                    <td class="cell"><input type="text" id="s-24-v2" name="s-24-v2" value="10.014" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 24: value 3"></td>
+                  
+                    <td class="cell"><input type="text" id="s-24-v3" name="s-24-v3" value="10.008" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 24: value 4"></td>
+                  
+                    <td class="cell"><input type="text" id="s-24-v4" name="s-24-v4" value="9.99" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 24: value 5"></td>
+                  
+                
+                <td class="col-stats"><span id="st-24" class="row-stats"><span class="stat">10.0044</span><span class="stat">0.024</span></span>
+</td>
+                <td class="col-note"><input type="text" id="s-24-note" name="s-24-note" value="" maxlength="200"
+                    aria-label="Sample 24: note"></td>
+                <td class="col-rm">
+                  
+                    <button type="button" class="rmbtn" title="Remove sample" aria-label="Remove sample"
+                           
+                           
+                           ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                  
+                </td>
+              </tr>
+            
+              <tr id="row-25"
+                 >
+                <th class="col-num" scope="row">25</th>
+                <td class="col-when"><input type="datetime-local" id="s-25-when" name="s-25-when" value="2026-11-07T15:00"
+                    aria-label="Sample 25: date and time"></td>
+                
+                  
+                    <td class="cell"><input type="text" id="s-25-v0" name="s-25-v0" value="9.981" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 25: value 1"></td>
+                  
+                    <td class="cell"><input type="text" id="s-25-v1" name="s-25-v1" value="10.02" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 25: value 2"></td>
+                  
+                    <td class="cell"><input type="text" id="s-25-v2" name="s-25-v2" value="10.009" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 25: value 3"></td>
+                  
+                    <td class="cell"><input type="text" id="s-25-v3" name="s-25-v3" value="10.015" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 25: value 4"></td>
+                  
+                    <td class="cell"><input type="text" id="s-25-v4" name="s-25-v4" value="10.007" inputmode="decimal" maxlength="20" autocomplete="off"
+                        aria-label="Sample 25: value 5"></td>
+                  
+                
+                <td class="col-stats"><span id="st-25" class="row-stats"><span class="stat">10.0064</span><span class="stat">0.039</span></span>
+</td>
+                <td class="col-note"><input type="text" id="s-25-note" name="s-25-note" value="" maxlength="200"
+                    aria-label="Sample 25: note"></td>
+                <td class="col-rm">
+                  
+                    <button type="button" class="rmbtn" title="Remove sample" aria-label="Remove sample"
+                           
+                           
+                           ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                  
+                </td>
+              </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </fieldset>
+  
+  
+    <button type="button" class="btn addbtn"
+           >+ Sample</button>
+  
+</div>
+
+  </section>
+
+  
+  
+    <section class="card" id="colar">
+      <h2 class="card-title">Paste from Excel</h2>
+      <p class="paste-help">Select the rows in the spreadsheet, copy (Ctrl+C) and paste here (Ctrl+V). Each row becomes a sample, added at the end, in the same order. Expected columns: <strong>date and time (optional) · 1 · 2 · 3 · 4 · 5</strong>.
+        Numbers in the screen format (10.25). The headings line, if present, is ignored.</p>
+      <form method="post" action="#" data-demo-off novalidate>
+        
+        <textarea name="text" id="paste-text" rows="8" class="paste-box" spellcheck="false"></textarea>
+        <div class="actions">
+          <button type="submit" name="action" value="preview" class="btn">Check</button>
+          
+        </div>
+      </form>
+      
+    </section>
+  
+
+  </main>
+</div>
+
+      </div>
+  
+    </div>
+  </div>
+  
+<div class="demo-ribbon"><span>Demo · sample data</span><a href="../../">Back to portfolio</a></div><div class="demo-toast" role="status" data-msg="This action is turned off in the demo." hidden></div><link rel="stylesheet" href="../static/demo.css"><script src="../static/demo.js"></script>
+</body>
+</html>

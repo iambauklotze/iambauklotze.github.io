@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  
+  <meta name="viewport" content="width=1180">
+  <title>EnxSol · Daily Management tutorial</title>
+  
+  <link rel="icon" href="../static/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../static/brand/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../static/brand/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../static/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#154193">
+  
+  
+  <meta name="description" content="Applied engineering for problem solving and decision making: value delivered to the client.">
+  
+  
+  
+  <link rel="stylesheet" href="../static/css/app.css">
+  <link rel="stylesheet" href="../static/daily/daily.css">
+</head>
+<body>
+  
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10.5h18" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.8"/><path d="M10 21v-4h4v4"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" style="fill:var(--ico-accent,#E67E22);stroke:var(--ico-accent,#E67E22)"/><path d="M12.5 11.5L20 4M16.2 4h3.8v3.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><rect x="3.5" y="11" width="4.5" height="9" rx="1.2"/><rect x="9.8" y="4" width="4.5" height="16" rx="1.2" style="stroke:var(--ico-accent,#E67E22)"/><rect x="16" y="8" width="4.5" height="12" rx="1.2"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><rect x="2.5" y="8" width="7" height="8" rx="1.8"/><rect x="14.5" y="8" width="7" height="8" rx="1.8"/><path d="M10.2 12h3.6M12.4 10l2 2-2 2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5.2 5 6 5 9s-5 3.8-5 9M17 3c0 5.2-5 6-5 9s5 3.8 5 9"/><path d="M9.6 18.4h4.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.5h12.5l-2.8 3.8 2.8 3.7H5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3.5" y="12.5" width="5" height="8" rx="1.2"/><rect x="15.5" y="4.5" width="5" height="16" rx="1.2"/><path d="M9.8 10.5l4-4M10.3 6.5h3.5v3.5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><rect x="2.5" y="4" width="6.5" height="5.5" rx="1.4"/><rect x="15" y="14.5" width="6.5" height="5.5" rx="1.4"/><path d="M9 6.8h3.5a3.5 3.5 0 0 1 3.5 3.5v4.2M13.9 12.6L16 14.6l2.1-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M9.3 13h6.4M9.3 17h6.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.8 17a8.2 8.2 0 1 1 16.4 0"/><path d="M12 17l4.2-5.2" style="stroke:var(--ico-accent,#E67E22)"/><circle cx="12" cy="17" r="1.4"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 2.8c3.6 1.9 5.6 5.3 5.6 9.4L12 17.2l-5.6-5c0-4.1 2-7.5 5.6-9.4z"/><circle cx="12" cy="9.4" r="1.9" style="stroke:var(--ico-accent,#E67E22)"/><path d="M8.2 19.2l-1 2.6M12 19.6v2.4M15.8 19.2l1 2.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-checklist" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="M8.6 12.6l2.2 2.2 4.6-4.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1.8"/><path d="M12 17v3.5M8.5 20.5h7"/><path d="M6.5 13.5l3-3.2 2.6 2 4.4-4.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-spc" viewBox="0 0 24 24"><path d="M3 5.5h3.5M9.5 5.5h3.5M16 5.5h3.5M3 18.5h3.5M9.5 18.5h3.5M16 18.5h3.5"/><path d="M3 12h18" style="opacity:.5"/><path d="M4 13l3.4-3.6 3.2 4.4 3.4-6 3.2 4.2 2.8-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-pop" viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14.5 3v4.5H19"/><path d="M9 11.5h1.4M9 15h1.4M9 18.4h1.4" style="stroke:var(--ico-accent,#E67E22)"/><path d="M12.6 11.5h3.6M12.6 15h3.6M12.6 18.4h3.6"/></symbol>
+    <symbol id="i-forecast" viewBox="0 0 24 24"><path d="M3 3.5V20.5H21"/><path d="M6 16l3.5-4.5 3 2.5 2-3"/><path d="M14.5 11l1.8-2M17.9 7.2l1.8-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-safety" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-quality" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6.5"/><path d="M8.5 15.5L7 21l5-2.5 5 2.5-1.5-5.5"/><path d="M9.4 10l1.8 1.8 3.4-3.5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-productivity" viewBox="0 0 24 24"><path d="M13.5 2.5L5 13.5h6l-1 8 8.5-11h-6z" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c2.8-1.2 5.5-1.2 8 .6v14c-2.5-1.8-5.2-1.8-8-.6z"/><path d="M20 5.5c-2.8-1.2-5.5-1.2-8 .6v14c2.5-1.8 5.2-1.8 8-.6z"/><path d="M14.6 9.2c1.3-.5 2.5-.5 3.6 0M14.6 12.4c1.3-.5 2.5-.5 3.6 0" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" style="stroke:var(--ico-accent,#E67E22)"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/><circle cx="12" cy="12" r="6.6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M14.8 4.8l3.4 3.4L8.6 17.8H5.2v-3.4z"/><path d="M12.6 7l3.4 3.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9.5 9v11"/><path d="M13 11.8h5M13 17.3h5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L21.5 20h-19z"/><path d="M12 9.5v5M12 17.4v.1" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8.5a2 2 0 0 1 2-2h2.3l1.6-2.2h5.2l1.6 2.2h2.3a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+  </defs>
+</svg>
+
+  
+  <div class="app">
+    <aside class="side">
+      <a class="side-brand" href="projetos.html" aria-label="EnxSol — home">
+        <svg class="logo" viewBox="0 0 42 42" aria-hidden="true">
+          <rect width="42" height="42" rx="11" fill="#154193"/>
+          <path d="M11 13l8 8-8 8" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 13l8 8-8 8" fill="none" stroke="#E67E22" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span><span class="mark">EnxSol</span><span class="sub">Lean Manufacturing Solutions</span></span>
+      </a>
+      <nav class="side-nav">
+        
+  <a class="navlink" href="projetos.html"><svg class="ico"><use href="#i-folder"/></svg>Clients and projects</a>
+  <div class="side-project"><strong>Semiconductors</strong><span>Cliente Exemplo (demonstração)</span></div>
+
+  <div class="navgroup-label">Daily Management</div>
+  <a class="navlink" href="gd.html"><svg class="ico"><use href="#i-board"/></svg>Boards</a>
+  <a class="navlink active" href="gd-tutorial.html"><svg class="ico"><use href="#i-book"/></svg>Tutorial</a>
+  
+
+  <div class="navgroup-label">Project</div>
+  <a class="navlink" href="indicadores.html"><svg class="ico"><use href="#i-gauge"/></svg>Shared indicators</a>
+  <a class="navlink" href="plano-de-acao.html"><svg class="ico"><use href="#i-flag"/></svg>Action Plan</a>
+  <a class="navlink" href="projeto.html"><svg class="ico"><use href="#i-back"/></svg>Back to the project</a>
+
+      </nav>
+      <div class="side-user">
+        <span class="avatar" aria-hidden="true">d</span>
+        <span class="who">demo</span>
+        
+        <form method="post" action="#" data-demo-off><button type="submit">Sign out</button></form>
+      </div>
+      <div class="side-version"><span>EnxSol · v0.5.0</span><span class="lang-switch"><a class="lang-btn" style="text-decoration:none" href="../gd-tutorial.html">PT</a></span>
+</div>
+    </aside>
+    <div class="app-main">
+  
+      <div class="page page-flush">
+        
+        
+<div class="daily">
+  <main class="daily-main">
+    <a class="back-link" href="gd.html"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>Back to the boards</a>
+
+    
+  <div class="crumbs"><a href="gd.html">Daily Management</a> › Tutorial</div>
+  <header class="banner">
+    <div>
+      <div class="kicker">DM — Daily Management</div>
+      <h1>Daily Management tutorial</h1>
+    </div>
+  </header>
+
+  
+  <div class="tutorial">
+    <p class="tut-intro">From zero to routine: what Daily Management is, how to build the area’s board in the platform, how to run the 5-minute meeting and how to turn the day’s reds into problem solving. Read it in order the first time; afterwards, come back to the card you need. About a 20-minute read.</p>
+    <nav class="tut-index" aria-label="Tutorial parts">
+      <a href="#parte-1"><span>1</span>Understand Daily Management</a>
+      <a href="#parte-2"><span>2</span>Build the board</a>
+      <a href="#parte-3"><span>3</span>Meet, solve and follow up</a>
+    </nav>
+
+    
+    <section class="tut-part tut-part-1" id="parte-1">
+      <h2 class="tut-part-title"><span>Part 1</span>Understand Daily Management</h2>
+      <div class="tut-trail">
+
+        <article class="tut-card" id="card-1">
+          <header class="tut-head"><span class="tut-num">1</span><span class="tut-icon"><svg class="ico"><use href="#i-board"/></svg></span><h3>What Daily Management is</h3></header>
+          <p>It is the routine that secures each day’s result. An area’s team meets for a few minutes, always at the same time, in front of a board with its indicators: it sees what was within and outside the goal and handles deviations before they become a crisis.</p>
+          <p>The board makes the result visible to those who produce it, and the meeting turns each problem of the day into an action with an owner and a deadline.</p>
+          <div class="tut-box tut-tip"><strong>Tip</strong>The daily meeting is not for blaming whoever got it wrong: it is for the team to ask for and get help. If it turns into blame, the numbers stop showing up.</div>
+        </article>
+
+        <article class="tut-card" id="card-2">
+          <header class="tut-head"><span class="tut-num">2</span><span class="tut-icon"><svg class="ico"><use href="#i-book"/></svg></span><h3>The 3 blocks of the board</h3></header>
+          <table class="tut-rules">
+            <thead><tr><th>Block</th><th>What it shows</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="tut-rule-num">1</span> Commitment</th>
+                <td>Why the area exists, the goals, the team with their roles, the meeting time and attendance.</td></tr>
+              <tr><th scope="row"><span class="tut-rule-num">2</span> Control variables</th>
+                <td>The day’s indicators, green or orange against the goal, the help chain and the standards.</td></tr>
+              <tr><th scope="row"><span class="tut-rule-num">3</span> Problem solving</th>
+                <td>The deviations with their apparent cause, the month’s Pareto and the short-term actions.</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="tut-card" id="card-3">
+          <header class="tut-head"><span class="tut-num">3</span><span class="tut-icon"><svg class="ico"><use href="#i-target"/></svg></span><h3>Good indicators for the board</h3></header>
+          <ul class="tut-list">
+            <li>Few: as many as the team can look at and discuss in 5 minutes.</li>
+            <li>Tied to the commitment’s goals and influenced by the team itself.</li>
+            <li>Measured every day, by someone from the area (the owner).</li>
+            <li>Spread across the 5 categories of the board: <strong>Safety</strong> · <strong>Quality</strong> · <strong>Cost</strong> · <strong>Delivery</strong> · <strong>People</strong>.</li>
+          </ul>
+          <p>Each indicator is a <strong>measured value</strong> (scrap, parts, minutes of downtime) with a goal ≥, ≤ or =, or an <strong>OK / NOK</strong> for what has no number (safety checklist done, meeting held).</p>
+        </article>
+
+        <article class="tut-card" id="card-4">
+          <header class="tut-head"><span class="tut-num">4</span><span class="tut-icon"><svg class="ico"><use href="#i-bars"/></svg></span><h3>Green, orange and the week’s count</h3></header>
+          <p>The day turns <strong>green</strong> when the value is within the goal and <strong>orange</strong> when it is not. The week and the month are the green days divided by the days entered. Example, with scrap and the goal ≤ 2 %:</p>
+          <div class="tut-data-wrap tut-week-wrap">
+            <table class="tut-data tut-week">
+              <thead><tr><th>Scrap (%)</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th><th>Week</th></tr></thead>
+              <tbody><tr><th scope="row">Goal ≤ 2 %</th>
+                <td class="day st-ok">1.5</td><td class="day st-nok">2.8</td><td class="day">—</td><td class="day st-ok">1.9</td><td class="day st-ok">2.0</td><td class="day">—</td><td class="day">—</td>
+                <td class="sum">3/4 = 75 %</td></tr></tbody>
+            </table>
+          </div>
+          <ul class="tut-list">
+            <li>Friday’s 2.0 is green: the goal is “less than <strong>or equal</strong> to 2”.</li>
+            <li>Wednesday and the weekend had no entry and <strong>do not count</strong>: the week is 3 green out of 4 days entered = 75 %.</li>
+          </ul>
+          <div class="tut-box tut-warn"><strong>Watch out</strong>A day with no entry is not orange — but it does not help anyone either. Enter data every day, even when the number is bad: it is the orange that triggers help.</div>
+        </article>
+      </div>
+    </section>
+
+    
+    <section class="tut-part tut-part-2" id="parte-2">
+      <h2 class="tut-part-title"><span>Part 2</span>Build the board</h2>
+      <div class="tut-trail">
+
+        <article class="tut-card" id="card-5">
+          <header class="tut-head"><span class="tut-num">5</span><span class="tut-icon"><svg class="ico"><use href="#i-flag"/></svg></span><h3>Create the board</h3></header>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>On the Daily Management page, type the name and click <strong>+ New board</strong>.</li>
+              <li>One board per area — or per shift, when each shift has its own team and its own meeting.</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-tip"><strong>Tip</strong>Use names that tell the area and the shift: “General Production — Morning”, “Shipping — Night”. Archiving a board does not delete its history.</div>
+          <a class="btn btn-small tut-go" href="gd.html">Go to the boards</a>
+        </article>
+
+        <article class="tut-card" id="card-6">
+          <header class="tut-head"><span class="tut-num">6</span><span class="tut-icon"><svg class="ico"><use href="#i-target"/></svg></span><h3>Define the commitment (block 1)</h3></header>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>On the board, click <strong>Define the commitment</strong>.</li>
+              <li>Write the area’s purpose: why it exists, in one sentence.</li>
+              <li>Register the goals: <strong>stability</strong> goals (deliver what was agreed) and <strong>improvement</strong> goals (go beyond), each with a deadline.</li>
+              <li>Register the team with their roles (who leads the meeting, who enters the numbers…).</li>
+              <li>Set up the meeting: time, length, weekdays and place. Everything is saved on its own.</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="tut-card" id="card-7">
+          <header class="tut-head"><span class="tut-num">7</span><span class="tut-icon"><svg class="ico"><use href="#i-gear"/></svg></span><h3>Choose the indicators (block 2)</h3></header>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>On the board, click <strong>Choose the indicators</strong>.</li>
+              <li>In each category, use a <strong>ready-made suggestion</strong> (+ Scrap, + Accidents…) or <strong>+ Indicator</strong>.</li>
+              <li>Adjust the name, the unit, the type (measured value or OK / NOK only), the goal and the owner.</li>
+              <li>In <strong>Monthly result</strong>, choose the average of the days or the sum (counts, such as accidents, add up).</li>
+              <li>Tick <strong>Chart on the board</strong> on up to 3 indicators, the most important ones.</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-tip"><strong>Tip</strong>The “5S score” suggestion creates an indicator that fills itself in with the project’s 5S assessment score.</div>
+        </article>
+
+        <article class="tut-card" id="card-8">
+          <header class="tut-head"><span class="tut-num">8</span><span class="tut-icon"><svg class="ico"><use href="#i-edit"/></svg></span><h3>Enter the day-to-day</h3></header>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>On the board, the week grid shows each indicator from Monday to Sunday.</li>
+              <li>Type the day’s value (or choose OK / NOK). Each value is saved on its own and the cell turns green or orange right away.</li>
+              <li>Use ‹ › to see other weeks and <strong>Today</strong> to come back; future days are locked.</li>
+              <li>In <strong>Month</strong>, see each calendar week (W1, W2…) and the month’s result.</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-tip"><strong>Tip</strong>Agree on who enters the data and when: ideally the grid is complete before the meeting, so the team discusses the last day with the numbers on screen.</div>
+        </article>
+
+        <article class="tut-card" id="card-9">
+          <header class="tut-head"><span class="tut-num">9</span><span class="tut-icon"><svg class="ico"><use href="#i-alert"/></svg></span><h3>Help chain and standards</h3></header>
+          <p>The <strong>help chain</strong> says who the team calls when it cannot solve a red on its own: the leader, the supervisor, maintenance… The <strong>standards</strong> are the procedures that secure the result of each indicator.</p>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>On the board, under <strong>Help chain and standards</strong>, click <strong>Define</strong>.</li>
+              <li>For each help level: who, what they do, the time to respond and how to call them.</li>
+              <li>For each standard: the title, the indicator it protects, where to find it and the date of the last review.</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="tut-card" id="card-10">
+          <header class="tut-head"><span class="tut-num">10</span><span class="tut-icon"><svg class="ico"><use href="#i-checklist"/></svg></span><h3>Meeting attendance</h3></header>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>The list comes from the team registered in the commitment.</li>
+              <li>Mark P (present) or A (absent) in the roll call on the meeting screen, or in the week grid under <strong>Attendance</strong>.</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-tip"><strong>Tip</strong>A day with no mark does not count as an absence. The week’s attendance rate appears in block 1 of the board.</div>
+        </article>
+      </div>
+    </section>
+
+    
+    <section class="tut-part tut-part-3" id="parte-3">
+      <h2 class="tut-part-title"><span>Part 3</span>Meet, solve and follow up</h2>
+      <div class="tut-trail">
+
+        <article class="tut-card" id="card-11">
+          <header class="tut-head"><span class="tut-num">11</span><span class="tut-icon"><svg class="ico"><use href="#i-clock"/></svg></span><h3>The 5-minute meeting</h3></header>
+          <p>At the agreed time, open the board and click <strong>Meeting</strong>. The screen brings together everything the team needs:</p>
+          <ul class="tut-list">
+            <li>The <strong>agenda</strong>: how the last day went, what turned red, why it happened, what to do today and how to recover the result.</li>
+            <li>The <strong>reds of the last day entered</strong> (on Monday, Friday’s), each with the <strong>Record deviation</strong> shortcut.</li>
+            <li>The actions to follow up: late, to escalate and due today.</li>
+            <li>The day’s roll call and the help chain, at hand.</li>
+          </ul>
+          <div class="tut-box tut-tip"><strong>Tip</strong>All green? The meeting can last 2 minutes. A long discussion about a problem becomes an action with an owner — and leaves the meeting.</div>
+        </article>
+
+        <article class="tut-card" id="card-12">
+          <header class="tut-head"><span class="tut-num">12</span><span class="tut-icon"><svg class="ico"><use href="#i-alert"/></svg></span><h3>Record the deviations (block 3)</h3></header>
+          <p>A deviation is each red the team did not solve on the spot. Recording it is the first step to keep it from happening again.</p>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>Use <strong>Record deviation</strong> in the meeting or, in <strong>Problems and actions</strong>, <strong>+ Record deviation</strong>.</li>
+              <li>Fill in the day, the indicator, the <strong>problem type</strong>, the <strong>apparent cause</strong> and the <strong>containment</strong> done on the spot.</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-warn"><strong>Watch out</strong>Always write the problem type the same way (“Material shortage”, not a different phrase each time): that is what the Pareto groups by. And an apparent cause is not a root cause — it is only the starting point.</div>
+        </article>
+
+        <article class="tut-card" id="card-13">
+          <header class="tut-head"><span class="tut-num">13</span><span class="tut-icon"><svg class="ico"><use href="#i-bars"/></svg></span><h3>Pareto: tackle what repeats the most</h3></header>
+          <p>In Problems and actions, the month’s Pareto orders the problem types from most to least frequent. Example, with 15 deviations in a month:</p>
+          <div class="tut-chart tut-pareto"><svg class="gd-chart" viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pareto of problem types" font-family="Inter, system-ui, sans-serif"><line x1="38" y1="16.0" x2="596" y2="16.0" stroke="#D5DDEB" stroke-width="1"/><text x="602" y="19.5" font-size="10" fill="#667799">100%</text><line x1="38" y1="61.0" x2="596" y2="61.0" stroke="#D5DDEB" stroke-width="1"/><text x="602" y="64.5" font-size="10" fill="#667799">75%</text><line x1="38" y1="106.0" x2="596" y2="106.0" stroke="#D5DDEB" stroke-width="1"/><text x="602" y="109.5" font-size="10" fill="#667799">50%</text><line x1="38" y1="151.0" x2="596" y2="151.0" stroke="#D5DDEB" stroke-width="1"/><text x="602" y="154.5" font-size="10" fill="#667799">25%</text><line x1="38" y1="196.0" x2="596" y2="196.0" stroke="#D5DDEB" stroke-width="1"/><text x="602" y="199.5" font-size="10" fill="#667799">0%</text><text x="32" y="20" text-anchor="end" font-size="10" fill="#667799">7</text><text x="32" y="200" text-anchor="end" font-size="10" fill="#667799">0</text><line x1="38" y1="52.0" x2="596" y2="52.0" stroke="#E67E22" stroke-width="1.2" stroke-dasharray="3 3" opacity=".7"/><rect x="154.1" y="16.0" width="55.8" height="180.0" rx="3" fill="#154193"/><text x="182.0" y="12.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#10264F">7</text><text x="182.0" y="210" text-anchor="end" font-size="10" fill="#10264F" transform="rotate(-28 182.0 210)">Material shortage</text><rect x="244.1" y="67.4" width="55.8" height="128.6" rx="3" fill="#154193"/><text x="272.0" y="63.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#10264F">5</text><text x="272.0" y="210" text-anchor="end" font-size="10" fill="#10264F" transform="rotate(-28 272.0 210)">Machine breakdown</text><rect x="334.1" y="144.6" width="55.8" height="51.4" rx="3" fill="#154193"/><text x="362.0" y="140.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#10264F">2</text><text x="362.0" y="210" text-anchor="end" font-size="10" fill="#10264F" transform="rotate(-28 362.0 210)">Long setup</text><rect x="424.1" y="170.3" width="55.8" height="25.7" rx="3" fill="#154193"/><text x="452.0" y="166.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#10264F">1</text><text x="452.0" y="210" text-anchor="end" font-size="10" fill="#10264F" transform="rotate(-28 452.0 210)">Data entry error</text><polyline points="182.0,112.0 272.0,52.0 362.0,28.0 452.0,16.0" fill="none" stroke="#E67E22" stroke-width="2"/><circle cx="182.0" cy="112.0" r="3.5" fill="#E67E22" stroke="#fff" stroke-width="1.2"/><circle cx="272.0" cy="52.0" r="3.5" fill="#E67E22" stroke="#fff" stroke-width="1.2"/><circle cx="362.0" cy="28.0" r="3.5" fill="#E67E22" stroke="#fff" stroke-width="1.2"/><circle cx="452.0" cy="16.0" r="3.5" fill="#E67E22" stroke="#fff" stroke-width="1.2"/></svg></div>
+          <p>The first 2 types — <strong>Material shortage</strong> and <strong>Machine breakdown</strong> — add up to 80 % of the deviations. That is where the cause analysis starts: ask “why?” until you reach the root cause (the 5 whys) and, if needed, open an A3.</p>
+        </article>
+
+        <article class="tut-card" id="card-14">
+          <header class="tut-head"><span class="tut-num">14</span><span class="tut-icon"><svg class="ico"><use href="#i-table"/></svg></span><h3>Short-term actions</h3></header>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>In Problems and actions, use <strong>+ Add action</strong>.</li>
+              <li>Fill in what, the cause, who, the deadline, the category and the status.</li>
+              <li>Update the status at every meeting, until the action is done.</li>
+            </ol>
+          </div>
+          <ul class="tut-list">
+            <li>Each time the deadline is postponed, the action gets a replanning <strong>dot</strong>.</li>
+            <li>On the 3rd time, it is flagged to <strong>Escalate</strong>: take it to the leadership through the help chain.</li>
+            <li>Deadline passed and action still open: it shows as <strong>Late</strong>.</li>
+          </ul>
+          <div class="tut-box tut-tip"><strong>Tip</strong>A short-term action is for up to about 15 days. A problem bigger than that calls for a deeper analysis and a plan of its own.</div>
+        </article>
+
+        <article class="tut-card" id="card-15">
+          <header class="tut-head"><span class="tut-num">15</span><span class="tut-icon"><svg class="ico"><use href="#i-pdf"/></svg></span><h3>Charts, history and the board as PDF</h3></header>
+          <ul class="tut-list">
+            <li>Click an indicator’s name in the grid to see the month’s chart, the 12-month history and to enter the <strong>baseline</strong> (results from before the platform, for comparison).</li>
+            <li><strong>Board as PDF</strong> creates the filled-in board for the month; <strong>Blank, to print</strong> creates the empty board, to be filled in by hand on the area’s wall.</li>
+            <li>The days within the goal, attendance and open actions go to the project’s Shared indicators.</li>
+          </ul>
+        </article>
+
+        <article class="tut-card" id="card-16">
+          <header class="tut-head"><span class="tut-num">16</span><span class="tut-icon"><svg class="ico"><use href="#i-flow"/></svg></span><h3>The daily routine</h3></header>
+          <ol class="tut-steps">
+            <li>Enter the numbers for the last day.</li>
+            <li>Open the Meeting at the agreed time.</li>
+            <li>Review the reds and record the deviations.</li>
+            <li>Agree on the actions and call for help.</li>
+            <li>Follow up the actions until they are done.</li>
+          </ol>
+          <a class="btn btn-primary tut-go" href="gd.html">Start: go to the boards</a>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  </main>
+</div>
+
+      </div>
+  
+    </div>
+  </div>
+  
+<div class="demo-ribbon"><span>Demo · sample data</span><a href="../../">Back to portfolio</a></div><div class="demo-toast" role="status" data-msg="This action is turned off in the demo." hidden></div><link rel="stylesheet" href="../static/demo.css"><script src="../static/demo.js"></script>
+</body>
+</html>

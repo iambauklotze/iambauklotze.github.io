@@ -1,234 +1,163 @@
-<!doctype html>
-<html lang="en">
+
+<!DOCTYPE html>
+<html lang="pt-br">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EnxSol — Lean Manufacturing Solutions Platform</title>
-<meta name="description" content="A web platform of Lean tools for consulting work: Value Stream Mapping, 5S, daily management, statistical process control, standard operating procedures and a shared action plan. Django, PostgreSQL, HTMX, server-side SVG and PDF.">
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=1180">
+  <title>EnxSol · Plataforma de Soluções em Manufatura Enxuta</title>
+  
+  <link rel="icon" href="static/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="static/brand/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="static/brand/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="static/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#154193">
+  
+  
+  <meta name="description" content="Engenharia aplicada à solução de problemas e à tomada de decisão: valor entregue ao cliente.">
+  
+  
+  
+  <link rel="stylesheet" href="static/css/app.css">
+  
+<meta name="robots" content="noindex, nofollow">
 <style>
-  :root {
-    color-scheme: light;
-    --paper: #fbf8f3; --surface: #fffdf9; --ink: #3c4250; --muted: #646c79; --line: #e4ddd2;
-    --blue: #6f9fd3; --blue-ink: #3f72b0; --blue-soft: #dce9f6; --green-soft: #d6eddf; --peach-soft: #fbe3d4;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.6;
-         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  a { color: var(--blue-ink); }
-  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1rem; }
-  .top { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; font-size: .92rem; }
-  .top a { text-decoration: none; }
-  .lang { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 2rem;
-          padding: .3rem .8rem; font: inherit; cursor: pointer; }
-  header.hero { text-align: center; padding: 2.5rem 0 1.5rem; }
-  .blocks { width: min(18rem, 70vw); height: auto; }
-  h1 { font-family: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif; font-weight: 300;
-       color: var(--blue); font-size: clamp(2.2rem, 7vw, 3.4rem); letter-spacing: .04em; margin: .5rem 0 .25rem; }
-  .tagline { font-size: 1.1rem; color: var(--muted); max-width: 40rem; margin: 0 auto; }
-  .chips { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; margin: 1.25rem 0 0; padding: 0; list-style: none; }
-  .chips li { background: var(--surface); border: 1px solid var(--line); border-radius: 2rem; padding: .2rem .75rem; font-size: .85rem; }
-  .note { margin: 1.5rem auto 0; max-width: 40rem; font-size: .85rem; color: var(--muted); background: var(--blue-soft);
-          border-radius: .75rem; padding: .6rem .9rem; text-align: center; }
-  section { padding: 2.5rem 0 0; }
-  h2 { font-size: 1.35rem; margin: 0 0 .25rem; }
-  .lead { color: var(--muted); margin: 0 0 1.25rem; }
-  .shot { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; overflow: hidden;
-          box-shadow: 0 18px 40px -28px rgb(31 59 92 / .35); }
-  .shot img { display: block; width: 100%; height: auto; }
-  figure { margin: 0; }
-  figcaption { font-size: .88rem; color: var(--muted); margin-top: .5rem; }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; align-items: start; }
-  .spaced { margin-top: 1.25rem; }
-  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-  .feature { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; padding: 1rem 1.1rem; }
-  .feature h3 { font-size: 1rem; margin: 0 0 .3rem; }
-  .feature p { margin: 0; font-size: .92rem; color: var(--muted); }
-  .feature:nth-child(3n+1) { background: linear-gradient(var(--blue-soft), var(--surface) 60%); }
-  .feature:nth-child(3n+2) { background: linear-gradient(var(--green-soft), var(--surface) 60%); }
-  .feature:nth-child(3n) { background: linear-gradient(var(--peach-soft), var(--surface) 60%); }
-  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 3rem 0 2rem; }
-  @media (max-width: 800px) {
-    .grid-2, .grid-3, .features { grid-template-columns: 1fr; }
-  }
+  .landing { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+             gap: 18px; padding: 48px 20px; text-align: center; background: var(--paper); }
+  .landing .logo { width: 64px; height: 64px; }
+  .landing .acronym { font: 900 20px var(--font-display); letter-spacing: .02em; color: var(--orange); margin-top: 8px; }
+  .landing h1 { font: 900 clamp(28px, 4.4vw, 44px)/1.12 var(--font-display); color: var(--navy); margin: 0; letter-spacing: -.01em; max-width: 42rem; }
+  .landing .tagline { color: var(--muted); font-size: 16px; margin: 0; max-width: 34rem; }
+  .landing .accent { width: 44px; height: 4px; border-radius: 2px; background: var(--orange); margin: 6px 0 10px; }
+  .sectors { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+             gap: 14px; width: min(100%, 60rem); }
+  .sector { text-align: left; background: #fff; border: 1px solid var(--line-soft); border-radius: 14px; padding: 18px 18px 16px; }
+  .sector .ico { width: 26px; height: 26px; }
+  .sector strong { display: block; font: 800 15px var(--font-display); color: var(--navy); margin: 10px 0 4px; }
+  .sector p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .sector .status { display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .sector.on .status { color: var(--pos); }
+  .sector.soon { opacity: .62; }
+  .sector.soon .status { color: var(--muted); }
+  .enter { margin-top: 22px; color: var(--navy); font-weight: 600; font-size: 15px; letter-spacing: .06em; text-decoration: none;
+           padding: 10px 18px; border-radius: 10px; }
+  .enter { display: inline-flex; align-items: center; gap: 8px; }
+  .enter .arrow { width: 16px; height: 16px; }   /* desenho, não o caractere "→" (a fonte Inter guardada no projeto não tem setas) */
+  .enter:hover, .enter:focus-visible { background: var(--azure-50); }
+  .landing .version { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  @media (max-width: 900px) { .sectors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
+
 </head>
 <body>
-<div class="wrap">
-  <nav class="top">
-    <a href="../" data-i18n="back">← Portfolio</a>
-    <button class="lang" type="button" id="langBtn" aria-label="Switch language">PT</button>
-  </nav>
+  
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10.5h18" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.8"/><path d="M10 21v-4h4v4"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" style="fill:var(--ico-accent,#E67E22);stroke:var(--ico-accent,#E67E22)"/><path d="M12.5 11.5L20 4M16.2 4h3.8v3.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><rect x="3.5" y="11" width="4.5" height="9" rx="1.2"/><rect x="9.8" y="4" width="4.5" height="16" rx="1.2" style="stroke:var(--ico-accent,#E67E22)"/><rect x="16" y="8" width="4.5" height="12" rx="1.2"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><rect x="2.5" y="8" width="7" height="8" rx="1.8"/><rect x="14.5" y="8" width="7" height="8" rx="1.8"/><path d="M10.2 12h3.6M12.4 10l2 2-2 2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5.2 5 6 5 9s-5 3.8-5 9M17 3c0 5.2-5 6-5 9s5 3.8 5 9"/><path d="M9.6 18.4h4.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.5h12.5l-2.8 3.8 2.8 3.7H5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3.5" y="12.5" width="5" height="8" rx="1.2"/><rect x="15.5" y="4.5" width="5" height="16" rx="1.2"/><path d="M9.8 10.5l4-4M10.3 6.5h3.5v3.5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><rect x="2.5" y="4" width="6.5" height="5.5" rx="1.4"/><rect x="15" y="14.5" width="6.5" height="5.5" rx="1.4"/><path d="M9 6.8h3.5a3.5 3.5 0 0 1 3.5 3.5v4.2M13.9 12.6L16 14.6l2.1-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M9.3 13h6.4M9.3 17h6.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.8 17a8.2 8.2 0 1 1 16.4 0"/><path d="M12 17l4.2-5.2" style="stroke:var(--ico-accent,#E67E22)"/><circle cx="12" cy="17" r="1.4"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 2.8c3.6 1.9 5.6 5.3 5.6 9.4L12 17.2l-5.6-5c0-4.1 2-7.5 5.6-9.4z"/><circle cx="12" cy="9.4" r="1.9" style="stroke:var(--ico-accent,#E67E22)"/><path d="M8.2 19.2l-1 2.6M12 19.6v2.4M15.8 19.2l1 2.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-checklist" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="M8.6 12.6l2.2 2.2 4.6-4.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1.8"/><path d="M12 17v3.5M8.5 20.5h7"/><path d="M6.5 13.5l3-3.2 2.6 2 4.4-4.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-spc" viewBox="0 0 24 24"><path d="M3 5.5h3.5M9.5 5.5h3.5M16 5.5h3.5M3 18.5h3.5M9.5 18.5h3.5M16 18.5h3.5"/><path d="M3 12h18" style="opacity:.5"/><path d="M4 13l3.4-3.6 3.2 4.4 3.4-6 3.2 4.2 2.8-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-pop" viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14.5 3v4.5H19"/><path d="M9 11.5h1.4M9 15h1.4M9 18.4h1.4" style="stroke:var(--ico-accent,#E67E22)"/><path d="M12.6 11.5h3.6M12.6 15h3.6M12.6 18.4h3.6"/></symbol>
+    <symbol id="i-forecast" viewBox="0 0 24 24"><path d="M3 3.5V20.5H21"/><path d="M6 16l3.5-4.5 3 2.5 2-3"/><path d="M14.5 11l1.8-2M17.9 7.2l1.8-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-safety" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-quality" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6.5"/><path d="M8.5 15.5L7 21l5-2.5 5 2.5-1.5-5.5"/><path d="M9.4 10l1.8 1.8 3.4-3.5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-productivity" viewBox="0 0 24 24"><path d="M13.5 2.5L5 13.5h6l-1 8 8.5-11h-6z" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c2.8-1.2 5.5-1.2 8 .6v14c-2.5-1.8-5.2-1.8-8-.6z"/><path d="M20 5.5c-2.8-1.2-5.5-1.2-8 .6v14c2.5-1.8 5.2-1.8 8-.6z"/><path d="M14.6 9.2c1.3-.5 2.5-.5 3.6 0M14.6 12.4c1.3-.5 2.5-.5 3.6 0" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" style="stroke:var(--ico-accent,#E67E22)"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/><circle cx="12" cy="12" r="6.6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M14.8 4.8l3.4 3.4L8.6 17.8H5.2v-3.4z"/><path d="M12.6 7l3.4 3.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9.5 9v11"/><path d="M13 11.8h5M13 17.3h5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L21.5 20h-19z"/><path d="M12 9.5v5M12 17.4v.1" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8.5a2 2 0 0 1 2-2h2.3l1.6-2.2h5.2l1.6 2.2h2.3a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+  </defs>
+</svg>
 
-  <header class="hero">
-    <!-- Um fluxo de valor em aquarela: três processos, dois estoques e a régua de tempo -->
-    <svg class="blocks" viewBox="0 0 400 200" role="img" aria-hidden="true">
-      <defs>
-        <filter id="aquarela" x="-10%" y="-10%" width="120%" height="120%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="ruido"/>
-          <feDisplacementMap in="SourceGraphic" in2="ruido" scale="7" xChannelSelector="R" yChannelSelector="G" result="borda"/>
-          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="3" seed="9" result="manchas"/>
-          <feColorMatrix in="manchas" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 0.35" result="alfa"/>
-          <feComposite in="borda" in2="alfa" operator="in" result="tinta"/>
-          <feMorphology in="borda" operator="erode" radius="2.5" result="miolo"/>
-          <feComposite in="borda" in2="miolo" operator="out" result="contorno"/>
-          <feGaussianBlur in="contorno" stdDeviation="0.8" result="contornoSuave"/>
-          <feMerge><feMergeNode in="tinta"/><feMergeNode in="contornoSuave"/></feMerge>
-        </filter>
-      </defs>
-      <g filter="url(#aquarela)" style="mix-blend-mode: multiply">
-        <rect x="30" y="52" width="80" height="22" fill="#f5d78e"/><rect x="30" y="76" width="80" height="52" fill="#9cc3e6"/>
-        <rect x="160" y="52" width="80" height="22" fill="#f5d78e"/><rect x="160" y="76" width="80" height="52" fill="#b5dcc5"/>
-        <rect x="290" y="52" width="80" height="22" fill="#f5d78e"/><rect x="290" y="76" width="80" height="52" fill="#c9b8e8"/>
-        <path d="M135 70 L154 104 H116 Z" fill="#f6c3a3"/>
-        <path d="M265 70 L284 104 H246 Z" fill="#f2b5c4"/>
-        <path d="M30 170 H110 V150 H160 V170 H240 V150 H290 V170 H370 V180 H280 V160 H250 V180 H150 V160 H120 V180 H30 Z" fill="#9cc3e6"/>
-      </g>
-    </svg>
-    <h1>EnxSol</h1>
-    <p class="tagline" data-i18n="tagline">Lean Manufacturing Solutions Platform: a web app of Lean tools for consulting work. Fill in the client's process data once and hand back maps, indicators and professional reports.</p>
-    <ul class="chips">
-      <li>Python</li><li>Django 5.2</li><li>PostgreSQL</li><li>HTMX</li><li>Server-side SVG</li><li>WeasyPrint</li>
-      <li>Gunicorn · Nginx</li><li>AWS Lightsail</li><li>PT · EN</li>
-    </ul>
-    <p class="note" data-i18n="note">The source code is private and the platform is not open to public sign-up. All screenshots show the Portuguese interface with fictitious sample data.</p>
-  </header>
-
-  <section>
-    <h2 data-i18n="hub_t">One project, several tools</h2>
-    <p class="lead" data-i18n="hub_d">Client → project (a product family) → one instance of each tool. Every tool is an independent module that publishes a few key indicators for the others to read.</p>
-    <figure><a class="shot" href="images/projeto.webp"><img src="images/projeto.webp" width="1280" height="1391" loading="lazy" alt="Project page listing the tools: Value Stream Map, 5S, daily management, SPC, standard operating procedures, shared indicators and action plan"></a></figure>
-  </section>
-
-  <section>
-    <h2 data-i18n="vsm_t">Value Stream Mapping</h2>
-    <p class="lead" data-i18n="vsm_d">Shifts, demand, process steps and inventories go in; takt time, line balancing, lead time and productivity gain come out — for the current and the future state, with the map drawn automatically.</p>
-    <figure><a class="shot" href="images/vsm-mapa.webp"><img src="images/vsm-mapa.webp" width="1538" height="812" loading="lazy" alt="Value stream map with supplier, customer, production control, process boxes, inventory triangles, a Kaizen burst and the timeline"></a><figcaption data-i18n="cap_map">The generated map. Elements can be dragged, with mouse or touch, and the arrows follow.</figcaption></figure>
-    <div class="grid-2 spaced">
-      <figure><a class="shot" href="images/vsm-gbo.webp"><img src="images/vsm-gbo.webp" width="1016" height="1217" loading="lazy" alt="Line balancing table and chart of cycle time per step against takt time"></a><figcaption data-i18n="cap_gbo">Line balancing against takt time. A step can have its own schedule, such as a machine running 24 h.</figcaption></figure>
-      <figure><a class="shot" href="images/vsm-comparativo.webp"><img src="images/vsm-comparativo.webp" width="1280" height="1026" loading="lazy" alt="Current versus future state indicators side by side with productivity gain and lead time reduction"></a><figcaption data-i18n="cap_comp">Current × future state: what the Kaizen buys.</figcaption></figure>
-    </div>
-  </section>
-
-  <section>
-    <h2 data-i18n="pdf_t">The deliverable: a PDF report</h2>
-    <p class="lead" data-i18n="pdf_d">Generated on the server from the same calculation as the screens: cover with the results, both states, the comparison and the maps.</p>
-    <div class="grid-3">
-      <figure><a class="shot" href="images/pdf-1.webp"><img src="images/pdf-1.webp" width="834" height="1179" loading="lazy" alt="Report cover with a summary of results"></a><figcaption data-i18n="cap_pdf1">Cover and summary.</figcaption></figure>
-      <figure><a class="shot" href="images/pdf-3.webp"><img src="images/pdf-3.webp" width="834" height="1179" loading="lazy" alt="Report page with balancing chart and process flowchart"></a><figcaption data-i18n="cap_pdf2">Balancing chart and flowchart.</figcaption></figure>
-      <figure><a class="shot" href="images/pdf-8.webp"><img src="images/pdf-8.webp" width="834" height="1179" loading="lazy" alt="Report page comparing current and future state"></a><figcaption data-i18n="cap_pdf3">Current × future state.</figcaption></figure>
-    </div>
-  </section>
-
-  <section>
-    <h2 data-i18n="five_t">5S maturity assessment</h2>
-    <p class="lead" data-i18n="five_d">Audit by sector with photos as evidence, a score per sense, radar and trend between assessments, and a 5W2H action plan.</p>
-    <figure><a class="shot" href="images/5s-setor.webp"><img src="images/5s-setor.webp" width="1280" height="1235" loading="lazy" alt="5S sector history: latest and first score, radar chart and score trend"></a></figure>
-  </section>
-
-  <section>
-    <h2 data-i18n="daily_t">Daily management</h2>
-    <p class="lead" data-i18n="daily_d">The shop-floor meeting board: the team's commitment, daily indicators in green or orange against target, and problem solving with a Pareto chart.</p>
-    <figure><a class="shot" href="images/gd-quadro.webp"><img src="images/gd-quadro.webp" width="1280" height="1566" loading="lazy" alt="Daily management board with commitment, weekly indicator grid and monthly charts"></a><figcaption data-i18n="cap_board">The week at a glance; the same board prints as a PDF, filled in or blank.</figcaption></figure>
-    <figure class="spaced"><a class="shot" href="images/gd-problemas.webp"><img src="images/gd-problemas.webp" width="1016" height="519" loading="lazy" alt="Pareto chart of problem types"></a><figcaption data-i18n="cap_pareto">Which problems deserve root-cause analysis first.</figcaption></figure>
-  </section>
-
-  <section>
-    <h2 data-i18n="spc_t">Statistical process control and standard procedures</h2>
-    <p class="lead" data-i18n="spc_d">Control charts (X̄-R, I-MR, p) with Western Electric rules and capability indices; and operating procedures with revisions, training records and export to PDF and Word.</p>
-    <div class="grid-2">
-      <figure><a class="shot" href="images/cep.webp"><img src="images/cep.webp" width="1016" height="1039" loading="lazy" alt="X-bar and R control charts with one point out of control"></a><figcaption data-i18n="cap_spc">An out-of-control point, flagged with the rule it broke.</figcaption></figure>
-      <figure><a class="shot" href="images/pop.webp"><img src="images/pop.webp" width="1280" height="1400" loading="lazy" alt="Approved standard operating procedure document preview"></a><figcaption data-i18n="cap_pop">An approved revision is locked; changing it opens a new one.</figcaption></figure>
-    </div>
-  </section>
-
-  <section>
-    <h2 data-i18n="plan_t">One action plan, on notebook or tablet</h2>
-    <p class="lead" data-i18n="plan_d">Actions from every tool land in one panel, with overdue and rescheduled ones highlighted. Screens are built for notebooks and tablets, with touch-sized targets for use on the shop floor.</p>
-    <figure><a class="shot" href="images/plano.webp"><img src="images/plano.webp" width="1280" height="1112" loading="lazy" alt="Action plan panel gathering actions from daily management, 5S and SPC"></a></figure>
-    <figure class="spaced"><a class="shot" href="images/tablet-vsm.webp"><img src="images/tablet-vsm.webp" width="1180" height="820" loading="lazy" alt="Current state data entry on a tablet screen"></a><figcaption data-i18n="cap_tablet">Data entry on a tablet; everything is saved as you type.</figcaption></figure>
-  </section>
-
-  <section>
-    <h2 data-i18n="eng_t">Engineering highlights</h2>
-    <p class="lead" data-i18n="eng_d">A consultant's numbers end up in front of the business owner, so they have to be right.</p>
-    <div class="features">
-      <div class="feature"><h3 data-i18n="f1_t">One calculation engine</h3><p data-i18n="f1_d">Business math lives once, in pure Python with Decimal (never float). Screens, diagrams and PDF only consume it.</p></div>
-      <div class="feature"><h3 data-i18n="f2_t">Parity with the prototype</h3><p data-i18n="f2_d">The Value Stream Map was first a single-file HTML prototype, used as the specification; golden tests check the port gives the same numbers.</p></div>
-      <div class="feature"><h3 data-i18n="f3_t">No JavaScript framework</h3><p data-i18n="f3_d">Django templates and HTMX, charts drawn as SVG on the server, fonts and scripts self-hosted — no CDN.</p></div>
-      <div class="feature"><h3 data-i18n="f4_t">Data isolation and security</h3><p data-i18n="f4_d">Each consultant sees only their own clients; no public sign-up, login rate limiting, optional 2FA, uploaded photos served only after an ownership check.</p></div>
-      <div class="feature"><h3 data-i18n="f5_t">Production on a VPS</h3><p data-i18n="f5_d">Gunicorn + Nginx under systemd on AWS Lightsail, HTTPS, daily backups of database and files, and a one-command deploy that runs the tests first.</p></div>
-      <div class="feature"><h3 data-i18n="f6_t">1,170 automated tests</h3><p data-i18n="f6_d">Calculations, services, permissions and translations — plus real-browser checks of the interactive screens with headless Chromium.</p></div>
-    </div>
-  </section>
-
-  <footer>
-    <a href="../" data-i18n="back">← Portfolio</a> · bauklotze engineering · 2026
-  </footer>
+  
+      <div class="page page-flush">
+        
+        
+  <div class="lang-floating"><span class="lang-switch"><a class="lang-btn" style="text-decoration:none" href="en/index.html">EN</a></span>
 </div>
+  <main class="landing">
+    <svg class="logo" viewBox="0 0 42 42" aria-hidden="true">
+      <rect width="42" height="42" rx="11" fill="#154193"/>
+      <path d="M11 13l8 8-8 8" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M22 13l8 8-8 8" fill="none" stroke="#E67E22" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="acronym">EnxSol</div>
+    <h1>Plataforma de Soluções em Manufatura Enxuta</h1>
+    <p class="tagline">Ferramentas de Lean Manufacturing em um só lugar.</p>
+    <div class="accent"></div>
+    <ul class="sectors">
+      
+        <li class="sector on">
+          <svg class="ico"><use href="#i-map"/></svg>
+          <strong>VSM — Value Stream Map</strong>
+          <p>Mapa de fluxo de valor, takt time e balanceamento</p>
+          <span class="status">Disponível</span>
+        </li>
+      
+        <li class="sector on">
+          <svg class="ico"><use href="#i-checklist"/></svg>
+          <strong>5S</strong>
+          <p>Auditoria e organização do posto de trabalho</p>
+          <span class="status">Disponível</span>
+        </li>
+      
+        <li class="sector on">
+          <svg class="ico"><use href="#i-board"/></svg>
+          <strong>GD — Gerenciamento Diário</strong>
+          <p>Indicadores do dia e reunião de 5 minutos</p>
+          <span class="status">Disponível</span>
+        </li>
+      
+        <li class="sector on">
+          <svg class="ico"><use href="#i-spc"/></svg>
+          <strong>CEP — Controle Estatístico de Processo</strong>
+          <p>Cartas de controle e capabilidade</p>
+          <span class="status">Disponível</span>
+        </li>
+      
+        <li class="sector on">
+          <svg class="ico"><use href="#i-pop"/></svg>
+          <strong>P.O.P — Procedimento Operacional Padrão</strong>
+          <p>Procedimentos padronizados com o passo a passo</p>
+          <span class="status">Disponível</span>
+        </li>
+      
+        <li class="sector soon">
+          <svg class="ico"><use href="#i-forecast"/></svg>
+          <strong>Predição de Demanda</strong>
+          <p>Previsão da demanda a partir do histórico</p>
+          <span class="status">Em breve</span>
+        </li>
+      
+        <li class="sector on">
+          <svg class="ico"><use href="#i-flag"/></svg>
+          <strong>Plano de Ação</strong>
+          <p>Ações, responsáveis e prazos</p>
+          <span class="status">Disponível</span>
+        </li>
+      
+    </ul>
+    <a class="enter" href="projetos.html">entrar<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <span class="version">v0.5.0</span>
+  </main>
 
-<script>
-  // Inglês por padrão, como o portfólio; o botão alterna para português.
-  const pt = {
-    back: "← Portfólio",
-    tagline: "Plataforma de Soluções em Manufatura Enxuta: um app web de ferramentas Lean para o trabalho de consultoria. Preencha uma vez os dados do processo do cliente e entregue mapas, indicadores e relatórios profissionais.",
-    note: "O código-fonte é privado e a plataforma não tem cadastro público. Todas as capturas usam dados fictícios de exemplo.",
-    hub_t: "Um projeto, várias ferramentas",
-    hub_d: "Cliente → projeto (família de produto) → uma instância de cada ferramenta. Cada ferramenta é um módulo independente que publica poucos indicadores-chave para as outras lerem.",
-    vsm_t: "Mapa de Fluxo de Valor",
-    vsm_d: "Entram turnos, demanda, etapas do processo e estoques; saem takt time, balanceamento, lead time e ganho de produtividade — no estado presente e no futuro, com o mapa desenhado automaticamente.",
-    cap_map: "O mapa gerado. Os elementos podem ser arrastados, com mouse ou toque, e as setas acompanham.",
-    cap_gbo: "Balanceamento contra o takt time. Uma etapa pode ter regime próprio, como uma máquina que roda 24 h.",
-    cap_comp: "Estado presente × futuro: o que o Kaizen entrega.",
-    pdf_t: "A entrega: um relatório em PDF",
-    pdf_d: "Gerado no servidor com o mesmo cálculo das telas: capa com os resultados, os dois estados, o comparativo e os mapas.",
-    cap_pdf1: "Capa e resumo.",
-    cap_pdf2: "Balanceamento e fluxograma.",
-    cap_pdf3: "Estado presente × futuro.",
-    five_t: "Diagnóstico de maturidade 5S",
-    five_d: "Auditoria por setor com fotos como evidência, nota por senso, radar e evolução entre diagnósticos e plano de ação 5W2H.",
-    daily_t: "Gerenciamento diário",
-    daily_d: "O quadro da reunião no chão de fábrica: o compromisso da equipe, indicadores do dia em verde ou laranja contra a meta e solução de problemas com gráfico de Pareto.",
-    cap_board: "A semana num olhar; o mesmo quadro sai em PDF, preenchido ou em branco.",
-    cap_pareto: "Quais problemas merecem análise de causa primeiro.",
-    spc_t: "Controle estatístico de processo e procedimentos padrão",
-    spc_d: "Cartas de controle (X̄-R, I-MR, p) com as regras de Western Electric e índices de capabilidade; e procedimentos operacionais com revisões, registro de treinamento e exportação em PDF e Word.",
-    cap_spc: "Um ponto fora de controle, apontado com a regra que ele quebrou.",
-    cap_pop: "Revisão aprovada fica travada; para mudar, abre-se uma nova.",
-    plan_t: "Um plano de ação só, no notebook ou no tablet",
-    plan_d: "As ações de todas as ferramentas caem num painel só, com as atrasadas e replanejadas em destaque. As telas são feitas para notebook e tablet, com alvos de toque para uso no chão de fábrica.",
-    cap_tablet: "Preenchimento num tablet; tudo é salvo enquanto se digita.",
-    eng_t: "Destaques de engenharia",
-    eng_d: "Os números do consultor vão parar na mesa do empresário, então precisam estar certos.",
-    f1_t: "Um único motor de cálculo",
-    f1_d: "As contas do negócio existem uma vez só, em Python puro com Decimal (nunca float). Telas, diagramas e PDF apenas as consomem.",
-    f2_t: "Paridade com o protótipo",
-    f2_d: "O Mapa de Fluxo de Valor nasceu como um protótipo em um único HTML, usado como especificação; testes de referência conferem que a versão nova dá os mesmos números.",
-    f3_t: "Sem framework JavaScript",
-    f3_d: "Templates do Django e HTMX, gráficos em SVG desenhados no servidor, fontes e scripts hospedados no próprio app — sem CDN.",
-    f4_t: "Isolamento de dados e segurança",
-    f4_d: "Cada consultor vê só os próprios clientes; sem cadastro público, limite de tentativas de login, 2FA opcional e fotos enviadas servidas só depois de conferir o dono.",
-    f5_t: "Produção numa VPS",
-    f5_d: "Gunicorn + Nginx com systemd na AWS Lightsail, HTTPS, backup diário do banco e dos arquivos e publicação com um comando que roda os testes antes.",
-    f6_t: "1.170 testes automatizados",
-    f6_d: "Cálculos, serviços, permissões e traduções — além de testes das telas interativas em navegador real com Chromium headless."
-  };
-  const en = {};
-  document.querySelectorAll('[data-i18n]').forEach(el => { en[el.dataset.i18n] = el.textContent; });
-  let lang = 'en';
-  try { lang = localStorage.getItem('enx-lang') || 'en'; } catch (e) {}
-  function apply() {
-    const dict = lang === 'pt' ? pt : en;
-    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = dict[el.dataset.i18n]; });
-    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
-    document.getElementById('langBtn').textContent = lang === 'pt' ? 'EN' : 'PT';
-  }
-  document.getElementById('langBtn').addEventListener('click', () => {
-    lang = lang === 'pt' ? 'en' : 'pt';
-    try { localStorage.setItem('enx-lang', lang); } catch (e) {}
-    apply();
-  });
-  apply();
-</script>
+      </div>
+  
+<div class="demo-ribbon"><span>Demonstração · dados fictícios</span><a href="../">Voltar ao portfólio</a></div><div class="demo-toast" role="status" data-msg="Nesta demonstração, esta ação está desligada." hidden></div><link rel="stylesheet" href="static/demo.css"><script src="static/demo.js"></script>
 </body>
 </html>

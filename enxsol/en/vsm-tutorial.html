@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  
+  <meta name="viewport" content="width=1180">
+  <title>EnxSol · VSM tutorial</title>
+  
+  <link rel="icon" href="../static/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../static/brand/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../static/brand/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../static/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#154193">
+  
+  
+  <meta name="description" content="Applied engineering for problem solving and decision making: value delivered to the client.">
+  
+  
+  
+  <link rel="stylesheet" href="../static/css/app.css">
+  <link rel="stylesheet" href="../static/mfv/mfv.css">
+<script src="../static/mfv/mfv.js" defer></script>
+</head>
+<body>
+  
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10.5h18" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.8"/><path d="M10 21v-4h4v4"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" style="fill:var(--ico-accent,#E67E22);stroke:var(--ico-accent,#E67E22)"/><path d="M12.5 11.5L20 4M16.2 4h3.8v3.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><rect x="3.5" y="11" width="4.5" height="9" rx="1.2"/><rect x="9.8" y="4" width="4.5" height="16" rx="1.2" style="stroke:var(--ico-accent,#E67E22)"/><rect x="16" y="8" width="4.5" height="12" rx="1.2"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><rect x="2.5" y="8" width="7" height="8" rx="1.8"/><rect x="14.5" y="8" width="7" height="8" rx="1.8"/><path d="M10.2 12h3.6M12.4 10l2 2-2 2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5.2 5 6 5 9s-5 3.8-5 9M17 3c0 5.2-5 6-5 9s5 3.8 5 9"/><path d="M9.6 18.4h4.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.5h12.5l-2.8 3.8 2.8 3.7H5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3.5" y="12.5" width="5" height="8" rx="1.2"/><rect x="15.5" y="4.5" width="5" height="16" rx="1.2"/><path d="M9.8 10.5l4-4M10.3 6.5h3.5v3.5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><rect x="2.5" y="4" width="6.5" height="5.5" rx="1.4"/><rect x="15" y="14.5" width="6.5" height="5.5" rx="1.4"/><path d="M9 6.8h3.5a3.5 3.5 0 0 1 3.5 3.5v4.2M13.9 12.6L16 14.6l2.1-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M9.3 13h6.4M9.3 17h6.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.8 17a8.2 8.2 0 1 1 16.4 0"/><path d="M12 17l4.2-5.2" style="stroke:var(--ico-accent,#E67E22)"/><circle cx="12" cy="17" r="1.4"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 2.8c3.6 1.9 5.6 5.3 5.6 9.4L12 17.2l-5.6-5c0-4.1 2-7.5 5.6-9.4z"/><circle cx="12" cy="9.4" r="1.9" style="stroke:var(--ico-accent,#E67E22)"/><path d="M8.2 19.2l-1 2.6M12 19.6v2.4M15.8 19.2l1 2.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-checklist" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="M8.6 12.6l2.2 2.2 4.6-4.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1.8"/><path d="M12 17v3.5M8.5 20.5h7"/><path d="M6.5 13.5l3-3.2 2.6 2 4.4-4.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-spc" viewBox="0 0 24 24"><path d="M3 5.5h3.5M9.5 5.5h3.5M16 5.5h3.5M3 18.5h3.5M9.5 18.5h3.5M16 18.5h3.5"/><path d="M3 12h18" style="opacity:.5"/><path d="M4 13l3.4-3.6 3.2 4.4 3.4-6 3.2 4.2 2.8-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-pop" viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14.5 3v4.5H19"/><path d="M9 11.5h1.4M9 15h1.4M9 18.4h1.4" style="stroke:var(--ico-accent,#E67E22)"/><path d="M12.6 11.5h3.6M12.6 15h3.6M12.6 18.4h3.6"/></symbol>
+    <symbol id="i-forecast" viewBox="0 0 24 24"><path d="M3 3.5V20.5H21"/><path d="M6 16l3.5-4.5 3 2.5 2-3"/><path d="M14.5 11l1.8-2M17.9 7.2l1.8-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-safety" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-quality" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6.5"/><path d="M8.5 15.5L7 21l5-2.5 5 2.5-1.5-5.5"/><path d="M9.4 10l1.8 1.8 3.4-3.5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-productivity" viewBox="0 0 24 24"><path d="M13.5 2.5L5 13.5h6l-1 8 8.5-11h-6z" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c2.8-1.2 5.5-1.2 8 .6v14c-2.5-1.8-5.2-1.8-8-.6z"/><path d="M20 5.5c-2.8-1.2-5.5-1.2-8 .6v14c2.5-1.8 5.2-1.8 8-.6z"/><path d="M14.6 9.2c1.3-.5 2.5-.5 3.6 0M14.6 12.4c1.3-.5 2.5-.5 3.6 0" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" style="stroke:var(--ico-accent,#E67E22)"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/><circle cx="12" cy="12" r="6.6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M14.8 4.8l3.4 3.4L8.6 17.8H5.2v-3.4z"/><path d="M12.6 7l3.4 3.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9.5 9v11"/><path d="M13 11.8h5M13 17.3h5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L21.5 20h-19z"/><path d="M12 9.5v5M12 17.4v.1" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8.5a2 2 0 0 1 2-2h2.3l1.6-2.2h5.2l1.6 2.2h2.3a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+  </defs>
+</svg>
+
+  
+  <div class="app">
+    <aside class="side">
+      <a class="side-brand" href="projetos.html" aria-label="EnxSol — home">
+        <svg class="logo" viewBox="0 0 42 42" aria-hidden="true">
+          <rect width="42" height="42" rx="11" fill="#154193"/>
+          <path d="M11 13l8 8-8 8" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 13l8 8-8 8" fill="none" stroke="#E67E22" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span><span class="mark">EnxSol</span><span class="sub">Lean Manufacturing Solutions</span></span>
+      </a>
+      <nav class="side-nav">
+        
+  <a class="navlink" href="projetos.html"><svg class="ico"><use href="#i-folder"/></svg>Clients and projects</a>
+  <div class="side-project"><strong>Semiconductors</strong><span>Cliente Exemplo (demonstração)</span></div>
+
+  <div class="navgroup-label">VSM - Value Stream Map</div>
+  <a class="navlink" href="vsm-presente.html"><svg class="ico"><use href="#i-bars"/></svg>Current State</a>
+  <a class="navlink" href="vsm-futuro.html"><svg class="ico"><use href="#i-rocket"/></svg>Future State</a>
+  <a class="navlink" href="vsm-comparativo.html"><svg class="ico"><use href="#i-compare"/></svg>Comparison</a>
+  <a class="navlink" href="vsm-mapa.html"><svg class="ico"><use href="#i-map"/></svg>Value Stream Map</a>
+  <a class="navlink active" href="vsm-tutorial.html"><svg class="ico"><use href="#i-book"/></svg>Tutorial</a>
+
+  
+
+  <div class="navgroup-label">Project</div>
+  <a class="navlink" href="indicadores.html"><svg class="ico"><use href="#i-gauge"/></svg>Shared indicators</a>
+  <a class="navlink" href="plano-de-acao.html"><svg class="ico"><use href="#i-flag"/></svg>Action Plan</a>
+  <a class="navlink" href="arquivos/relatorio-vsm.pdf" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pdf"/></svg>PDF report</a>
+  <a class="navlink" href="projeto.html"><svg class="ico"><use href="#i-back"/></svg>Back to the project</a>
+
+      </nav>
+      <div class="side-user">
+        <span class="avatar" aria-hidden="true">d</span>
+        <span class="who">demo</span>
+        
+        <form method="post" action="#" data-demo-off><button type="submit">Sign out</button></form>
+      </div>
+      <div class="side-version"><span>EnxSol · v0.5.0</span><span class="lang-switch"><a class="lang-btn" style="text-decoration:none" href="../vsm-tutorial.html">PT</a></span>
+</div>
+    </aside>
+    <div class="app-main">
+  
+      <div class="page page-flush">
+        
+        
+<div class="mfv mfv-shell">
+  <main class="mfv-main">
+    <a class="back-link" href="projeto.html"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>Back to the project</a>
+
+    
+  <header class="banner">
+    <div>
+      <div class="kicker">VSM - Value Stream Map</div>
+      <h1>VSM tutorial</h1>
+    </div>
+  </header>
+
+  
+  <div class="tutorial">
+    <p class="tut-intro">From zero to delivery to the client: what the Value Stream Map is, the concepts it uses (Takt Time, bottleneck, inventories and lead time), how to fill in the Current and Future States in the platform and how to read and deliver the result. Read it in order the first time; afterwards, come back to the card you need. About a 20-minute read.</p>
+    <nav class="tut-index" aria-label="Tutorial parts">
+      <a href="#parte-1"><span>1</span>Understand the VSM</a>
+      <a href="#parte-2"><span>2</span>Use the platform</a>
+      <a href="#parte-3"><span>3</span>Read the results and deliver</a>
+    </nav>
+
+    
+    <section class="tut-part tut-part-1" id="parte-1">
+      <h2 class="tut-part-title"><span>Part 1</span>Understand the VSM</h2>
+      <div class="tut-trail">
+
+        <article class="tut-card" id="card-1">
+          <header class="tut-head"><span class="tut-num">1</span><span class="tut-icon"><svg class="ico"><use href="#i-map"/></svg></span><h3>What the Value Stream Map is</h3></header>
+          <p>The Value Stream Map (VSM) draws on a single sheet the path of a product family, from supplier to customer: the process steps, the times, the people and the inventories between one step and the next.</p>
+          <p>It shows what is almost never seen day to day: how long the product spends being transformed (what adds value) and how long it sits idle, waiting. It is the starting point for deciding where to improve.</p>
+          <div class="tut-box tut-tip"><strong>Tip</strong>The map is made by walking the process (at the gemba), with a stopwatch and a clipboard — not in the office, with what the system says.</div>
+        </article>
+
+        <article class="tut-card" id="card-2">
+          <header class="tut-head"><span class="tut-num">2</span><span class="tut-icon"><svg class="ico"><use href="#i-compare"/></svg></span><h3>Product family and the two states</h3></header>
+          <ul class="tut-list">
+            <li><strong>Family</strong>: products that go through the same steps. In the platform, each family is a client project.</li>
+            <li><strong>Current State</strong>: how the process works today, with the measured data.</li>
+            <li><strong>Future State</strong>: how the process will work after the improvements (the kaizens) — the target to pursue.</li>
+          </ul>
+          <p>Comparing the two shows the business owner the expected gain: productivity, lead time and people.</p>
+        </article>
+
+        <article class="tut-card" id="card-3">
+          <header class="tut-head"><span class="tut-num">3</span><span class="tut-icon"><svg class="ico"><use href="#i-clock"/></svg></span><h3>Takt Time: the customer’s pace</h3></header>
+          <p>Takt Time is the pace at which the customer buys: every how many seconds the line must deliver one part to meet demand.</p>
+          <p class="tut-formula">Takt Time = available time per day ÷ daily demand</p>
+          <p>Example: 8 effective hours a day = 28,800 seconds; demand of 200 parts a day; Takt = 28,800 ÷ 200 = <strong>144 s</strong> per part.</p>
+          <div class="tut-box tut-tip"><strong>Tip</strong>The available time already excludes breaks and meals. Daily demand is the monthly demand divided by the working days.</div>
+        </article>
+
+        <article class="tut-card" id="card-4">
+          <header class="tut-head"><span class="tut-num">4</span><span class="tut-icon"><svg class="ico"><use href="#i-bars"/></svg></span><h3>Cycle time, bottleneck and balancing</h3></header>
+          <ul class="tut-list">
+            <li><strong>Cycle time (C/T)</strong>: how long a step takes to make one part.</li>
+            <li><strong>Bottleneck</strong>: the step with the longest C/T. If it exceeds the Takt, the line cannot keep up with demand — however fast the other steps are.</li>
+            <li><strong>Operations balancing (GBO)</strong>: compare each step’s C/T with the Takt and spread the work so that none is far above or far below it.</li>
+            <li><strong>Ideal operators</strong> = sum of the C/Ts ÷ Takt: how many people the line would need with the work well distributed.</li>
+          </ul>
+        </article>
+
+        <article class="tut-card" id="card-5">
+          <header class="tut-head"><span class="tut-num">5</span><span class="tut-icon"><svg class="ico"><use href="#i-hourglass"/></svg></span><h3>Inventories and lead time</h3></header>
+          <ul class="tut-list">
+            <li>Each inventory becomes <strong>days</strong>: idle parts ÷ daily demand. 400 parts with a demand of 200 a day = 2 days of waiting.</li>
+            <li><strong>Lead time</strong> = the sum of the days of all inventories, from the supplier to shipping.</li>
+            <li><strong>Value-added time</strong> = the sum of the C/Ts: the time in which the product is actually being transformed.</li>
+          </ul>
+          <div class="tut-box tut-warn"><strong>Watch out</strong>Lead time is almost always measured in days and value-added time in minutes. That difference is the waste the Future State has to tackle.</div>
+        </article>
+      </div>
+    </section>
+
+    
+    <section class="tut-part tut-part-2" id="parte-2">
+      <h2 class="tut-part-title"><span>Part 2</span>Use the platform</h2>
+      <div class="tut-trail">
+
+        <article class="tut-card" id="card-6">
+          <header class="tut-head"><span class="tut-num">6</span><span class="tut-icon"><svg class="ico"><use href="#i-flag"/></svg></span><h3>Open the project’s VSM</h3></header>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>In Clients and projects, open the project (the family) and click <strong>Open the VSM</strong>.</li>
+              <li>The sidebar holds the Current State, the Future State, the Comparison and the Value Stream Map.</li>
+              <li>Under “On this page”, the shortcuts take you straight to each section of the state.</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-tip"><strong>Tip</strong>Bluish fields are for you to fill in; grey ones are calculated by the platform; highlighted cards are the results. Everything you type is saved on its own.</div>
+        </article>
+
+        <article class="tut-card" id="card-7">
+          <header class="tut-head"><span class="tut-num">7</span><span class="tut-icon"><svg class="ico"><use href="#i-clock"/></svg></span><h3>Working hours and demand</h3></header>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>For each weekday, fill in the start, the end, the breaks and the meal. A blank day = a day not worked.</li>
+              <li>Enter the monthly demand and the working days.</li>
+              <li>In <strong>Family time availability</strong>, the share of the line’s time dedicated to this family (blank = all the time).</li>
+              <li>Choose the Takt unit (seconds, minutes or hours). The Takt is calculated right away.</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="tut-card" id="card-8">
+          <header class="tut-head"><span class="tut-num">8</span><span class="tut-icon"><svg class="ico"><use href="#i-table"/></svg></span><h3>Process steps (GBO)</h3></header>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>Choose the cycle time unit.</li>
+              <li>For each step, in process order: the name, the C/T, the number of operators and the uptime (the share of time the step is running).</li>
+              <li>Use <strong>+ add step</strong> if there are more steps; each one’s number comes from its position.</li>
+              <li>Mark as <strong>Kaizen</strong> the step where the improvement will focus (only one).</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-tip"><strong>Tip</strong>The balancing chart appears right below: each bar is a step, the dashed line is the Takt and the orange bar is the Kaizen step.</div>
+        </article>
+
+        <article class="tut-card" id="card-9">
+          <header class="tut-head"><span class="tut-num">9</span><span class="tut-icon"><svg class="ico"><use href="#i-hourglass"/></svg></span><h3>Inventories between steps</h3></header>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>In <strong>Lead Time</strong>, the first row is the incoming inventory (from the supplier to the 1st step).</li>
+              <li>Then, one inventory after each step; the last one is shipping, before the customer.</li>
+              <li>Type the counted parts; the days and the lead time are calculated.</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-warn"><strong>Watch out</strong>Count the parts actually sitting at each point on the day of the visit. Inventory guessed “off the top of your head” distorts the lead time.</div>
+        </article>
+
+        <article class="tut-card" id="card-10">
+          <header class="tut-head"><span class="tut-num">10</span><span class="tut-icon"><svg class="ico"><use href="#i-gauge"/></svg></span><h3>Machines that run without the shift</h3></header>
+          <p>Some steps carry on after people go home: an oven, a curing stage, a batch machine running day and night. Comparing their C/T straight with the shift Takt reports a bottleneck that does not exist.</p>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>In Line Balancing, tick <strong>Own schedule</strong> on the step row.</li>
+              <li>Enter the hours per day, the days per month and the machine availability.</li>
+              <li>Batch machine: pieces per batch, batch hours and number of machines. Continuous machine: the C/T of one machine in the step row.</li>
+              <li>In <strong>No. of Ops</strong>, only the fraction of human work (loading, unloading, cleaning). E.g. 0.2.</li>
+            </ol>
+          </div>
+          <p class="tut-formula">Shift C/T = actual C/T × shift time per month ÷ machine time per month</p>
+          <p>Example, with the same shift and a Takt of 144 s: 2 machines, 270 pieces per 48 h batch, 24 h a day, 27 days and 95% (615.6 h per month). The actual C/T is 320 s (222% of the Takt), but in the shift it is <strong>91.5 s</strong> (64%): not a bottleneck. The batch adds 1.63 working day to the lead time.</p>
+          <div class="tut-box tut-warn"><strong>Watch out</strong>Do not enter as inventory what is inside the machine (its time already counts), and do not mark a machine with an operator fraction as Kaizen without checking productivity: it gets inflated.</div>
+        </article>
+
+        <article class="tut-card" id="card-11">
+          <header class="tut-head"><span class="tut-num">11</span><span class="tut-icon"><svg class="ico"><use href="#i-rocket"/></svg></span><h3>Design the Future State</h3></header>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>Open the <strong>Future State</strong> and use <strong>Copy from Current State</strong> to start from today’s data.</li>
+              <li>Change what the improvements will change: the Kaizen step’s C/T, operators, smaller inventories, a new schedule.</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-warn"><strong>Watch out</strong>Copying replaces all Future State data. Use it at the start, not after you have already adjusted the future.</div>
+        </article>
+      </div>
+    </section>
+
+    
+    <section class="tut-part tut-part-3" id="parte-3">
+      <h2 class="tut-part-title"><span>Part 3</span>Read the results and deliver</h2>
+      <div class="tut-trail">
+
+        <article class="tut-card" id="card-12">
+          <header class="tut-head"><span class="tut-num">12</span><span class="tut-icon"><svg class="ico"><use href="#i-target"/></svg></span><h3>Example: reading a line</h3></header>
+          <p>A fictitious 4-step line, 1 operator on each, calculated by the platform exactly as yours will be:</p>
+          <div class="tut-example-grid">
+            <div class="tut-chart"><svg width="560" height="230" viewBox="0 0 560 230"><line x1="46" y1="196" x2="448.8" y2="196" stroke="#D5DDEB"></line><rect x="68.2" y="74.7" width="56.4" height="121.3" fill="#154193" rx="2"></rect><text x="96.3" y="212" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#667799">1 - Cutting</text><rect x="168.9" y="34.3" width="56.4" height="161.7" fill="#E67E22" rx="2"></rect><text x="197.0" y="212" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#667799">2 - Welding</text><rect x="269.6" y="64.6" width="56.4" height="131.4" fill="#154193" rx="2"></rect><text x="297.8" y="212" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#667799">3 - Assembly</text><rect x="370.3" y="105.0" width="56.4" height="91.0" fill="#154193" rx="2"></rect><text x="398.5" y="212" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#667799">4 - Inspection</text><line x1="46" y1="50.4" x2="448.8" y2="50.4" stroke="#8F4208" stroke-width="1.3" stroke-dasharray="5,3"></line><text x="96.3" y="68.7" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#10264F">120.0</text><text x="197.0" y="28.3" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#10264F">160.0</text><text x="297.8" y="80.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#fff">130.0</text><text x="398.5" y="99.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#10264F">90.0</text><rect x="448.8" y="40.4" width="97.2" height="20" rx="3" fill="#8F4208"></rect><text x="497.4" y="54.4" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#fff">Takt 144.0 s</text></svg></div>
+            <div class="tut-data-wrap">
+              <table class="tut-data tut-scores">
+                <tbody>
+                  <tr><th scope="row">Takt Time</th><td>144 s</td></tr>
+                  <tr class="is-out"><th scope="row">Bottleneck — Welding</th><td>160 s</td></tr>
+                  <tr><th scope="row">Daily line capacity</th><td>180 / 200</td></tr>
+                  <tr><th scope="row">Ideal operators (balanced)</th><td>3.5 (4)</td></tr>
+                  <tr><th scope="row">Lead Time</th><td>10.5 days</td></tr>
+                  <tr><th scope="row">Value-added time</th><td>8.3 min</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <ul class="tut-list">
+            <li><strong>Welding</strong> takes 160 s, above the Takt of 144 s: it is the bottleneck. That is why the line makes 180 parts a day, below the 200 ordered.</li>
+            <li>With the work well distributed, 3.5 operators would be enough; today there are 4. What is missing is balance, not people.</li>
+            <li>The product takes 10.5 days to cross the plant, but only 8.3 minutes being transformed: the rest is waiting in inventories.</li>
+          </ul>
+        </article>
+
+        <article class="tut-card" id="card-13">
+          <header class="tut-head"><span class="tut-num">13</span><span class="tut-icon"><svg class="ico"><use href="#i-gauge"/></svg></span><h3>Result and productivity gain</h3></header>
+          <ul class="tut-list">
+            <li>In <strong>Result</strong>, each state shows the productivity of the Kaizen step: parts per hour per operator.</li>
+            <li>The <strong>Comparison</strong> puts the two states side by side and calculates the productivity gain (Future − Current) ÷ Current, the lead time reduction and the change in operators.</li>
+          </ul>
+          <div class="tut-box tut-tip"><strong>Tip</strong>If the Current and Future States use different time units, the Comparison converts everything before comparing.</div>
+        </article>
+
+        <article class="tut-card" id="card-14">
+          <header class="tut-head"><span class="tut-num">14</span><span class="tut-icon"><svg class="ico"><use href="#i-map"/></svg></span><h3>The Value Stream Map</h3></header>
+          <p>The map is drawn automatically from each state’s data: Supplier and Customer, Production Control, the process boxes with C/T, operators and uptime, the inventory triangles with parts and days, the Kaizen burst and the timeline ending in the lead time and the value-added time.</p>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>Open <strong>Value Stream Map</strong> and choose the Current or the Future State.</li>
+              <li>Turn on <strong>Move elements</strong> to drag boxes, triangles and frames; the arrows reconnect on their own and the position is saved.</li>
+              <li><strong>Restore automatic layout</strong> undoes the moves; <strong>Download map (SVG)</strong> saves the image.</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-warn"><strong>Watch out</strong>Supplier, Customer and Production Control appear as structural boxes: the platform does not yet collect delivery frequency or the information flow.</div>
+        </article>
+
+        <article class="tut-card" id="card-15">
+          <header class="tut-head"><span class="tut-num">15</span><span class="tut-icon"><svg class="ico"><use href="#i-pdf"/></svg></span><h3>Deliver the PDF report</h3></header>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>In the sidebar, click <strong>PDF report</strong>.</li>
+              <li>The report brings the cover, the Current State, the Future State, the Comparison and both maps (with the layout you left).</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-tip"><strong>Tip</strong>Present the Current State map first and let the business owner see the inventories and the bottleneck; only then show the Future and the gain.</div>
+        </article>
+
+        <article class="tut-card" id="card-16">
+          <header class="tut-head"><span class="tut-num">16</span><span class="tut-icon"><svg class="ico"><use href="#i-flow"/></svg></span><h3>The roadmap of a VSM with the client</h3></header>
+          <ol class="tut-steps">
+            <li>Choose the product family.</li>
+            <li>Measure the Current State at the gemba.</li>
+            <li>Enter the data and check Takt, bottleneck and lead time.</li>
+            <li>Design the Future State with the kaizens.</li>
+            <li>Deliver the PDF and follow up the improvements.</li>
+          </ol>
+          <a class="btn btn-primary tut-go" href="vsm-presente.html">Start: open the Current State</a>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  </main>
+</div>
+
+      </div>
+  
+    </div>
+  </div>
+  
+<div class="demo-ribbon"><span>Demo · sample data</span><a href="../../">Back to portfolio</a></div><div class="demo-toast" role="status" data-msg="This action is turned off in the demo." hidden></div><link rel="stylesheet" href="../static/demo.css"><script src="../static/demo.js"></script>
+</body>
+</html>

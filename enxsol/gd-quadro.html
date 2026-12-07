@@ -1,0 +1,596 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  
+  <meta name="viewport" content="width=1180">
+  <title>EnxSol · Gerenciamento Diário · Montagem — turno A</title>
+  
+  <link rel="icon" href="static/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="static/brand/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="static/brand/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="static/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#154193">
+  
+  
+  <meta name="description" content="Engenharia aplicada à solução de problemas e à tomada de decisão: valor entregue ao cliente.">
+  
+  
+  
+  <link rel="stylesheet" href="static/css/app.css">
+  <link rel="stylesheet" href="static/daily/daily.css">
+</head>
+<body>
+  
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10.5h18" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.8"/><path d="M10 21v-4h4v4"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" style="fill:var(--ico-accent,#E67E22);stroke:var(--ico-accent,#E67E22)"/><path d="M12.5 11.5L20 4M16.2 4h3.8v3.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><rect x="3.5" y="11" width="4.5" height="9" rx="1.2"/><rect x="9.8" y="4" width="4.5" height="16" rx="1.2" style="stroke:var(--ico-accent,#E67E22)"/><rect x="16" y="8" width="4.5" height="12" rx="1.2"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><rect x="2.5" y="8" width="7" height="8" rx="1.8"/><rect x="14.5" y="8" width="7" height="8" rx="1.8"/><path d="M10.2 12h3.6M12.4 10l2 2-2 2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5.2 5 6 5 9s-5 3.8-5 9M17 3c0 5.2-5 6-5 9s5 3.8 5 9"/><path d="M9.6 18.4h4.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.5h12.5l-2.8 3.8 2.8 3.7H5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3.5" y="12.5" width="5" height="8" rx="1.2"/><rect x="15.5" y="4.5" width="5" height="16" rx="1.2"/><path d="M9.8 10.5l4-4M10.3 6.5h3.5v3.5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><rect x="2.5" y="4" width="6.5" height="5.5" rx="1.4"/><rect x="15" y="14.5" width="6.5" height="5.5" rx="1.4"/><path d="M9 6.8h3.5a3.5 3.5 0 0 1 3.5 3.5v4.2M13.9 12.6L16 14.6l2.1-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M9.3 13h6.4M9.3 17h6.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.8 17a8.2 8.2 0 1 1 16.4 0"/><path d="M12 17l4.2-5.2" style="stroke:var(--ico-accent,#E67E22)"/><circle cx="12" cy="17" r="1.4"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 2.8c3.6 1.9 5.6 5.3 5.6 9.4L12 17.2l-5.6-5c0-4.1 2-7.5 5.6-9.4z"/><circle cx="12" cy="9.4" r="1.9" style="stroke:var(--ico-accent,#E67E22)"/><path d="M8.2 19.2l-1 2.6M12 19.6v2.4M15.8 19.2l1 2.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-checklist" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="M8.6 12.6l2.2 2.2 4.6-4.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1.8"/><path d="M12 17v3.5M8.5 20.5h7"/><path d="M6.5 13.5l3-3.2 2.6 2 4.4-4.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-spc" viewBox="0 0 24 24"><path d="M3 5.5h3.5M9.5 5.5h3.5M16 5.5h3.5M3 18.5h3.5M9.5 18.5h3.5M16 18.5h3.5"/><path d="M3 12h18" style="opacity:.5"/><path d="M4 13l3.4-3.6 3.2 4.4 3.4-6 3.2 4.2 2.8-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-pop" viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14.5 3v4.5H19"/><path d="M9 11.5h1.4M9 15h1.4M9 18.4h1.4" style="stroke:var(--ico-accent,#E67E22)"/><path d="M12.6 11.5h3.6M12.6 15h3.6M12.6 18.4h3.6"/></symbol>
+    <symbol id="i-forecast" viewBox="0 0 24 24"><path d="M3 3.5V20.5H21"/><path d="M6 16l3.5-4.5 3 2.5 2-3"/><path d="M14.5 11l1.8-2M17.9 7.2l1.8-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-safety" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-quality" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6.5"/><path d="M8.5 15.5L7 21l5-2.5 5 2.5-1.5-5.5"/><path d="M9.4 10l1.8 1.8 3.4-3.5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-productivity" viewBox="0 0 24 24"><path d="M13.5 2.5L5 13.5h6l-1 8 8.5-11h-6z" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c2.8-1.2 5.5-1.2 8 .6v14c-2.5-1.8-5.2-1.8-8-.6z"/><path d="M20 5.5c-2.8-1.2-5.5-1.2-8 .6v14c2.5-1.8 5.2-1.8 8-.6z"/><path d="M14.6 9.2c1.3-.5 2.5-.5 3.6 0M14.6 12.4c1.3-.5 2.5-.5 3.6 0" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" style="stroke:var(--ico-accent,#E67E22)"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/><circle cx="12" cy="12" r="6.6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M14.8 4.8l3.4 3.4L8.6 17.8H5.2v-3.4z"/><path d="M12.6 7l3.4 3.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9.5 9v11"/><path d="M13 11.8h5M13 17.3h5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L21.5 20h-19z"/><path d="M12 9.5v5M12 17.4v.1" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8.5a2 2 0 0 1 2-2h2.3l1.6-2.2h5.2l1.6 2.2h2.3a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+  </defs>
+</svg>
+
+  
+  <div class="app">
+    <aside class="side">
+      <a class="side-brand" href="projetos.html" aria-label="EnxSol — início">
+        <svg class="logo" viewBox="0 0 42 42" aria-hidden="true">
+          <rect width="42" height="42" rx="11" fill="#154193"/>
+          <path d="M11 13l8 8-8 8" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 13l8 8-8 8" fill="none" stroke="#E67E22" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span><span class="mark">EnxSol</span><span class="sub">Soluções em Manufatura Enxuta</span></span>
+      </a>
+      <nav class="side-nav">
+        
+  <a class="navlink" href="projetos.html"><svg class="ico"><use href="#i-folder"/></svg>Clientes e projetos</a>
+  <div class="side-project"><strong>Semiconductors</strong><span>Cliente Exemplo (demonstração)</span></div>
+
+  <div class="navgroup-label">Gerenciamento Diário</div>
+  <a class="navlink" href="gd.html"><svg class="ico"><use href="#i-board"/></svg>Quadros</a>
+  <a class="navlink" href="gd-tutorial.html"><svg class="ico"><use href="#i-book"/></svg>Tutorial</a>
+  
+
+  <div class="navgroup-label">Projeto</div>
+  <a class="navlink" href="indicadores.html"><svg class="ico"><use href="#i-gauge"/></svg>Indicadores compartilhados</a>
+  <a class="navlink" href="plano-de-acao.html"><svg class="ico"><use href="#i-flag"/></svg>Plano de Ação</a>
+  <a class="navlink" href="projeto.html"><svg class="ico"><use href="#i-back"/></svg>Voltar ao projeto</a>
+
+      </nav>
+      <div class="side-user">
+        <span class="avatar" aria-hidden="true">d</span>
+        <span class="who">demo</span>
+        
+        <form method="post" action="#" data-demo-off><button type="submit">Sair</button></form>
+      </div>
+      <div class="side-version"><span>EnxSol · v0.5.0</span><span class="lang-switch"><a class="lang-btn" style="text-decoration:none" href="en/gd-quadro.html">EN</a></span>
+</div>
+    </aside>
+    <div class="app-main">
+  
+      <div class="page page-flush">
+        
+        
+<div class="daily">
+  <main class="daily-main">
+    <a class="back-link" href="gd.html"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>Voltar aos quadros</a>
+
+    
+  <div class="crumbs"><a href="gd.html">Gerenciamento Diário</a> › Montagem — turno A</div>
+  <header class="banner">
+    <div>
+      <div class="kicker">Cliente Exemplo (demonstração) · Semiconductors · Gerenciamento Diário</div>
+      <h1>Montagem — turno A</h1>
+    </div>
+  </header>
+  
+
+  
+  <div class="board-tools">
+    <a class="btn btn-small" href="arquivos/quadro-gd.pdf" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pdf"/></svg>Quadro em PDF</a>
+    <a class="btn btn-small" href="#" data-demo-off target="_blank" rel="noopener">Em branco, para imprimir</a>
+  </div>
+
+  
+
+  
+  <div class="blocks blocks-top">
+    <section class="card block block-commitment">
+      <span class="block-num">1</span>
+      <h2>Compromisso</h2>
+      
+        <p class="purpose">Entregar o que o cliente pede, com segurança e sem retrabalho.</p>
+        
+          <ul class="goal-list">
+            <li><span class="goal-kind goal-stability">Estabilidade</span> Refugo abaixo de 2% todos os dias <span class="muted">· até 31/12/2026</span></li><li><span class="goal-kind goal-improvement">Melhoria</span> Reduzir as paradas não planejadas pela metade <span class="muted">· até 31/03/2027</span></li>
+          </ul>
+        
+        
+          <p class="meeting"><svg class="ico"><use href="#i-clock"/></svg>
+            07:15 · 10 min · Seg, Ter, Qua, Qui, Sex · Quadro da linha 1</p>
+        
+        
+        <p class="team muted">Equipe: Ana (Líder), Bruno (Operador), Carla (Operadora), Diego (Manutenção)</p>
+      
+      <span class="b3-buttons">
+        <a class="btn btn-small" href="#" data-demo-off>Editar compromisso</a>
+        <a class="btn btn-small" href="gd-presenca.html">Presença</a>
+      </span>
+    </section>
+    <section class="card block block-problems">
+      <span class="block-num">3</span>
+      <h2>Solução de problemas</h2>
+      <ul class="b3-list">
+        <li>Vermelhos de 04/12/2026: <strong>0</strong></li>
+        <li>Desvios registrados no mês: <strong>0</strong></li>
+        <li>Ações em aberto: <strong>2</strong>
+          <span class="flag flag-late">atrasadas: 1</span>
+          </li>
+      </ul>
+      <span class="b3-buttons">
+        <a class="btn btn-small btn-primary" href="gd-reuniao.html">Reunião</a>
+        <a class="btn btn-small" href="gd-problemas.html">Problemas e ações</a>
+      </span>
+    </section>
+  </div>
+
+  <section class="card grid-card" id="variaveis">
+    <div class="grid-head">
+      <span class="block-num">2</span>
+      <h2>Variáveis de controle</h2>
+      
+        <nav class="week-nav" aria-label="Semana">
+          <a class="btn btn-small" href="#" data-demo-off aria-label="Semana anterior">‹</a>
+          <span class="week-label">30/11 – 06/12/2026</span>
+          <a class="btn btn-small" href="#" data-demo-off aria-label="Próxima semana">›</a>
+          <a class="btn btn-small" href="#" data-demo-off>Hoje</a>
+        </nav>
+      
+      <span class="grid-links">
+        <a class="btn btn-small" href="gd-mes.html">Mês</a>
+        <a class="btn btn-small" href="#" data-demo-off>Configurar indicadores</a>
+      </span>
+    </div>
+    
+      <div class="statusbar grid-status">
+        <span id="save-status" class="savestatus">Cada valor é salvo sozinho; a cor mostra se o dia ficou dentro (verde) ou fora (laranja) da meta</span>
+      </div>
+      <div id="form-errors"></div>
+      <form id="grid-form" method="post" action="#" data-demo-off novalidate
+           >
+        
+        <input type="hidden" name="week" value="2026-11-30">
+        <fieldset class="plain">
+          
+<div class="grid-wrap">
+  <table class="grid">
+    <thead>
+      <tr>
+        <th class="col-ind">Indicador</th>
+        <th class="col-target">Meta</th>
+        <th class="col-day"><span>Seg</span><small>30/11</small></th><th class="col-day"><span>Ter</span><small>01/12</small></th><th class="col-day"><span>Qua</span><small>02/12</small></th><th class="col-day"><span>Qui</span><small>03/12</small></th><th class="col-day"><span>Sex</span><small>04/12</small></th><th class="col-day"><span>Sáb</span><small>05/12</small></th><th class="col-day"><span>Dom</span><small>06/12</small></th>
+        <th class="col-sum" title="Dias dentro da meta ÷ dias lançados">Semana</th>
+        <th class="col-sum" title="Percentual de dias dentro da meta no mês">Mês</th>
+      </tr>
+    </thead>
+    
+      <tbody>
+        <tr class="cat-row"><th colspan="11">Segurança</th></tr>
+        
+          <tr>
+            <th class="col-ind" scope="row"><a class="ind-name" href="gd-indicador-1.html" title="Gráfico e histórico">Acidentes com afastamento</a> <span class="muted">(nº)</span><small>Ana</small></th>
+            <td class="col-target">≤ 0 nº</td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-1-2026-11-30" name="e-1-2026-11-30" value="0" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Acidentes com afastamento 30/11">
+                
+                <span id="m-e-1-2026-11-30" class="mark st-ok"></span>
+
+              </td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-1-2026-12-01" name="e-1-2026-12-01" value="0" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Acidentes com afastamento 01/12">
+                
+                <span id="m-e-1-2026-12-01" class="mark st-ok"></span>
+
+              </td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-1-2026-12-02" name="e-1-2026-12-02" value="0" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Acidentes com afastamento 02/12">
+                
+                <span id="m-e-1-2026-12-02" class="mark st-ok"></span>
+
+              </td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-1-2026-12-03" name="e-1-2026-12-03" value="0" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Acidentes com afastamento 03/12">
+                
+                <span id="m-e-1-2026-12-03" class="mark st-ok"></span>
+
+              </td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-1-2026-12-04" name="e-1-2026-12-04" value="0" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Acidentes com afastamento 04/12">
+                
+                <span id="m-e-1-2026-12-04" class="mark st-ok"></span>
+
+              </td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-1-2026-12-05" name="e-1-2026-12-05" value="" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Acidentes com afastamento 05/12">
+                
+                <span id="m-e-1-2026-12-05" class="mark"></span>
+
+              </td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-1-2026-12-06" name="e-1-2026-12-06" value="" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Acidentes com afastamento 06/12">
+                
+                <span id="m-e-1-2026-12-06" class="mark"></span>
+
+              </td>
+            
+            <td class="col-sum"><span id="w-1" class="tally all-ok">5/5</span>
+</td>
+            <td class="col-sum"><span id="mo-1" class="tally">100%</span>
+</td>
+          </tr>
+        
+      </tbody>
+    
+      <tbody>
+        <tr class="cat-row"><th colspan="11">Qualidade</th></tr>
+        
+          <tr>
+            <th class="col-ind" scope="row"><a class="ind-name" href="gd-indicador.html" title="Gráfico e histórico">Refugo</a> <span class="muted">(%)</span><small>Carla</small></th>
+            <td class="col-target">≤ 2 %</td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-2-2026-11-30" name="e-2-2026-11-30" value="1,8" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Refugo 30/11">
+                
+                <span id="m-e-2-2026-11-30" class="mark st-ok"></span>
+
+              </td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-2-2026-12-01" name="e-2-2026-12-01" value="1,9" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Refugo 01/12">
+                
+                <span id="m-e-2-2026-12-01" class="mark st-ok"></span>
+
+              </td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-2-2026-12-02" name="e-2-2026-12-02" value="1,7" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Refugo 02/12">
+                
+                <span id="m-e-2-2026-12-02" class="mark st-ok"></span>
+
+              </td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-2-2026-12-03" name="e-2-2026-12-03" value="1,4" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Refugo 03/12">
+                
+                <span id="m-e-2-2026-12-03" class="mark st-ok"></span>
+
+              </td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-2-2026-12-04" name="e-2-2026-12-04" value="1,2" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Refugo 04/12">
+                
+                <span id="m-e-2-2026-12-04" class="mark st-ok"></span>
+
+              </td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-2-2026-12-05" name="e-2-2026-12-05" value="" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Refugo 05/12">
+                
+                <span id="m-e-2-2026-12-05" class="mark"></span>
+
+              </td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-2-2026-12-06" name="e-2-2026-12-06" value="" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Refugo 06/12">
+                
+                <span id="m-e-2-2026-12-06" class="mark"></span>
+
+              </td>
+            
+            <td class="col-sum"><span id="w-2" class="tally all-ok">5/5</span>
+</td>
+            <td class="col-sum"><span id="mo-2" class="tally">81%</span>
+</td>
+          </tr>
+        
+      </tbody>
+    
+      <tbody>
+        <tr class="cat-row"><th colspan="11">Entrega</th></tr>
+        
+          <tr>
+            <th class="col-ind" scope="row"><a class="ind-name" href="gd-indicador-3.html" title="Gráfico e histórico">Produção realizada × planejada</a> <span class="muted">(%)</span><small>Bruno</small></th>
+            <td class="col-target">≥ 95 %</td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-3-2026-11-30" name="e-3-2026-11-30" value="92" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Produção realizada × planejada 30/11">
+                
+                <span id="m-e-3-2026-11-30" class="mark st-nok"></span>
+
+              </td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-3-2026-12-01" name="e-3-2026-12-01" value="95" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Produção realizada × planejada 01/12">
+                
+                <span id="m-e-3-2026-12-01" class="mark st-ok"></span>
+
+              </td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-3-2026-12-02" name="e-3-2026-12-02" value="97" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Produção realizada × planejada 02/12">
+                
+                <span id="m-e-3-2026-12-02" class="mark st-ok"></span>
+
+              </td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-3-2026-12-03" name="e-3-2026-12-03" value="96" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Produção realizada × planejada 03/12">
+                
+                <span id="m-e-3-2026-12-03" class="mark st-ok"></span>
+
+              </td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-3-2026-12-04" name="e-3-2026-12-04" value="99" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Produção realizada × planejada 04/12">
+                
+                <span id="m-e-3-2026-12-04" class="mark st-ok"></span>
+
+              </td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-3-2026-12-05" name="e-3-2026-12-05" value="" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Produção realizada × planejada 05/12">
+                
+                <span id="m-e-3-2026-12-05" class="mark"></span>
+
+              </td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-3-2026-12-06" name="e-3-2026-12-06" value="" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Produção realizada × planejada 06/12">
+                
+                <span id="m-e-3-2026-12-06" class="mark"></span>
+
+              </td>
+            
+            <td class="col-sum"><span id="w-3" class="tally">4/5</span>
+</td>
+            <td class="col-sum"><span id="mo-3" class="tally">76%</span>
+</td>
+          </tr>
+        
+          <tr>
+            <th class="col-ind" scope="row"><a class="ind-name" href="gd-indicador-4.html" title="Gráfico e histórico">Paradas não planejadas</a> <span class="muted">(min)</span><small>Diego</small></th>
+            <td class="col-target">≤ 30 min</td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-4-2026-11-30" name="e-4-2026-11-30" value="12" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Paradas não planejadas 30/11">
+                
+                <span id="m-e-4-2026-11-30" class="mark st-ok"></span>
+
+              </td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-4-2026-12-01" name="e-4-2026-12-01" value="70" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Paradas não planejadas 01/12">
+                
+                <span id="m-e-4-2026-12-01" class="mark st-nok"></span>
+
+              </td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-4-2026-12-02" name="e-4-2026-12-02" value="20" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Paradas não planejadas 02/12">
+                
+                <span id="m-e-4-2026-12-02" class="mark st-ok"></span>
+
+              </td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-4-2026-12-03" name="e-4-2026-12-03" value="55" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Paradas não planejadas 03/12">
+                
+                <span id="m-e-4-2026-12-03" class="mark st-nok"></span>
+
+              </td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-4-2026-12-04" name="e-4-2026-12-04" value="22" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Paradas não planejadas 04/12">
+                
+                <span id="m-e-4-2026-12-04" class="mark st-ok"></span>
+
+              </td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-4-2026-12-05" name="e-4-2026-12-05" value="" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Paradas não planejadas 05/12">
+                
+                <span id="m-e-4-2026-12-05" class="mark"></span>
+
+              </td>
+            
+              <td class="cell">
+                
+                  <input type="text" id="e-4-2026-12-06" name="e-4-2026-12-06" value="" inputmode="decimal" maxlength="14" autocomplete="off"
+                         aria-label="Paradas não planejadas 06/12">
+                
+                <span id="m-e-4-2026-12-06" class="mark"></span>
+
+              </td>
+            
+            <td class="col-sum"><span id="w-4" class="tally">3/5</span>
+</td>
+            <td class="col-sum"><span id="mo-4" class="tally">81%</span>
+</td>
+          </tr>
+        
+      </tbody>
+    
+  </table>
+</div>
+
+        </fieldset>
+      </form>
+    
+  </section>
+
+  
+  <section class="card support-card" id="ajuda">
+    <div class="grid-head">
+      <span class="block-num">2</span>
+      <h2>Cadeia de ajuda e padrões</h2>
+      <span class="grid-links"><a class="btn btn-small" href="#" data-demo-off>Editar</a></span>
+    </div>
+    
+      <div class="support-cols">
+        <div>
+          <h3>Cadeia de ajuda</h3>
+          <ol class="levels">
+  
+    <li><span class="level-num">1</span>
+      <span><strong>Líder do turno</strong> · Avalia no posto e decide a contenção
+        <small class="muted">responde em 5 minutos · Quadro e rádio</small></span></li>
+  
+    <li><span class="level-num">2</span>
+      <span><strong>Supervisão de produção</strong> · Prioriza recursos e aciona o apoio
+        <small class="muted">responde em 30 minutos · Telefone</small></span></li>
+  
+    <li><span class="level-num">3</span>
+      <span><strong>Engenharia e manutenção</strong> · Trata a causa e revisa o padrão
+        <small class="muted">responde em No mesmo turno · Chamado</small></span></li>
+  
+</ol>
+
+        </div>
+        <div>
+          <h3>Padrões</h3>
+          
+            <ul class="standards">
+              <li><strong>Troca rápida de ferramenta</strong> <span class="tag">Paradas não planejadas</span>
+                <small class="muted">Posto 3 · revisado em 16/11/2026</small></li><li><strong>Conferência da primeira peça</strong> <span class="tag">Refugo</span>
+                <small class="muted">Bancada da qualidade · revisado em 26/10/2026</small></li>
+            </ul>
+          
+        </div>
+      </div>
+    
+  </section>
+
+  
+    
+    <div class="board-charts">
+      
+        <section class="card chart-card">
+          <h3><a href="gd-indicador.html">Refugo</a> <span class="muted">(%)</span></h3>
+          <p class="chart-meta">Meta ≤ 2 % · no mês: 1,86 % · 4/5</p>
+          <div class="chart-wrap"><svg class="gd-chart" viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gráfico do mês de Refugo" font-family="Inter, system-ui, sans-serif"><line x1="46" y1="180.0" x2="346" y2="180.0" stroke="#D5DDEB" stroke-width="1"/><text x="40" y="183.5" text-anchor="end" font-size="10" fill="#667799">0</text><line x1="46" y1="138.5" x2="346" y2="138.5" stroke="#D5DDEB" stroke-width="1"/><text x="40" y="142.0" text-anchor="end" font-size="10" fill="#667799">1</text><line x1="46" y1="97.0" x2="346" y2="97.0" stroke="#D5DDEB" stroke-width="1"/><text x="40" y="100.5" text-anchor="end" font-size="10" fill="#667799">2</text><line x1="46" y1="55.5" x2="346" y2="55.5" stroke="#D5DDEB" stroke-width="1"/><text x="40" y="59.0" text-anchor="end" font-size="10" fill="#667799">3</text><line x1="46" y1="14.0" x2="346" y2="14.0" stroke="#D5DDEB" stroke-width="1"/><text x="40" y="17.5" text-anchor="end" font-size="10" fill="#667799">4</text><line x1="46" y1="97.0" x2="346" y2="97.0" stroke="#E67E22" stroke-width="2" stroke-dasharray="6 4"/><text x="342" y="92.0" text-anchor="end" font-size="10.5" font-weight="700" fill="#E67E22">meta ≤ 2</text><polyline points="50.8,101.2 60.5,109.5 70.2,121.9 79.9,130.2 108.9,51.3" fill="none" stroke="#154193" stroke-width="2" stroke-linejoin="round"/><circle cx="50.8" cy="101.2" r="4.5" fill="#1B8A4B" stroke="#fff" stroke-width="1.5"/><circle cx="60.5" cy="109.5" r="4.5" fill="#1B8A4B" stroke="#fff" stroke-width="1.5"/><circle cx="70.2" cy="121.9" r="4.5" fill="#1B8A4B" stroke="#fff" stroke-width="1.5"/><circle cx="79.9" cy="130.2" r="4.5" fill="#1B8A4B" stroke="#fff" stroke-width="1.5"/><circle cx="108.9" cy="51.3" r="4.5" fill="#B9560A" stroke="#fff" stroke-width="1.5"/><text x="50.8" y="200" text-anchor="middle" font-size="10" fill="#667799">1</text><text x="89.5" y="200" text-anchor="middle" font-size="10" fill="#667799">5</text><text x="137.9" y="200" text-anchor="middle" font-size="10" fill="#667799">10</text><text x="186.3" y="200" text-anchor="middle" font-size="10" fill="#667799">15</text><text x="234.7" y="200" text-anchor="middle" font-size="10" fill="#667799">20</text><text x="283.1" y="200" text-anchor="middle" font-size="10" fill="#667799">25</text><text x="331.5" y="200" text-anchor="middle" font-size="10" fill="#667799">30</text></svg></div>
+        </section>
+      
+        <section class="card chart-card">
+          <h3><a href="gd-indicador-3.html">Produção realizada × planejada</a> <span class="muted">(%)</span></h3>
+          <p class="chart-meta">Meta ≥ 95 % · no mês: 96,6 % · 5/5</p>
+          <div class="chart-wrap"><svg class="gd-chart" viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gráfico do mês de Produção realizada × planejada" font-family="Inter, system-ui, sans-serif"><line x1="46" y1="180.0" x2="346" y2="180.0" stroke="#D5DDEB" stroke-width="1"/><text x="40" y="183.5" text-anchor="end" font-size="10" fill="#667799">0</text><line x1="46" y1="138.5" x2="346" y2="138.5" stroke="#D5DDEB" stroke-width="1"/><text x="40" y="142.0" text-anchor="end" font-size="10" fill="#667799">30</text><line x1="46" y1="97.0" x2="346" y2="97.0" stroke="#D5DDEB" stroke-width="1"/><text x="40" y="100.5" text-anchor="end" font-size="10" fill="#667799">60</text><line x1="46" y1="55.5" x2="346" y2="55.5" stroke="#D5DDEB" stroke-width="1"/><text x="40" y="59.0" text-anchor="end" font-size="10" fill="#667799">90</text><line x1="46" y1="14.0" x2="346" y2="14.0" stroke="#D5DDEB" stroke-width="1"/><text x="40" y="17.5" text-anchor="end" font-size="10" fill="#667799">120</text><line x1="46" y1="48.6" x2="346" y2="48.6" stroke="#E67E22" stroke-width="2" stroke-dasharray="6 4"/><text x="342" y="43.6" text-anchor="end" font-size="10.5" font-weight="700" fill="#E67E22">meta ≥ 95</text><polyline points="50.8,48.6 60.5,45.8 70.2,47.2 79.9,43.1 108.9,47.2" fill="none" stroke="#154193" stroke-width="2" stroke-linejoin="round"/><circle cx="50.8" cy="48.6" r="4.5" fill="#1B8A4B" stroke="#fff" stroke-width="1.5"/><circle cx="60.5" cy="45.8" r="4.5" fill="#1B8A4B" stroke="#fff" stroke-width="1.5"/><circle cx="70.2" cy="47.2" r="4.5" fill="#1B8A4B" stroke="#fff" stroke-width="1.5"/><circle cx="79.9" cy="43.1" r="4.5" fill="#1B8A4B" stroke="#fff" stroke-width="1.5"/><circle cx="108.9" cy="47.2" r="4.5" fill="#1B8A4B" stroke="#fff" stroke-width="1.5"/><text x="50.8" y="200" text-anchor="middle" font-size="10" fill="#667799">1</text><text x="89.5" y="200" text-anchor="middle" font-size="10" fill="#667799">5</text><text x="137.9" y="200" text-anchor="middle" font-size="10" fill="#667799">10</text><text x="186.3" y="200" text-anchor="middle" font-size="10" fill="#667799">15</text><text x="234.7" y="200" text-anchor="middle" font-size="10" fill="#667799">20</text><text x="283.1" y="200" text-anchor="middle" font-size="10" fill="#667799">25</text><text x="331.5" y="200" text-anchor="middle" font-size="10" fill="#667799">30</text></svg></div>
+        </section>
+      
+        <section class="card chart-card">
+          <h3><a href="gd-indicador-4.html">Paradas não planejadas</a> <span class="muted">(min)</span></h3>
+          <p class="chart-meta">Meta ≤ 30 min · no mês: 182 min · 3/5</p>
+          <div class="chart-wrap"><svg class="gd-chart" viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gráfico do mês de Paradas não planejadas" font-family="Inter, system-ui, sans-serif"><line x1="46" y1="180.0" x2="346" y2="180.0" stroke="#D5DDEB" stroke-width="1"/><text x="40" y="183.5" text-anchor="end" font-size="10" fill="#667799">0</text><line x1="46" y1="138.5" x2="346" y2="138.5" stroke="#D5DDEB" stroke-width="1"/><text x="40" y="142.0" text-anchor="end" font-size="10" fill="#667799">20</text><line x1="46" y1="97.0" x2="346" y2="97.0" stroke="#D5DDEB" stroke-width="1"/><text x="40" y="100.5" text-anchor="end" font-size="10" fill="#667799">40</text><line x1="46" y1="55.5" x2="346" y2="55.5" stroke="#D5DDEB" stroke-width="1"/><text x="40" y="59.0" text-anchor="end" font-size="10" fill="#667799">60</text><line x1="46" y1="14.0" x2="346" y2="14.0" stroke="#D5DDEB" stroke-width="1"/><text x="40" y="17.5" text-anchor="end" font-size="10" fill="#667799">80</text><line x1="46" y1="117.8" x2="346" y2="117.8" stroke="#E67E22" stroke-width="2" stroke-dasharray="6 4"/><text x="342" y="112.8" text-anchor="end" font-size="10.5" font-weight="700" fill="#E67E22">meta ≤ 30</text><polyline points="50.8,34.8 60.5,138.5 70.2,65.9 79.9,134.3 108.9,148.9" fill="none" stroke="#154193" stroke-width="2" stroke-linejoin="round"/><circle cx="50.8" cy="34.8" r="4.5" fill="#B9560A" stroke="#fff" stroke-width="1.5"/><circle cx="60.5" cy="138.5" r="4.5" fill="#1B8A4B" stroke="#fff" stroke-width="1.5"/><circle cx="70.2" cy="65.9" r="4.5" fill="#B9560A" stroke="#fff" stroke-width="1.5"/><circle cx="79.9" cy="134.3" r="4.5" fill="#1B8A4B" stroke="#fff" stroke-width="1.5"/><circle cx="108.9" cy="148.9" r="4.5" fill="#1B8A4B" stroke="#fff" stroke-width="1.5"/><text x="50.8" y="200" text-anchor="middle" font-size="10" fill="#667799">1</text><text x="89.5" y="200" text-anchor="middle" font-size="10" fill="#667799">5</text><text x="137.9" y="200" text-anchor="middle" font-size="10" fill="#667799">10</text><text x="186.3" y="200" text-anchor="middle" font-size="10" fill="#667799">15</text><text x="234.7" y="200" text-anchor="middle" font-size="10" fill="#667799">20</text><text x="283.1" y="200" text-anchor="middle" font-size="10" fill="#667799">25</text><text x="331.5" y="200" text-anchor="middle" font-size="10" fill="#667799">30</text></svg></div>
+        </section>
+      
+    </div>
+  
+
+  </main>
+</div>
+
+      </div>
+  
+    </div>
+  </div>
+  
+<div class="demo-ribbon"><span>Demonstração · dados fictícios</span><a href="../">Voltar ao portfólio</a></div><div class="demo-toast" role="status" data-msg="Nesta demonstração, esta ação está desligada." hidden></div><link rel="stylesheet" href="static/demo.css"><script src="static/demo.js"></script>
+</body>
+</html>

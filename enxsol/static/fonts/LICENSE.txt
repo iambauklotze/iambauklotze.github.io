@@ -1,0 +1,11 @@
+Fontes do site e do relatório em PDF (guardadas no projeto para tudo sair igual em qualquer máquina, sem depender de CDN):
+
+- Inter — © The Inter Project Authors — SIL Open Font License 1.1 — https://github.com/rsms/inter
+- Montserrat — © The Montserrat Project Authors — SIL Open Font License 1.1 — https://github.com/JulietaUla/Montserrat
+
+Arquivos obtidos dos pacotes @fontsource (subconjunto latino, WOFF2). A SIL OFL 1.1 permite uso, cópia e redistribuição,
+inclusive em projetos comerciais, desde que as fontes não sejam vendidas isoladamente: https://openfontlicense.org
+
+- Carlito (Regular e Bold, TTF sem alteração) — © 2010-2013 tyPoland Lukasz Dziedzic, com o nome reservado "Carlito" — SIL Open
+  Font License 1.1 — https://github.com/googlefonts/carlito — usada no PDF do P.O.P: tem as mesmas medidas da Calibri do Word.
+  Obtida do pacote fonts-crosextra-carlito do Ubuntu.

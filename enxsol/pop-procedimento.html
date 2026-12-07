@@ -1,0 +1,815 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  
+  <meta name="viewport" content="width=1180">
+  <title>EnxSol · P.O.P · Troca do rolo de filme da embaladora</title>
+  
+  <link rel="icon" href="static/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="static/brand/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="static/brand/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="static/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#154193">
+  
+  
+  <meta name="description" content="Engenharia aplicada à solução de problemas e à tomada de decisão: valor entregue ao cliente.">
+  
+  
+  
+  <link rel="stylesheet" href="static/css/app.css">
+  <link rel="stylesheet" href="static/pop/pop.css">
+</head>
+<body>
+  
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10.5h18" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.8"/><path d="M10 21v-4h4v4"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" style="fill:var(--ico-accent,#E67E22);stroke:var(--ico-accent,#E67E22)"/><path d="M12.5 11.5L20 4M16.2 4h3.8v3.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><rect x="3.5" y="11" width="4.5" height="9" rx="1.2"/><rect x="9.8" y="4" width="4.5" height="16" rx="1.2" style="stroke:var(--ico-accent,#E67E22)"/><rect x="16" y="8" width="4.5" height="12" rx="1.2"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><rect x="2.5" y="8" width="7" height="8" rx="1.8"/><rect x="14.5" y="8" width="7" height="8" rx="1.8"/><path d="M10.2 12h3.6M12.4 10l2 2-2 2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5.2 5 6 5 9s-5 3.8-5 9M17 3c0 5.2-5 6-5 9s5 3.8 5 9"/><path d="M9.6 18.4h4.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.5h12.5l-2.8 3.8 2.8 3.7H5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3.5" y="12.5" width="5" height="8" rx="1.2"/><rect x="15.5" y="4.5" width="5" height="16" rx="1.2"/><path d="M9.8 10.5l4-4M10.3 6.5h3.5v3.5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><rect x="2.5" y="4" width="6.5" height="5.5" rx="1.4"/><rect x="15" y="14.5" width="6.5" height="5.5" rx="1.4"/><path d="M9 6.8h3.5a3.5 3.5 0 0 1 3.5 3.5v4.2M13.9 12.6L16 14.6l2.1-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M9.3 13h6.4M9.3 17h6.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.8 17a8.2 8.2 0 1 1 16.4 0"/><path d="M12 17l4.2-5.2" style="stroke:var(--ico-accent,#E67E22)"/><circle cx="12" cy="17" r="1.4"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 2.8c3.6 1.9 5.6 5.3 5.6 9.4L12 17.2l-5.6-5c0-4.1 2-7.5 5.6-9.4z"/><circle cx="12" cy="9.4" r="1.9" style="stroke:var(--ico-accent,#E67E22)"/><path d="M8.2 19.2l-1 2.6M12 19.6v2.4M15.8 19.2l1 2.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-checklist" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="M8.6 12.6l2.2 2.2 4.6-4.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1.8"/><path d="M12 17v3.5M8.5 20.5h7"/><path d="M6.5 13.5l3-3.2 2.6 2 4.4-4.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-spc" viewBox="0 0 24 24"><path d="M3 5.5h3.5M9.5 5.5h3.5M16 5.5h3.5M3 18.5h3.5M9.5 18.5h3.5M16 18.5h3.5"/><path d="M3 12h18" style="opacity:.5"/><path d="M4 13l3.4-3.6 3.2 4.4 3.4-6 3.2 4.2 2.8-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-pop" viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14.5 3v4.5H19"/><path d="M9 11.5h1.4M9 15h1.4M9 18.4h1.4" style="stroke:var(--ico-accent,#E67E22)"/><path d="M12.6 11.5h3.6M12.6 15h3.6M12.6 18.4h3.6"/></symbol>
+    <symbol id="i-forecast" viewBox="0 0 24 24"><path d="M3 3.5V20.5H21"/><path d="M6 16l3.5-4.5 3 2.5 2-3"/><path d="M14.5 11l1.8-2M17.9 7.2l1.8-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-safety" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-quality" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6.5"/><path d="M8.5 15.5L7 21l5-2.5 5 2.5-1.5-5.5"/><path d="M9.4 10l1.8 1.8 3.4-3.5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-productivity" viewBox="0 0 24 24"><path d="M13.5 2.5L5 13.5h6l-1 8 8.5-11h-6z" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c2.8-1.2 5.5-1.2 8 .6v14c-2.5-1.8-5.2-1.8-8-.6z"/><path d="M20 5.5c-2.8-1.2-5.5-1.2-8 .6v14c2.5-1.8 5.2-1.8 8-.6z"/><path d="M14.6 9.2c1.3-.5 2.5-.5 3.6 0M14.6 12.4c1.3-.5 2.5-.5 3.6 0" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" style="stroke:var(--ico-accent,#E67E22)"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/><circle cx="12" cy="12" r="6.6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M14.8 4.8l3.4 3.4L8.6 17.8H5.2v-3.4z"/><path d="M12.6 7l3.4 3.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9.5 9v11"/><path d="M13 11.8h5M13 17.3h5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L21.5 20h-19z"/><path d="M12 9.5v5M12 17.4v.1" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8.5a2 2 0 0 1 2-2h2.3l1.6-2.2h5.2l1.6 2.2h2.3a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+  </defs>
+</svg>
+
+  
+  <div class="app">
+    <aside class="side">
+      <a class="side-brand" href="projetos.html" aria-label="EnxSol — início">
+        <svg class="logo" viewBox="0 0 42 42" aria-hidden="true">
+          <rect width="42" height="42" rx="11" fill="#154193"/>
+          <path d="M11 13l8 8-8 8" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 13l8 8-8 8" fill="none" stroke="#E67E22" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span><span class="mark">EnxSol</span><span class="sub">Soluções em Manufatura Enxuta</span></span>
+      </a>
+      <nav class="side-nav">
+        
+  <a class="navlink" href="projetos.html"><svg class="ico"><use href="#i-folder"/></svg>Clientes e projetos</a>
+  <div class="side-project"><strong>Semiconductors</strong><span>Cliente Exemplo (demonstração)</span></div>
+
+  <div class="navgroup-label">P.O.P</div>
+  <a class="navlink" href="pop.html"><svg class="ico"><use href="#i-pop"/></svg>Procedimentos</a>
+  <a class="navlink" href="pop-tutorial.html"><svg class="ico"><use href="#i-book"/></svg>Tutorial</a>
+
+  <div class="navgroup-label">Projeto</div>
+  <a class="navlink" href="indicadores.html"><svg class="ico"><use href="#i-gauge"/></svg>Indicadores compartilhados</a>
+  <a class="navlink" href="plano-de-acao.html"><svg class="ico"><use href="#i-flag"/></svg>Plano de Ação</a>
+  <a class="navlink" href="projeto.html"><svg class="ico"><use href="#i-back"/></svg>Voltar ao projeto</a>
+
+      </nav>
+      <div class="side-user">
+        <span class="avatar" aria-hidden="true">d</span>
+        <span class="who">demo</span>
+        
+        <form method="post" action="#" data-demo-off><button type="submit">Sair</button></form>
+      </div>
+      <div class="side-version"><span>EnxSol · v0.5.0</span><span class="lang-switch"><a class="lang-btn" style="text-decoration:none" href="en/pop-procedimento.html">EN</a></span>
+</div>
+    </aside>
+    <div class="app-main">
+  
+      <div class="page page-flush">
+        
+        
+<div class="pop">
+  <main class="pop-main">
+    <a class="back-link" href="pop.html"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>Voltar aos procedimentos</a>
+
+    
+  <div class="crumbs"><a href="pop.html">P.O.P</a> › Troca do rolo de filme da embaladora</div>
+  <header class="banner">
+    <div>
+      <div class="kicker">Cliente Exemplo (demonstração) · Semiconductors · P.O.P</div>
+      <h1>Troca do rolo de filme da embaladora</h1>
+    </div>
+  </header>
+  
+  
+
+<div class="rev-bar is-approved">
+  <div class="rev-state">
+    <span class="tag tag-approved">aprovado</span>
+    <strong>Rev. 00</strong>
+    <span class="rev-text">
+      
+        Emissão em 07/12/2026 · próxima revisão em 07/12/2027. Documento travado: para mudar, abra uma nova revisão.
+      
+    </span>
+    
+  </div>
+  <div class="rev-actions">
+    <a class="btn btn-small rev-training" href="pop-treinamento.html"><svg class="ico"><use href="#i-checklist"/></svg>Treinamento (3)</a>
+    
+    
+      
+        <form class="inline" method="post" action="#" data-demo-off onsubmit="return confirm('Tornar este procedimento obsoleto? Ele deixa de valer e o documento passa a sair marcado como OBSOLETO. Dá para reativar.');">
+          <input type="hidden" name="on" value="1"><button type="submit" class="btn btn-small">Tornar obsoleto</button>
+        </form>
+        <a class="btn btn-small btn-primary" href="#" data-demo-off>Nova revisão</a>
+      
+    
+  </div>
+</div>
+
+
+  <div class="statusbar">
+    <span id="save-status" class="savestatus">Somente leitura</span>
+    <span id="pending" class="pending is-done" title="Trechos entre colchetes e campos vazios da identificação">Nada a completar</span>
+
+    <a class="btn btn-small" href="pop-documento.html"><svg class="ico"><use href="#i-pop"/></svg>Ver o documento</a>
+  </div>
+  <div id="form-errors"></div>
+  
+  <div class="template-bar">
+    <svg class="ico"><use href="#i-building"/></svg>
+    <span>
+      
+        Ajustou este procedimento com o jeito de Cliente Exemplo (demonstração) (funções, EPIs, segurança, siglas)? Use-o como modelo: os próximos já nascem assim.
+      
+    </span>
+    
+      <span class="template-actions">
+        
+          <form class="inline" method="post" action="#" data-demo-off>
+            <input type="hidden" name="on" value="1">
+            <button type="submit" class="btn btn-small">Usar como modelo do cliente</button>
+          </form>
+        
+        <form class="inline" method="post" action="#" data-demo-off>
+          <button type="submit" class="btn btn-small" title="Começar um procedimento novo a partir deste">Duplicar</button>
+        </form>
+      </span>
+    
+  </div>
+  
+
+  
+  
+  <form id="pop-form" method="post" action="#" data-demo-off novalidate
+       
+        data-photo-sending="Enviando a foto…" data-photo-error="Não foi possível enviar a foto. Tente de novo."
+        data-photo-too-big="Foto grande demais para enviar (máximo de 2 MB).">
+    
+    <fieldset class="plain" disabled>
+      
+<div id="editor-body">
+  <section class="card doc-section">
+    <h2 class="doc-sec-title"><span class="num">1</span>Identificação</h2>
+    <div class="ident-grid">
+      <label class="field">Código<input type="text" id="code" name="code" value="POP-001" maxlength="40"></label>
+      <label class="field">Revisão<span class="calc-field" title="Muda pela Nova revisão">00</span></label>
+      <label class="field">Setor<input type="text" id="sector" name="sector" value="Embalagem" maxlength="120" placeholder="Ex.: Estamparia"></label>
+      <label class="field">Data de emissão<input type="date" id="issued_on" name="issued_on" value="2026-12-07"></label>
+      <label class="field">Elaborado por<input type="text" id="prepared_by" name="prepared_by" value="Ana" maxlength="120"></label>
+      <label class="field">Aprovado por<input type="text" id="approved_by" name="approved_by" value="Bruno" maxlength="120"></label>
+      <label class="field span2">Processo<input type="text" id="process" name="process" value="Embalagem primária" maxlength="200" placeholder="Ex.: Da chegada da bobina até o corte"></label>
+      <label class="field">Próxima revisão<input type="date" id="next_review" name="next_review" value="2027-12-07"></label>
+    </div>
+  </section>
+
+  <section class="card doc-section">
+    <h2 class="doc-sec-title"><span class="num">2</span>Objetivo</h2>
+    <p class="help">Por que o procedimento existe: o que se padroniza e o que se ganha (segurança, qualidade, produtividade).</p>
+    <textarea id="objective" name="objective" rows="3" maxlength="3000">Padronizar a forma de executar a troca do rolo de filme no setor de Embalagem, garantindo a segurança das pessoas, a qualidade do produto e a produtividade, reduzindo variações, retrabalho e desperdícios.</textarea>
+  </section>
+
+  <section class="card doc-section">
+    <h2 class="doc-sec-title"><span class="num">3</span>Abrangência</h2>
+    <p class="help">A quem e onde se aplica: funções, turnos, máquinas e etapas.</p>
+    <textarea id="scope" name="scope" rows="3" maxlength="3000">Aplica-se a todos os operadores, ajudantes e líderes do setor de Embalagem, em todos os turnos, nas atividades descritas neste procedimento.</textarea>
+  </section>
+
+  <section class="card doc-section">
+    <h2 class="doc-sec-title"><span class="num">4</span>Responsabilidades</h2>
+    
+<input type="hidden" id="res" name="res" value="4">
+
+  <div class="doc-cols doc-cols-2" aria-hidden="true"><span></span><span>Função</span><span>Responsabilidade</span><span></span></div>
+
+<ol class="rows">
+  
+    <li class="row doc-row doc-row-2">
+      <span class="row-num">1</span>
+      
+        <label class="field grow"><span class="visually-hidden">Função 1</span>
+          <input type="text" id="res-0-0" name="res-0-0" value="Líder do setor" maxlength="1000">
+        </label>
+      
+        <label class="field grow"><span class="visually-hidden">Responsabilidade 1</span>
+          <textarea id="res-0-1" name="res-0-1" rows="2" maxlength="1000">Garantir o cumprimento deste procedimento, treinar a equipe, acompanhar os indicadores e conduzir a Gestão Diária (GD).</textarea>
+          
+        </label>
+      
+      
+    </li>
+  
+    <li class="row doc-row doc-row-2">
+      <span class="row-num">2</span>
+      
+        <label class="field grow"><span class="visually-hidden">Função 2</span>
+          <input type="text" id="res-1-0" name="res-1-0" value="Operadores / ajudantes" maxlength="1000">
+        </label>
+      
+        <label class="field grow"><span class="visually-hidden">Responsabilidade 2</span>
+          <textarea id="res-1-1" name="res-1-1" rows="2" maxlength="1000">Executar as atividades conforme o passo a passo, manter o posto organizado (5S) e comunicar qualquer desvio ao líder.</textarea>
+          
+        </label>
+      
+      
+    </li>
+  
+    <li class="row doc-row doc-row-2">
+      <span class="row-num">3</span>
+      
+        <label class="field grow"><span class="visually-hidden">Função 3</span>
+          <input type="text" id="res-2-0" name="res-2-0" value="Qualidade" maxlength="1000">
+        </label>
+      
+        <label class="field grow"><span class="visually-hidden">Responsabilidade 3</span>
+          <textarea id="res-2-1" name="res-2-1" rows="2" maxlength="1000">Definir os pontos de controle, as tolerâncias e os registros.</textarea>
+          
+        </label>
+      
+      
+    </li>
+  
+    <li class="row doc-row doc-row-2">
+      <span class="row-num">4</span>
+      
+        <label class="field grow"><span class="visually-hidden">Função 4</span>
+          <input type="text" id="res-3-0" name="res-3-0" value="Segurança do trabalho" maxlength="1000">
+        </label>
+      
+        <label class="field grow"><span class="visually-hidden">Responsabilidade 4</span>
+          <textarea id="res-3-1" name="res-3-1" rows="2" maxlength="1000">Validar os EPIs, a sinalização e os requisitos legais aplicáveis.</textarea>
+          
+        </label>
+      
+      
+    </li>
+  
+</ol>
+
+
+  </section>
+
+  <section class="card doc-section">
+    <h2 class="doc-sec-title"><span class="num">5</span>Definições</h2>
+    <p class="help">Os termos que alguém de fora do setor precisaria entender (siglas, nomes de peças e equipamentos).</p>
+    
+<input type="hidden" id="def" name="def" value="3">
+
+<ol class="rows">
+  
+    <li class="row doc-row doc-row-1">
+      <span class="row-num">1</span>
+      
+        <label class="field grow"><span class="visually-hidden">Item 1</span>
+          <textarea id="def-0" name="def-0" rows="2" maxlength="1000">P.O.P: Procedimento Operacional Padrão — a melhor forma conhecida, hoje, de executar a atividade com segurança, qualidade e produtividade.</textarea>
+          
+        </label>
+      
+      
+    </li>
+  
+    <li class="row doc-row doc-row-1">
+      <span class="row-num">2</span>
+      
+        <label class="field grow"><span class="visually-hidden">Item 2</span>
+          <textarea id="def-1" name="def-1" rows="2" maxlength="1000">5S e GD: método de organização do posto de trabalho e rotina diária de controle por indicadores.</textarea>
+          
+        </label>
+      
+      
+    </li>
+  
+    <li class="row doc-row doc-row-1">
+      <span class="row-num">3</span>
+      
+        <label class="field grow"><span class="visually-hidden">Item 3</span>
+          <textarea id="def-2" name="def-2" rows="2" maxlength="1000">Tubete: núcleo de papelão onde o filme é enrolado.</textarea>
+          
+        </label>
+      
+      
+    </li>
+  
+</ol>
+
+
+    
+
+
+  </section>
+
+  <section class="card doc-section">
+    <h2 class="doc-sec-title"><span class="num">6</span>Materiais, equipamentos e EPIs</h2>
+    
+<input type="hidden" id="mat" name="mat" value="2">
+
+  <div class="doc-cols doc-cols-2" aria-hidden="true"><span></span><span>Item</span><span>Observação</span><span></span></div>
+
+<ol class="rows">
+  
+    <li class="row doc-row doc-row-2">
+      <span class="row-num">1</span>
+      
+        <label class="field grow"><span class="visually-hidden">Item 1</span>
+          <input type="text" id="mat-0-0" name="mat-0-0" value="Embaladora e carrinho de rolos" maxlength="1000">
+        </label>
+      
+        <label class="field grow"><span class="visually-hidden">Observação 1</span>
+          <textarea id="mat-0-1" name="mat-0-1" rows="2" maxlength="1000">Inspecionar antes do uso. A cada troca.</textarea>
+          
+        </label>
+      
+      
+    </li>
+  
+    <li class="row doc-row doc-row-2">
+      <span class="row-num">2</span>
+      
+        <label class="field grow"><span class="visually-hidden">Item 2</span>
+          <input type="text" id="mat-1-0" name="mat-1-0" value="EPIs" maxlength="1000">
+        </label>
+      
+        <label class="field grow"><span class="visually-hidden">Observação 2</span>
+          <textarea id="mat-1-1" name="mat-1-1" rows="2" maxlength="1000">Calçado de segurança e luvas anticorte.</textarea>
+          
+        </label>
+      
+      
+    </li>
+  
+</ol>
+
+
+    
+
+
+  </section>
+
+  <section class="card doc-section">
+    <h2 class="doc-sec-title"><span class="num">7</span>Condições prévias (antes de iniciar)</h2>
+    
+<input type="hidden" id="pre" name="pre" value="4">
+
+<ol class="rows">
+  
+    <li class="row doc-row doc-row-1">
+      <span class="row-num">1</span>
+      
+        <label class="field grow"><span class="visually-hidden">Item 1</span>
+          <textarea id="pre-0" name="pre-0" rows="2" maxlength="1000">Área de trabalho limpa, organizada e com os acessos livres (5S).</textarea>
+          
+        </label>
+      
+      
+    </li>
+  
+    <li class="row doc-row doc-row-1">
+      <span class="row-num">2</span>
+      
+        <label class="field grow"><span class="visually-hidden">Item 2</span>
+          <textarea id="pre-1" name="pre-1" rows="2" maxlength="1000">Equipamentos e ferramentas inspecionados e em condições de uso.</textarea>
+          
+        </label>
+      
+      
+    </li>
+  
+    <li class="row doc-row doc-row-1">
+      <span class="row-num">3</span>
+      
+        <label class="field grow"><span class="visually-hidden">Item 3</span>
+          <textarea id="pre-2" name="pre-2" rows="2" maxlength="1000">EPIs disponíveis e em bom estado.</textarea>
+          
+        </label>
+      
+      
+    </li>
+  
+    <li class="row doc-row doc-row-1">
+      <span class="row-num">4</span>
+      
+        <label class="field grow"><span class="visually-hidden">Item 4</span>
+          <textarea id="pre-3" name="pre-3" rows="2" maxlength="1000">Equipe definida e treinada neste procedimento.</textarea>
+          
+        </label>
+      
+      
+    </li>
+  
+</ol>
+
+
+  </section>
+
+  <section class="card doc-section">
+    <h2 class="doc-sec-title"><span class="num">8</span>Passo a passo</h2>
+    <p class="help">Texto que abre a seção.</p>
+    <textarea id="steps_intro" name="steps_intro" rows="2" maxlength="3000">Sequência padrão. Incluir fotos da situação padrão em cada etapa.</textarea>
+    <p class="help steps-help">Uma etapa por linha, na ordem em que a atividade acontece, escrita junto com quem a executa. Marque os pontos-chave (o que faz a etapa dar certo: segurança, qualidade ou produtividade) e anexe a foto da situação padrão.</p>
+    
+<input type="hidden" id="stp" name="stp" value="5">
+<ol class="rows steps">
+  
+    <li class="step-row">
+      <input type="hidden" id="stp-0-id" name="stp-0-id" value="4">
+      <span class="row-num">1</span>
+      <div class="step-fields">
+        <div class="step-line">
+          <label class="field grow">Etapa<input type="text" id="stp-0-title" name="stp-0-title" value="Parar a máquina com segurança" maxlength="200" placeholder="Ex.: Posicionar a bobina no suporte"></label>
+          <label class="field who">Quem<input type="text" id="stp-0-who" name="stp-0-who" value="Operador" maxlength="120"></label>
+        </div>
+        <label class="field">Como fazer<textarea id="stp-0-how" name="stp-0-how" rows="3" maxlength="2000">Apertar o botão de parada, esperar o ciclo terminar e desligar a chave geral.</textarea></label>
+        <div class="step-line">
+          <label class="field grow">Ponto de controle<input type="text" id="stp-0-control" name="stp-0-control" value="Painel desligado" maxlength="300" placeholder="Ex.: Bobina centralizada e travada"></label>
+          <fieldset class="keys">
+            <legend>Pontos-chave</legend>
+            <label class="key key-safety"><input type="checkbox" id="stp-0-ks" name="stp-0-ks" value="1" checked><span><svg class="ico"><use href="#i-key-safety"/></svg>Segurança</span></label>
+            <label class="key key-quality"><input type="checkbox" id="stp-0-kq" name="stp-0-kq" value="1"><span><svg class="ico"><use href="#i-key-quality"/></svg>Qualidade</span></label>
+            <label class="key key-productivity"><input type="checkbox" id="stp-0-kp" name="stp-0-kp" value="1"><span><svg class="ico"><use href="#i-key-productivity"/></svg>Produtividade</span></label>
+          </fieldset>
+        </div>
+        
+<div id="step-photos-4" class="step-photos">
+  
+  
+</div>
+
+      </div>
+      
+    </li>
+  
+    <li class="step-row">
+      <input type="hidden" id="stp-1-id" name="stp-1-id" value="5">
+      <span class="row-num">2</span>
+      <div class="step-fields">
+        <div class="step-line">
+          <label class="field grow">Etapa<input type="text" id="stp-1-title" name="stp-1-title" value="Retirar o tubete vazio" maxlength="200" placeholder="Ex.: Posicionar a bobina no suporte"></label>
+          <label class="field who">Quem<input type="text" id="stp-1-who" name="stp-1-who" value="Operador" maxlength="120"></label>
+        </div>
+        <label class="field">Como fazer<textarea id="stp-1-how" name="stp-1-how" rows="3" maxlength="2000">Soltar a trava do eixo e puxar o tubete para fora com as duas mãos.</textarea></label>
+        <div class="step-line">
+          <label class="field grow">Ponto de controle<input type="text" id="stp-1-control" name="stp-1-control" value="Eixo sem sobras de filme" maxlength="300" placeholder="Ex.: Bobina centralizada e travada"></label>
+          <fieldset class="keys">
+            <legend>Pontos-chave</legend>
+            <label class="key key-safety"><input type="checkbox" id="stp-1-ks" name="stp-1-ks" value="1"><span><svg class="ico"><use href="#i-key-safety"/></svg>Segurança</span></label>
+            <label class="key key-quality"><input type="checkbox" id="stp-1-kq" name="stp-1-kq" value="1"><span><svg class="ico"><use href="#i-key-quality"/></svg>Qualidade</span></label>
+            <label class="key key-productivity"><input type="checkbox" id="stp-1-kp" name="stp-1-kp" value="1"><span><svg class="ico"><use href="#i-key-productivity"/></svg>Produtividade</span></label>
+          </fieldset>
+        </div>
+        
+<div id="step-photos-5" class="step-photos">
+  
+  
+</div>
+
+      </div>
+      
+    </li>
+  
+    <li class="step-row">
+      <input type="hidden" id="stp-2-id" name="stp-2-id" value="6">
+      <span class="row-num">3</span>
+      <div class="step-fields">
+        <div class="step-line">
+          <label class="field grow">Etapa<input type="text" id="stp-2-title" name="stp-2-title" value="Colocar o rolo novo" maxlength="200" placeholder="Ex.: Posicionar a bobina no suporte"></label>
+          <label class="field who">Quem<input type="text" id="stp-2-who" name="stp-2-who" value="Operador" maxlength="120"></label>
+        </div>
+        <label class="field">Como fazer<textarea id="stp-2-how" name="stp-2-how" rows="3" maxlength="2000">Conferir o código na etiqueta e encaixar o rolo no sentido da seta.</textarea></label>
+        <div class="step-line">
+          <label class="field grow">Ponto de controle<input type="text" id="stp-2-control" name="stp-2-control" value="Código igual ao da ordem de produção" maxlength="300" placeholder="Ex.: Bobina centralizada e travada"></label>
+          <fieldset class="keys">
+            <legend>Pontos-chave</legend>
+            <label class="key key-safety"><input type="checkbox" id="stp-2-ks" name="stp-2-ks" value="1"><span><svg class="ico"><use href="#i-key-safety"/></svg>Segurança</span></label>
+            <label class="key key-quality"><input type="checkbox" id="stp-2-kq" name="stp-2-kq" value="1" checked><span><svg class="ico"><use href="#i-key-quality"/></svg>Qualidade</span></label>
+            <label class="key key-productivity"><input type="checkbox" id="stp-2-kp" name="stp-2-kp" value="1"><span><svg class="ico"><use href="#i-key-productivity"/></svg>Produtividade</span></label>
+          </fieldset>
+        </div>
+        
+<div id="step-photos-6" class="step-photos">
+  
+  
+</div>
+
+      </div>
+      
+    </li>
+  
+    <li class="step-row">
+      <input type="hidden" id="stp-3-id" name="stp-3-id" value="7">
+      <span class="row-num">4</span>
+      <div class="step-fields">
+        <div class="step-line">
+          <label class="field grow">Etapa<input type="text" id="stp-3-title" name="stp-3-title" value="Passar o filme e emendar" maxlength="200" placeholder="Ex.: Posicionar a bobina no suporte"></label>
+          <label class="field who">Quem<input type="text" id="stp-3-who" name="stp-3-who" value="Operador" maxlength="120"></label>
+        </div>
+        <label class="field">Como fazer<textarea id="stp-3-how" name="stp-3-how" rows="3" maxlength="2000">Seguir o desenho colado na máquina e emendar com a fita azul.</textarea></label>
+        <div class="step-line">
+          <label class="field grow">Ponto de controle<input type="text" id="stp-3-control" name="stp-3-control" value="Filme esticado, sem dobras" maxlength="300" placeholder="Ex.: Bobina centralizada e travada"></label>
+          <fieldset class="keys">
+            <legend>Pontos-chave</legend>
+            <label class="key key-safety"><input type="checkbox" id="stp-3-ks" name="stp-3-ks" value="1"><span><svg class="ico"><use href="#i-key-safety"/></svg>Segurança</span></label>
+            <label class="key key-quality"><input type="checkbox" id="stp-3-kq" name="stp-3-kq" value="1" checked><span><svg class="ico"><use href="#i-key-quality"/></svg>Qualidade</span></label>
+            <label class="key key-productivity"><input type="checkbox" id="stp-3-kp" name="stp-3-kp" value="1" checked><span><svg class="ico"><use href="#i-key-productivity"/></svg>Produtividade</span></label>
+          </fieldset>
+        </div>
+        
+<div id="step-photos-7" class="step-photos">
+  
+  
+</div>
+
+      </div>
+      
+    </li>
+  
+    <li class="step-row">
+      <input type="hidden" id="stp-4-id" name="stp-4-id" value="8">
+      <span class="row-num">5</span>
+      <div class="step-fields">
+        <div class="step-line">
+          <label class="field grow">Etapa<input type="text" id="stp-4-title" name="stp-4-title" value="Religar e conferir as 3 primeiras embalagens" maxlength="200" placeholder="Ex.: Posicionar a bobina no suporte"></label>
+          <label class="field who">Quem<input type="text" id="stp-4-who" name="stp-4-who" value="Operador" maxlength="120"></label>
+        </div>
+        <label class="field">Como fazer<textarea id="stp-4-how" name="stp-4-how" rows="3" maxlength="2000">Ligar, rodar 3 ciclos e conferir a selagem de cada embalagem.</textarea></label>
+        <div class="step-line">
+          <label class="field grow">Ponto de controle<input type="text" id="stp-4-control" name="stp-4-control" value="Selagem inteira nas 3 embalagens" maxlength="300" placeholder="Ex.: Bobina centralizada e travada"></label>
+          <fieldset class="keys">
+            <legend>Pontos-chave</legend>
+            <label class="key key-safety"><input type="checkbox" id="stp-4-ks" name="stp-4-ks" value="1"><span><svg class="ico"><use href="#i-key-safety"/></svg>Segurança</span></label>
+            <label class="key key-quality"><input type="checkbox" id="stp-4-kq" name="stp-4-kq" value="1" checked><span><svg class="ico"><use href="#i-key-quality"/></svg>Qualidade</span></label>
+            <label class="key key-productivity"><input type="checkbox" id="stp-4-kp" name="stp-4-kp" value="1"><span><svg class="ico"><use href="#i-key-productivity"/></svg>Produtividade</span></label>
+          </fieldset>
+        </div>
+        
+<div id="step-photos-8" class="step-photos">
+  
+  
+</div>
+
+      </div>
+      
+    </li>
+  
+</ol>
+
+
+  </section>
+
+  <section class="card doc-section">
+    <h2 class="doc-sec-title"><span class="num">9</span>Segurança</h2>
+    
+<input type="hidden" id="saf" name="saf" value="4">
+
+<ol class="rows">
+  
+    <li class="row doc-row doc-row-1">
+      <span class="row-num">1</span>
+      
+        <label class="field grow"><span class="visually-hidden">Item 1</span>
+          <textarea id="saf-0" name="saf-0" rows="2" maxlength="1000">Usar os EPIs definidos neste procedimento durante toda a atividade.</textarea>
+          
+        </label>
+      
+      
+    </li>
+  
+    <li class="row doc-row doc-row-1">
+      <span class="row-num">2</span>
+      
+        <label class="field grow"><span class="visually-hidden">Item 2</span>
+          <textarea id="saf-1" name="saf-1" rows="2" maxlength="1000">Respeitar a sinalização e as áreas isoladas.</textarea>
+          
+        </label>
+      
+      
+    </li>
+  
+    <li class="row doc-row doc-row-1">
+      <span class="row-num">3</span>
+      
+        <label class="field grow"><span class="visually-hidden">Item 3</span>
+          <textarea id="saf-2" name="saf-2" rows="2" maxlength="1000">Em caso de dúvida ou condição insegura, parar e acionar o líder do setor.</textarea>
+          
+        </label>
+      
+      
+    </li>
+  
+    <li class="row doc-row doc-row-1">
+      <span class="row-num">4</span>
+      
+        <label class="field grow"><span class="visually-hidden">Item 4</span>
+          <textarea id="saf-3" name="saf-3" rows="2" maxlength="1000">Os requisitos legais (NRs aplicáveis) devem ser validados pelo responsável de segurança.</textarea>
+          
+        </label>
+      
+      
+    </li>
+  
+</ol>
+
+
+    
+
+
+    
+
+
+  </section>
+
+  <section class="card doc-section">
+    <h2 class="doc-sec-title"><span class="num">10</span>Pontos de controle de qualidade e indicadores</h2>
+    
+<input type="hidden" id="ind" name="ind" value="2">
+
+  <div class="doc-cols doc-cols-3" aria-hidden="true"><span></span><span>Indicador</span><span>Meta</span><span>Registro</span><span></span></div>
+
+<ol class="rows">
+  
+    <li class="row doc-row doc-row-3">
+      <span class="row-num">1</span>
+      
+        <label class="field grow"><span class="visually-hidden">Indicador 1</span>
+          <input type="text" id="ind-0-0" name="ind-0-0" value="Incidentes / quase acidentes" maxlength="1000">
+        </label>
+      
+        <label class="field grow"><span class="visually-hidden">Meta 1</span>
+          <input type="text" id="ind-0-1" name="ind-0-1" value="0" maxlength="1000">
+        </label>
+      
+        <label class="field grow"><span class="visually-hidden">Registro 1</span>
+          <input type="text" id="ind-0-2" name="ind-0-2" value="Registro do líder" maxlength="1000">
+        </label>
+      
+      
+    </li>
+  
+    <li class="row doc-row doc-row-3">
+      <span class="row-num">2</span>
+      
+        <label class="field grow"><span class="visually-hidden">Indicador 2</span>
+          <input type="text" id="ind-1-0" name="ind-1-0" value="Nota 5S da área" maxlength="1000">
+        </label>
+      
+        <label class="field grow"><span class="visually-hidden">Meta 2</span>
+          <input type="text" id="ind-1-1" name="ind-1-1" value="400 ou mais" maxlength="1000">
+        </label>
+      
+        <label class="field grow"><span class="visually-hidden">Registro 2</span>
+          <input type="text" id="ind-1-2" name="ind-1-2" value="Auditoria 5S" maxlength="1000">
+        </label>
+      
+      
+    </li>
+  
+</ol>
+
+
+  </section>
+
+  <section class="card doc-section">
+    <h2 class="doc-sec-title"><span class="num">11</span>Registros e ações corretivas</h2>
+    
+<input type="hidden" id="dev" name="dev" value="3">
+
+  <div class="doc-cols doc-cols-3" aria-hidden="true"><span></span><span>Desvio</span><span>Ação imediata</span><span>Responsável</span><span></span></div>
+
+<ol class="rows">
+  
+    <li class="row doc-row doc-row-3">
+      <span class="row-num">1</span>
+      
+        <label class="field grow"><span class="visually-hidden">Desvio 1</span>
+          <input type="text" id="dev-0-0" name="dev-0-0" value="Condição insegura" maxlength="1000">
+        </label>
+      
+        <label class="field grow"><span class="visually-hidden">Ação imediata 1</span>
+          <textarea id="dev-0-1" name="dev-0-1" rows="2" maxlength="1000">Parar a atividade e acionar o líder</textarea>
+          
+        </label>
+      
+        <label class="field grow"><span class="visually-hidden">Responsável 1</span>
+          <input type="text" id="dev-0-2" name="dev-0-2" value="Operador" maxlength="1000">
+        </label>
+      
+      
+    </li>
+  
+    <li class="row doc-row doc-row-3">
+      <span class="row-num">2</span>
+      
+        <label class="field grow"><span class="visually-hidden">Desvio 2</span>
+          <input type="text" id="dev-1-0" name="dev-1-0" value="Equipamento com defeito" maxlength="1000">
+        </label>
+      
+        <label class="field grow"><span class="visually-hidden">Ação imediata 2</span>
+          <textarea id="dev-1-1" name="dev-1-1" rows="2" maxlength="1000">Interromper o uso e acionar a manutenção</textarea>
+          
+        </label>
+      
+        <label class="field grow"><span class="visually-hidden">Responsável 2</span>
+          <input type="text" id="dev-1-2" name="dev-1-2" value="Líder" maxlength="1000">
+        </label>
+      
+      
+    </li>
+  
+    <li class="row doc-row doc-row-3">
+      <span class="row-num">3</span>
+      
+        <label class="field grow"><span class="visually-hidden">Desvio 3</span>
+          <input type="text" id="dev-2-0" name="dev-2-0" value="Tempo acima da meta" maxlength="1000">
+        </label>
+      
+        <label class="field grow"><span class="visually-hidden">Ação imediata 3</span>
+          <textarea id="dev-2-1" name="dev-2-1" rows="2" maxlength="1000">Registrar o motivo e discutir na GD</textarea>
+          
+        </label>
+      
+        <label class="field grow"><span class="visually-hidden">Responsável 3</span>
+          <input type="text" id="dev-2-2" name="dev-2-2" value="Líder" maxlength="1000">
+        </label>
+      
+      
+    </li>
+  
+</ol>
+
+
+    
+
+
+  </section>
+
+  <section class="card doc-section">
+    <h2 class="doc-sec-title"><span class="num">12</span>Histórico de revisões e aprovações</h2>
+    <p class="help">A tabela do documento é escrita sozinha: cada revisão aprovada vira uma linha, com a data, quem elaborou e quem aprovou.</p>
+    
+      <input type="hidden" id="change_note" name="change_note" value="">
+    
+    
+      <div class="table-scroll">
+        <table class="rev-table">
+          <thead><tr><th>Rev.</th><th>Emissão</th><th>Descrição</th><th>Aprovado por</th><th>Situação</th><th>Documento aprovado</th></tr></thead>
+          <tbody>
+            
+              <tr>
+                <td>00</td>
+                <td>07/12/2026</td>
+                <td>Emissão inicial</td>
+                <td>Bruno</td>
+                <td><span class="tag tag-approved">em vigor</span></td>
+                <td><a class="btn btn-small" href="arquivos/pop-revisao-00.pdf" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pdf"/></svg>PDF</a></td>
+              </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    
+  </section>
+</div>
+
+    </fieldset>
+  </form>
+
+  </main>
+</div>
+
+      </div>
+  
+    </div>
+  </div>
+  
+<div class="demo-ribbon"><span>Demonstração · dados fictícios</span><a href="../">Voltar ao portfólio</a></div><div class="demo-toast" role="status" data-msg="Nesta demonstração, esta ação está desligada." hidden></div><link rel="stylesheet" href="static/demo.css"><script src="static/demo.js"></script>
+</body>
+</html>

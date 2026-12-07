@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  
+  <meta name="viewport" content="width=1180">
+  <title>EnxSol · Tutorial do CEP</title>
+  
+  <link rel="icon" href="static/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="static/brand/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="static/brand/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="static/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#154193">
+  
+  
+  <meta name="description" content="Engenharia aplicada à solução de problemas e à tomada de decisão: valor entregue ao cliente.">
+  
+  
+  
+  <link rel="stylesheet" href="static/css/app.css">
+  <link rel="stylesheet" href="static/spc/spc.css"><script src="static/spc/tutorial.js" defer></script>
+</head>
+<body>
+  
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10.5h18" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.8"/><path d="M10 21v-4h4v4"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" style="fill:var(--ico-accent,#E67E22);stroke:var(--ico-accent,#E67E22)"/><path d="M12.5 11.5L20 4M16.2 4h3.8v3.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><rect x="3.5" y="11" width="4.5" height="9" rx="1.2"/><rect x="9.8" y="4" width="4.5" height="16" rx="1.2" style="stroke:var(--ico-accent,#E67E22)"/><rect x="16" y="8" width="4.5" height="12" rx="1.2"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><rect x="2.5" y="8" width="7" height="8" rx="1.8"/><rect x="14.5" y="8" width="7" height="8" rx="1.8"/><path d="M10.2 12h3.6M12.4 10l2 2-2 2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5.2 5 6 5 9s-5 3.8-5 9M17 3c0 5.2-5 6-5 9s5 3.8 5 9"/><path d="M9.6 18.4h4.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.5h12.5l-2.8 3.8 2.8 3.7H5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3.5" y="12.5" width="5" height="8" rx="1.2"/><rect x="15.5" y="4.5" width="5" height="16" rx="1.2"/><path d="M9.8 10.5l4-4M10.3 6.5h3.5v3.5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><rect x="2.5" y="4" width="6.5" height="5.5" rx="1.4"/><rect x="15" y="14.5" width="6.5" height="5.5" rx="1.4"/><path d="M9 6.8h3.5a3.5 3.5 0 0 1 3.5 3.5v4.2M13.9 12.6L16 14.6l2.1-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M9.3 13h6.4M9.3 17h6.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.8 17a8.2 8.2 0 1 1 16.4 0"/><path d="M12 17l4.2-5.2" style="stroke:var(--ico-accent,#E67E22)"/><circle cx="12" cy="17" r="1.4"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 2.8c3.6 1.9 5.6 5.3 5.6 9.4L12 17.2l-5.6-5c0-4.1 2-7.5 5.6-9.4z"/><circle cx="12" cy="9.4" r="1.9" style="stroke:var(--ico-accent,#E67E22)"/><path d="M8.2 19.2l-1 2.6M12 19.6v2.4M15.8 19.2l1 2.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-checklist" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="M8.6 12.6l2.2 2.2 4.6-4.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1.8"/><path d="M12 17v3.5M8.5 20.5h7"/><path d="M6.5 13.5l3-3.2 2.6 2 4.4-4.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-spc" viewBox="0 0 24 24"><path d="M3 5.5h3.5M9.5 5.5h3.5M16 5.5h3.5M3 18.5h3.5M9.5 18.5h3.5M16 18.5h3.5"/><path d="M3 12h18" style="opacity:.5"/><path d="M4 13l3.4-3.6 3.2 4.4 3.4-6 3.2 4.2 2.8-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-pop" viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14.5 3v4.5H19"/><path d="M9 11.5h1.4M9 15h1.4M9 18.4h1.4" style="stroke:var(--ico-accent,#E67E22)"/><path d="M12.6 11.5h3.6M12.6 15h3.6M12.6 18.4h3.6"/></symbol>
+    <symbol id="i-forecast" viewBox="0 0 24 24"><path d="M3 3.5V20.5H21"/><path d="M6 16l3.5-4.5 3 2.5 2-3"/><path d="M14.5 11l1.8-2M17.9 7.2l1.8-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-safety" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-quality" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6.5"/><path d="M8.5 15.5L7 21l5-2.5 5 2.5-1.5-5.5"/><path d="M9.4 10l1.8 1.8 3.4-3.5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-productivity" viewBox="0 0 24 24"><path d="M13.5 2.5L5 13.5h6l-1 8 8.5-11h-6z" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c2.8-1.2 5.5-1.2 8 .6v14c-2.5-1.8-5.2-1.8-8-.6z"/><path d="M20 5.5c-2.8-1.2-5.5-1.2-8 .6v14c2.5-1.8 5.2-1.8 8-.6z"/><path d="M14.6 9.2c1.3-.5 2.5-.5 3.6 0M14.6 12.4c1.3-.5 2.5-.5 3.6 0" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" style="stroke:var(--ico-accent,#E67E22)"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/><circle cx="12" cy="12" r="6.6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M14.8 4.8l3.4 3.4L8.6 17.8H5.2v-3.4z"/><path d="M12.6 7l3.4 3.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9.5 9v11"/><path d="M13 11.8h5M13 17.3h5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L21.5 20h-19z"/><path d="M12 9.5v5M12 17.4v.1" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8.5a2 2 0 0 1 2-2h2.3l1.6-2.2h5.2l1.6 2.2h2.3a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+  </defs>
+</svg>
+
+  
+  <div class="app">
+    <aside class="side">
+      <a class="side-brand" href="projetos.html" aria-label="EnxSol — início">
+        <svg class="logo" viewBox="0 0 42 42" aria-hidden="true">
+          <rect width="42" height="42" rx="11" fill="#154193"/>
+          <path d="M11 13l8 8-8 8" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 13l8 8-8 8" fill="none" stroke="#E67E22" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span><span class="mark">EnxSol</span><span class="sub">Soluções em Manufatura Enxuta</span></span>
+      </a>
+      <nav class="side-nav">
+        
+  <a class="navlink" href="projetos.html"><svg class="ico"><use href="#i-folder"/></svg>Clientes e projetos</a>
+  <div class="side-project"><strong>Semiconductors</strong><span>Cliente Exemplo (demonstração)</span></div>
+
+  <div class="navgroup-label">CEP</div>
+  <a class="navlink" href="cep.html"><svg class="ico"><use href="#i-spc"/></svg>Características</a>
+  <a class="navlink active" href="cep-tutorial.html"><svg class="ico"><use href="#i-book"/></svg>Tutorial</a>
+
+  <div class="navgroup-label">Projeto</div>
+  <a class="navlink" href="indicadores.html"><svg class="ico"><use href="#i-gauge"/></svg>Indicadores compartilhados</a>
+  <a class="navlink" href="plano-de-acao.html"><svg class="ico"><use href="#i-flag"/></svg>Plano de Ação</a>
+  <a class="navlink" href="projeto.html"><svg class="ico"><use href="#i-back"/></svg>Voltar ao projeto</a>
+
+      </nav>
+      <div class="side-user">
+        <span class="avatar" aria-hidden="true">d</span>
+        <span class="who">demo</span>
+        
+        <form method="post" action="#" data-demo-off><button type="submit">Sair</button></form>
+      </div>
+      <div class="side-version"><span>EnxSol · v0.5.0</span><span class="lang-switch"><a class="lang-btn" style="text-decoration:none" href="en/cep-tutorial.html">EN</a></span>
+</div>
+    </aside>
+    <div class="app-main">
+  
+      <div class="page page-flush">
+        
+        
+<div class="spc">
+  <main class="spc-main">
+    <a class="back-link" href="cep.html"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>Voltar às características</a>
+
+    
+  <div class="crumbs"><a href="cep.html">CEP</a> › Tutorial</div>
+  <header class="banner">
+    <div>
+      <div class="kicker">CEP — Controle Estatístico de Processo</div>
+      <h1>Tutorial do CEP</h1>
+    </div>
+  </header>
+
+  
+  <div class="tutorial">
+    <p class="tut-intro">Do zero até a rotina: o que é o CEP, como lançar os dados na plataforma e como ler a carta para agir na hora certa. Leia na ordem na primeira vez; depois, volte ao card que precisar. Leitura de uns 15 minutos.</p>
+    <nav class="tut-index" aria-label="Partes do tutorial">
+      <a href="#parte-1"><span>1</span>Entenda o CEP</a>
+      <a href="#parte-2"><span>2</span>Use a plataforma</a>
+      <a href="#parte-3"><span>3</span>Leia a carta e aja</a>
+    </nav>
+
+    
+    <section class="tut-part tut-part-1" id="parte-1">
+      <h2 class="tut-part-title"><span>Parte 1</span>Entenda o CEP</h2>
+      <div class="tut-trail">
+
+        <article class="tut-card" id="card-1">
+          <header class="tut-head"><span class="tut-num">1</span><span class="tut-icon"><svg class="ico"><use href="#i-gauge"/></svg></span><h3>O que é o CEP</h3></header>
+          <p>Nenhum processo repete exatamente o mesmo resultado: duas peças do mesmo torno nunca têm o mesmo diâmetro até a última casa. O Controle Estatístico de Processo (CEP) usa amostras coletadas ao longo do tempo para responder a uma pergunta simples: essa variação é a de sempre ou aconteceu alguma coisa?</p>
+          <p>Com a resposta, a equipe age na hora certa: investiga quando há sinal de problema e deixa o processo em paz quando ele está estável.</p>
+          <div class="tut-box tut-tip"><strong>Dica</strong>O CEP não diz se a peça está boa ou ruim (isso é inspeção). Ele mostra se o processo está se comportando como de costume — e avisa antes de começar a sair peça ruim.</div>
+        </article>
+
+        <article class="tut-card" id="card-2">
+          <header class="tut-head"><span class="tut-num">2</span><span class="tut-icon"><svg class="ico"><use href="#i-compare"/></svg></span><h3>Causas comuns e causas especiais</h3></header>
+          <p>A variação tem dois tipos de origem:</p>
+          <ul class="tut-list">
+            <li><strong>Causas comuns</strong>: pequenas, numerosas e sempre presentes (folgas da máquina, pequenas diferenças da matéria-prima, a temperatura do dia). Formam a variação natural do processo.</li>
+            <li><strong>Causas especiais</strong>: aparecem de vez em quando e têm um motivo identificável (ferramenta quebrada, lote de material diferente, ajuste errado, operador novo sem treinamento).</li>
+          </ul>
+          <div class="tut-box tut-do"><strong>Como agir</strong>Causa especial: investigar e eliminar na hora — é trabalho da operação. Causa comum: só diminui mudando o sistema (máquina, método, material) — é trabalho de melhoria, com a gestão.</div>
+          <div class="tut-box tut-warn"><strong>Atenção</strong>Tratar variação comum como se fosse especial (ajustar a máquina a cada peça) aumenta a variação. A carta de controle existe justamente para separar uma da outra.</div>
+        </article>
+
+        <article class="tut-card" id="card-3">
+          <header class="tut-head"><span class="tut-num">3</span><span class="tut-icon"><svg class="ico"><use href="#i-target"/></svg></span><h3>Limites de controle não são limites de especificação</h3></header>
+          <ul class="tut-list">
+            <li><strong>Limites de controle (LSC, LC, LIC)</strong>: calculados pela plataforma a partir das suas amostras. São a “voz do processo”: mostram até onde ele varia sozinho (a média, mais ou menos 3 desvios-padrão).</li>
+            <li><strong>Limites de especificação (LIE, LSE)</strong>: vêm do desenho, do cliente ou da norma. São a “voz do cliente”: o que é aceitável.</li>
+          </ul>
+          <p>Um processo pode estar estável e mesmo assim produzir peça fora da especificação — ou estar dentro da especificação e instável. São perguntas diferentes: a carta de controle responde à primeira; a capabilidade, à segunda.</p>
+          <div class="tut-box tut-tip"><strong>Dica</strong>Por isso a carta de médias não mostra o LIE e o LSE: comparar a média de várias peças com o limite de uma peça engana.</div>
+        </article>
+
+        <article class="tut-card" id="card-4">
+          <header class="tut-head"><span class="tut-num">4</span><span class="tut-icon"><svg class="ico"><use href="#i-bars"/></svg></span><h3>Qual carta usar</h3></header>
+          <div class="tut-choices">
+            <div class="tut-choice">
+              <h4>X̄-R</h4>
+              <p>Você <strong>mede</strong> um número e coleta <strong>várias peças de uma vez</strong> (de 2 a 10, feitas em sequência).</p>
+              <p class="tut-example">Ex.: diâmetro, comprimento ou peso de 5 peças a cada hora.</p>
+            </div>
+            <div class="tut-choice">
+              <h4>I-MR</h4>
+              <p>Você <strong>mede</strong> um número, mas só <strong>uma vez por coleta</strong>: produção lenta, lotes, análise de laboratório.</p>
+              <p class="tut-example">Ex.: viscosidade de cada batelada, temperatura do forno a cada turno.</p>
+            </div>
+            <div class="tut-choice">
+              <h4>p</h4>
+              <p>Você <strong>conta</strong> peças defeituosas (passa / não passa) numa amostra, que pode ter tamanhos diferentes.</p>
+              <p class="tut-example">Ex.: 3 peças defeituosas em 200 inspecionadas no turno.</p>
+            </div>
+          </div>
+          <div class="tut-box tut-tip"><strong>Dica</strong>Na dúvida entre X̄-R e I-MR: se dá para medir várias peças seguidas sem custo alto, prefira o X̄-R — ele percebe mudanças menores.</div>
+        </article>
+
+        <article class="tut-card" id="card-5">
+          <header class="tut-head"><span class="tut-num">5</span><span class="tut-icon"><svg class="ico"><use href="#i-clock"/></svg></span><h3>Como coletar: subgrupo e frequência</h3></header>
+          <ul class="tut-list">
+            <li>As peças de um subgrupo devem ser feitas em sequência, nas mesmas condições (mesma máquina, operador e material). Assim, a variação dentro do subgrupo é só a natural, e a carta enxerga a mudança de um subgrupo para outro.</li>
+            <li>Não misture máquinas, turnos ou cavidades no mesmo subgrupo: crie uma característica para cada um.</li>
+            <li>Colete em intervalos regulares (por exemplo, a cada hora) e anote a data e a hora.</li>
+            <li>Para os limites representarem bem o processo, junte de 20 a 25 subgrupos.</li>
+          </ul>
+          <div class="tut-box tut-warn"><strong>Atenção</strong>Meça sempre com o mesmo instrumento e do mesmo jeito. Um instrumento ruim cria uma variação que não é do processo.</div>
+        </article>
+      </div>
+    </section>
+
+    
+    <section class="tut-part tut-part-2" id="parte-2">
+      <h2 class="tut-part-title"><span>Parte 2</span>Use a plataforma</h2>
+      <div class="tut-trail">
+
+        <article class="tut-card" id="card-6">
+          <header class="tut-head"><span class="tut-num">6</span><span class="tut-icon"><svg class="ico"><use href="#i-flag"/></svg></span><h3>Crie a característica</h3></header>
+          <p>Característica é o que você vai acompanhar. Cada uma tem as suas amostras e a sua carta.</p>
+          <div class="tut-box tut-do"><strong>Na plataforma</strong>
+            <ol>
+              <li>Na página do CEP, digite o nome e clique em <strong>+ Nova característica</strong>.</li>
+              <li>Use um nome que diga o quê e onde: “Diâmetro do furo — Torno 2”, “Peso do saco — Ensacadeira 1”.</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-tip"><strong>Dica</strong>Renomear e arquivar ficam na lista de características. Arquivar não apaga nada: dá para restaurar depois.</div>
+          <a class="btn btn-small tut-go" href="cep.html">Ir para as características</a>
+        </article>
+
+        <article class="tut-card" id="card-7">
+          <header class="tut-head"><span class="tut-num">7</span><span class="tut-icon"><svg class="ico"><use href="#i-gear"/></svg></span><h3>Configure antes de lançar</h3></header>
+          <div class="tut-box tut-do"><strong>Na plataforma</strong>
+            <ol>
+              <li>Abra a característica e clique em <strong>Lançar amostras</strong>.</li>
+              <li>Em Configuração, escolha o tipo de carta e, no X̄-R, quantas peças por subgrupo.</li>
+              <li>Informe a unidade (mm, g, °C) e, se houver, os limites de especificação LIE e LSE.</li>
+              <li>Clique em <strong>Salvar configuração</strong>.</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-warn"><strong>Atenção</strong>Com a primeira amostra, o tipo de carta e as peças por subgrupo travam, porque as amostras já lançadas perderiam o sentido. Para mudar, crie outra característica. A unidade e os limites de especificação podem mudar a qualquer momento.</div>
+        </article>
+
+        <article class="tut-card" id="card-8">
+          <header class="tut-head"><span class="tut-num">8</span><span class="tut-icon"><svg class="ico"><use href="#i-edit"/></svg></span><h3>Lance as amostras</h3></header>
+          <div class="tut-box tut-do"><strong>Na plataforma</strong>
+            <ol>
+              <li>Clique em <strong>+ Amostra</strong>: entra uma linha com a data e a hora de agora (dá para corrigir).</li>
+              <li>Digite os valores. Cada valor é salvo sozinho — o aviso “Salvo às…” confirma.</li>
+              <li>Ao lado, a plataforma calcula a média e a amplitude (X̄-R), a amplitude móvel (I-MR) ou a proporção (p).</li>
+              <li>Use a <strong>Observação</strong> para anotar o que aconteceu: troca de ferramenta, novo lote, ajuste.</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-tip"><strong>Dica</strong>A ordem das linhas é a ordem da coleta, e é ela que a carta segue. Linha com valor faltando fica marcada como incompleta e fica fora da carta até ser completada.</div>
+          <div class="tut-box tut-warn"><strong>Atenção</strong>As observações valem ouro: quando um ponto sair de controle, é nelas que você vai procurar a causa.</div>
+        </article>
+
+        <article class="tut-card" id="card-9">
+          <header class="tut-head"><span class="tut-num">9</span><span class="tut-icon"><svg class="ico"><use href="#i-table"/></svg></span><h3>Cole do Excel</h3></header>
+          <p>Se as medições já estão numa planilha, não precisa digitar de novo.</p>
+          <div class="tut-box tut-do"><strong>Na plataforma</strong>
+            <ol>
+              <li>Na planilha, selecione as linhas (uma linha por amostra) e copie (Ctrl+C).</li>
+              <li>Em <strong>Colar do Excel</strong>, cole (Ctrl+V) e clique em <strong>Conferir</strong>.</li>
+              <li>Veja a prévia: os erros aparecem linha a linha. Se houver, corrija na planilha e cole de novo.</li>
+              <li>Sem erros, clique em <strong>Acrescentar</strong>: as amostras entram no fim, na mesma ordem.</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-tip"><strong>Dica</strong>A primeira coluna pode ser a data e a hora (dd/mm/aaaa hh:mm). A linha de títulos é ignorada sozinha. Célula vazia vira amostra incompleta.</div>
+        </article>
+
+        <article class="tut-card" id="card-10">
+          <header class="tut-head"><span class="tut-num">10</span><span class="tut-icon"><svg class="ico"><use href="#i-rocket"/></svg></span><h3>Pratique com os dados de exemplo</h3></header>
+          <p>Para treinar sem dado de cliente: crie uma característica de teste com a carta X̄-R e 5 peças por subgrupo, clique em <strong>Copiar os dados</strong> e cole em Colar do Excel. São 25 subgrupos fictícios de um diâmetro de 10 mm.</p>
+          <div class="tut-data-bar">
+            <button type="button" class="btn btn-primary" data-copy="tut-example" data-done="Copiado!">Copiar os dados</button>
+            <span class="muted">Data e hora + 5 peças por amostra, em mm</span>
+          </div>
+          <div class="tut-data-wrap">
+            <table class="tut-data">
+              <thead><tr><th>Amostra</th><th>Data e hora</th><th>Peça 1</th><th>Peça 2</th><th>Peça 3</th><th>Peça 4</th><th>Peça 5</th></tr></thead>
+              <tbody>
+                
+                  <tr>
+                    <th scope="row">1</th><td class="when">03/11/2026 07:00</td><td>9,992</td><td>10,001</td><td>9,985</td><td>10,003</td><td>10,016</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">2</th><td class="when">03/11/2026 09:00</td><td>9,999</td><td>10,003</td><td>10,020</td><td>10,015</td><td>9,996</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">3</th><td class="when">03/11/2026 11:00</td><td>10,000</td><td>10,005</td><td>10,009</td><td>9,998</td><td>9,989</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">4</th><td class="when">03/11/2026 13:00</td><td>10,001</td><td>9,992</td><td>10,003</td><td>9,982</td><td>9,995</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">5</th><td class="when">03/11/2026 15:00</td><td>9,993</td><td>9,992</td><td>10,008</td><td>10,017</td><td>10,012</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">6</th><td class="when">04/11/2026 07:00</td><td>9,990</td><td>9,990</td><td>10,005</td><td>9,998</td><td>10,025</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">7</th><td class="when">04/11/2026 09:00</td><td>9,990</td><td>10,008</td><td>9,993</td><td>9,997</td><td>10,015</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">8</th><td class="when">04/11/2026 11:00</td><td>10,002</td><td>9,986</td><td>10,011</td><td>10,006</td><td>10,003</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">9</th><td class="when">04/11/2026 13:00</td><td>9,993</td><td>9,995</td><td>10,001</td><td>9,990</td><td>9,991</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">10</th><td class="when">04/11/2026 15:00</td><td>9,999</td><td>9,992</td><td>10,014</td><td>10,003</td><td>9,995</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">11</th><td class="when">05/11/2026 07:00</td><td>9,996</td><td>9,990</td><td>9,998</td><td>9,992</td><td>10,004</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">12</th><td class="when">05/11/2026 09:00</td><td>10,006</td><td>10,019</td><td>10,007</td><td>9,982</td><td>9,994</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">13</th><td class="when">05/11/2026 11:00</td><td>9,992</td><td>9,992</td><td>9,984</td><td>10,011</td><td>10,001</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">14</th><td class="when">05/11/2026 13:00</td><td>10,011</td><td>9,992</td><td>9,976</td><td>9,996</td><td>9,990</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">15</th><td class="when">05/11/2026 15:00</td><td>10,009</td><td>9,982</td><td>10,000</td><td>10,004</td><td>9,980</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">16</th><td class="when">06/11/2026 07:00</td><td>10,000</td><td>10,002</td><td>9,992</td><td>9,973</td><td>10,007</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">17</th><td class="when">06/11/2026 09:00</td><td>9,981</td><td>10,005</td><td>10,017</td><td>9,994</td><td>10,018</td>
+                  </tr>
+                
+                  <tr class="is-out" title="A amostra que vai sair de controle">
+                    <th scope="row">18</th><td class="when">06/11/2026 11:00</td><td>10,040</td><td>10,022</td><td>10,021</td><td>10,027</td><td>10,047</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">19</th><td class="when">06/11/2026 13:00</td><td>9,993</td><td>9,991</td><td>9,989</td><td>10,021</td><td>9,999</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">20</th><td class="when">06/11/2026 15:00</td><td>9,993</td><td>10,003</td><td>9,992</td><td>9,985</td><td>10,010</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">21</th><td class="when">07/11/2026 07:00</td><td>10,014</td><td>10,005</td><td>9,996</td><td>9,991</td><td>9,987</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">22</th><td class="when">07/11/2026 09:00</td><td>9,990</td><td>10,004</td><td>9,985</td><td>9,990</td><td>9,996</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">23</th><td class="when">07/11/2026 11:00</td><td>10,002</td><td>9,996</td><td>9,993</td><td>10,001</td><td>9,995</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">24</th><td class="when">07/11/2026 13:00</td><td>10,007</td><td>10,003</td><td>10,014</td><td>10,008</td><td>9,990</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">25</th><td class="when">07/11/2026 15:00</td><td>9,981</td><td>10,020</td><td>10,009</td><td>10,015</td><td>10,007</td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+          <details class="tut-data-text">
+            <summary>Ver como texto (para copiar à mão)</summary>
+            <label for="tut-example" class="visually-hidden">Dados de exemplo</label>
+            <textarea id="tut-example" class="tut-example-data" rows="7" readonly spellcheck="false">Data	Peça 1	Peça 2	Peça 3	Peça 4	Peça 5
+03/11/2026 07:00	9,992	10,001	9,985	10,003	10,016
+03/11/2026 09:00	9,999	10,003	10,020	10,015	9,996
+03/11/2026 11:00	10,000	10,005	10,009	9,998	9,989
+03/11/2026 13:00	10,001	9,992	10,003	9,982	9,995
+03/11/2026 15:00	9,993	9,992	10,008	10,017	10,012
+04/11/2026 07:00	9,990	9,990	10,005	9,998	10,025
+04/11/2026 09:00	9,990	10,008	9,993	9,997	10,015
+04/11/2026 11:00	10,002	9,986	10,011	10,006	10,003
+04/11/2026 13:00	9,993	9,995	10,001	9,990	9,991
+04/11/2026 15:00	9,999	9,992	10,014	10,003	9,995
+05/11/2026 07:00	9,996	9,990	9,998	9,992	10,004
+05/11/2026 09:00	10,006	10,019	10,007	9,982	9,994
+05/11/2026 11:00	9,992	9,992	9,984	10,011	10,001
+05/11/2026 13:00	10,011	9,992	9,976	9,996	9,990
+05/11/2026 15:00	10,009	9,982	10,000	10,004	9,980
+06/11/2026 07:00	10,000	10,002	9,992	9,973	10,007
+06/11/2026 09:00	9,981	10,005	10,017	9,994	10,018
+06/11/2026 11:00	10,040	10,022	10,021	10,027	10,047
+06/11/2026 13:00	9,993	9,991	9,989	10,021	9,999
+06/11/2026 15:00	9,993	10,003	9,992	9,985	10,010
+07/11/2026 07:00	10,014	10,005	9,996	9,991	9,987
+07/11/2026 09:00	9,990	10,004	9,985	9,990	9,996
+07/11/2026 11:00	10,002	9,996	9,993	10,001	9,995
+07/11/2026 13:00	10,007	10,003	10,014	10,008	9,990
+07/11/2026 15:00	9,981	10,020	10,009	10,015	10,007</textarea>
+          </details>
+          <p>Depois abra a carta: a amostra 18 vai aparecer fora de controle, pela regra 1. Na observação dela, anote “troca de ferramenta” — é assim que se registra a causa.</p>
+        </article>
+      </div>
+    </section>
+
+    
+    <section class="tut-part tut-part-3" id="parte-3">
+      <h2 class="tut-part-title"><span>Parte 3</span>Leia a carta e aja</h2>
+      <div class="tut-trail">
+
+        <article class="tut-card" id="card-11">
+          <header class="tut-head"><span class="tut-num">11</span><span class="tut-icon"><svg class="ico"><use href="#i-spc"/></svg></span><h3>Como ler a carta</h3></header>
+          <p class="tut-caption">X̄ — médias dos subgrupos — a carta dos dados de exemplo</p>
+          <div class="tut-chart"><svg class="spc-chart" viewBox="0 0 960 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="X̄ — médias dos subgrupos" font-family="Inter, system-ui, sans-serif"><line x1="56" y1="220.0" x2="856" y2="220.0" stroke="#D5DDEB" stroke-width="1"/><text x="50" y="223.5" text-anchor="end" font-size="10" fill="#667799">9,9816</text><line x1="56" y1="170.5" x2="856" y2="170.5" stroke="#D5DDEB" stroke-width="1"/><text x="50" y="174.0" text-anchor="end" font-size="10" fill="#667799">9,9950</text><line x1="56" y1="121.0" x2="856" y2="121.0" stroke="#D5DDEB" stroke-width="1"/><text x="50" y="124.5" text-anchor="end" font-size="10" fill="#667799">10,0084</text><line x1="56" y1="71.5" x2="856" y2="71.5" stroke="#D5DDEB" stroke-width="1"/><text x="50" y="75.0" text-anchor="end" font-size="10" fill="#667799">10,0217</text><line x1="56" y1="22.0" x2="856" y2="22.0" stroke="#D5DDEB" stroke-width="1"/><text x="50" y="25.5" text-anchor="end" font-size="10" fill="#667799">10,0351</text><line x1="56" y1="94.7" x2="856" y2="94.7" stroke="#E67E22" stroke-width="2" stroke-dasharray="7 5"/><line x1="56" y1="206.3" x2="856" y2="206.3" stroke="#E67E22" stroke-width="2" stroke-dasharray="7 5"/><line x1="56" y1="150.5" x2="856" y2="150.5" stroke="#1B8A4B" stroke-width="2"/><text x="864" y="98.2" font-size="11" font-weight="700" fill="#E67E22">LSC 10,0154</text><text x="864" y="154.0" font-size="11" font-weight="700" fill="#1B8A4B">LC 10,0004</text><text x="864" y="209.8" font-size="11" font-weight="700" fill="#E67E22">LIC 9,9853</text><polyline points="56.0,154.2 89.3,127.5 122.7,151.2 156.0,171.9 189.3,135.6 222.7,146.0 256.0,149.7 289.3,146.0 322.7,174.1 356.0,149.7 389.3,166.7 422.7,146.0 456.0,166.7 489.3,177.8 522.7,170.4 556.0,171.2 589.3,140.8 622.7,35.7 656.0,157.1 689.3,164.5 722.7,157.1 756.0,177.8 789.3,161.6 822.7,135.6 856.0,128.2" fill="none" stroke="#154193" stroke-width="1.6" stroke-linejoin="round"/><g><title>Amostra 1 · 03/11/2026 07:00 · 9,9994</title><circle cx="56.0" cy="154.2" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Amostra 2 · 03/11/2026 09:00 · 10,0066</title><circle cx="89.3" cy="127.5" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Amostra 3 · 03/11/2026 11:00 · 10,0002</title><circle cx="122.7" cy="151.2" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Amostra 4 · 03/11/2026 13:00 · 9,9946</title><circle cx="156.0" cy="171.9" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Amostra 5 · 03/11/2026 15:00 · 10,0044</title><circle cx="189.3" cy="135.6" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Amostra 6 · 04/11/2026 07:00 · 10,0016</title><circle cx="222.7" cy="146.0" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Amostra 7 · 04/11/2026 09:00 · 10,0006</title><circle cx="256.0" cy="149.7" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Amostra 8 · 04/11/2026 11:00 · 10,0016</title><circle cx="289.3" cy="146.0" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Amostra 9 · 04/11/2026 13:00 · 9,9940</title><circle cx="322.7" cy="174.1" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Amostra 10 · 04/11/2026 15:00 · 10,0006</title><circle cx="356.0" cy="149.7" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Amostra 11 · 05/11/2026 07:00 · 9,9960</title><circle cx="389.3" cy="166.7" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Amostra 12 · 05/11/2026 09:00 · 10,0016</title><circle cx="422.7" cy="146.0" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Amostra 13 · 05/11/2026 11:00 · 9,9960</title><circle cx="456.0" cy="166.7" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Amostra 14 · 05/11/2026 13:00 · 9,9930</title><circle cx="489.3" cy="177.8" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Amostra 15 · 05/11/2026 15:00 · 9,9950</title><circle cx="522.7" cy="170.4" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Amostra 16 · 06/11/2026 07:00 · 9,9948</title><circle cx="556.0" cy="171.2" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Amostra 17 · 06/11/2026 09:00 · 10,0030</title><circle cx="589.3" cy="140.8" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g class="out"><title>Amostra 18 · 06/11/2026 11:00 · 10,0314</title><circle cx="622.7" cy="35.7" r="6.5" fill="#B9560A" stroke="#fff" stroke-width="1.5"/><text x="622.7" y="25.7" text-anchor="middle" font-size="10" font-weight="700" fill="#B9560A">1</text></g><g><title>Amostra 19 · 06/11/2026 13:00 · 9,9986</title><circle cx="656.0" cy="157.1" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Amostra 20 · 06/11/2026 15:00 · 9,9966</title><circle cx="689.3" cy="164.5" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Amostra 21 · 07/11/2026 07:00 · 9,9986</title><circle cx="722.7" cy="157.1" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Amostra 22 · 07/11/2026 09:00 · 9,9930</title><circle cx="756.0" cy="177.8" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Amostra 23 · 07/11/2026 11:00 · 9,9974</title><circle cx="789.3" cy="161.6" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Amostra 24 · 07/11/2026 13:00 · 10,0044</title><circle cx="822.7" cy="135.6" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Amostra 25 · 07/11/2026 15:00 · 10,0064</title><circle cx="856.0" cy="128.2" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><text x="56.0" y="240" text-anchor="middle" font-size="10" fill="#667799">1</text><text x="122.7" y="240" text-anchor="middle" font-size="10" fill="#667799">3</text><text x="189.3" y="240" text-anchor="middle" font-size="10" fill="#667799">5</text><text x="256.0" y="240" text-anchor="middle" font-size="10" fill="#667799">7</text><text x="322.7" y="240" text-anchor="middle" font-size="10" fill="#667799">9</text><text x="389.3" y="240" text-anchor="middle" font-size="10" fill="#667799">11</text><text x="456.0" y="240" text-anchor="middle" font-size="10" fill="#667799">13</text><text x="522.7" y="240" text-anchor="middle" font-size="10" fill="#667799">15</text><text x="589.3" y="240" text-anchor="middle" font-size="10" fill="#667799">17</text><text x="656.0" y="240" text-anchor="middle" font-size="10" fill="#667799">19</text><text x="722.7" y="240" text-anchor="middle" font-size="10" fill="#667799">21</text><text x="789.3" y="240" text-anchor="middle" font-size="10" fill="#667799">23</text><text x="856.0" y="240" text-anchor="middle" font-size="10" fill="#667799">25</text></svg></div>
+          <ul class="tut-list tut-legend">
+            <li><span class="sw sw-point"></span><strong>Pontos azuis</strong>: as amostras, na ordem da coleta.</li>
+            <li><span class="sw sw-center"></span><strong>Linha verde (LC)</strong>: a média do processo.</li>
+            <li><span class="sw sw-limit"></span><strong>Linhas laranja tracejadas (LSC e LIC)</strong>: os limites de controle.</li>
+            <li><span class="sw sw-out"></span><strong>Ponto laranja-escuro com número</strong>: fora de controle; o número é a regra que disparou.</li>
+          </ul>
+          <p>Passe o mouse (ou toque) num ponto para ver a amostra, a data e o valor.</p>
+          <div class="tut-box tut-tip"><strong>Dica</strong>No X̄-R e no I-MR há duas cartas. Olhe primeiro a de amplitude (R ou MR): se a variação está fora de controle, os limites da carta de médias não são confiáveis.</div>
+        </article>
+
+        <article class="tut-card" id="card-12">
+          <header class="tut-head"><span class="tut-num">12</span><span class="tut-icon"><svg class="ico"><use href="#i-alert"/></svg></span><h3>As 4 regras de alarme</h3></header>
+          <p>σ (sigma) é o desvio-padrão: a medida de quanto o processo varia. A regra 1 pega o que estourou o limite; as regras 2, 3 e 4 pegam mudanças menores, que ainda não estouraram, mas já não são acaso.</p>
+          <table class="tut-rules">
+            <thead><tr><th>Regra</th><th>O que a carta mostra</th><th>O que costuma significar</th></tr></thead>
+            <tbody>
+              
+                <tr><th scope="row"><span class="tut-rule-num">1</span></th><td>1 ponto além de 3σ (fora dos limites de controle)</td>
+                  <td>Algo pontual e forte: quebra, erro de medição, peça de outro lote.</td></tr>
+              
+                <tr><th scope="row"><span class="tut-rule-num">2</span></th><td>2 de 3 pontos seguidos além de 2σ, do mesmo lado</td>
+                  <td>A média começou a se deslocar.</td></tr>
+              
+                <tr><th scope="row"><span class="tut-rule-num">3</span></th><td>4 de 5 pontos seguidos além de 1σ, do mesmo lado</td>
+                  <td>Um deslocamento menor, mas persistente.</td></tr>
+              
+                <tr><th scope="row"><span class="tut-rule-num">4</span></th><td>8 pontos seguidos do mesmo lado da linha central</td>
+                  <td>A média mudou e ficou: novo lote, ajuste, desgaste.</td></tr>
+              
+            </tbody>
+          </table>
+        </article>
+
+        <article class="tut-card" id="card-13">
+          <header class="tut-head"><span class="tut-num">13</span><span class="tut-icon"><svg class="ico"><use href="#i-checklist"/></svg></span><h3>Ponto fora de controle: o que fazer</h3></header>
+          <ol class="tut-list">
+            <li>Investigue logo, enquanto dá para lembrar o que aconteceu.</li>
+            <li>Pergunte o que mudou: máquina, método, material, mão de obra, medição ou meio ambiente (os 6M).</li>
+            <li>Anote a causa na observação da amostra.</li>
+            <li>Corrija e evite que se repita (padrão, treinamento, manutenção). Se for recorrente, leve para um plano de ação.</li>
+          </ol>
+          <div class="tut-box tut-do"><strong>Na plataforma</strong>
+            <ol>
+              <li>No bloco <strong>Plano de ação</strong>, da página da característica, clique em <strong>Gerar plano a partir dos pontos fora de controle</strong>: nasce uma ação para cada amostra fora de controle, com a regra que disparou.</li>
+              <li>Complete cada ação: quem faz, até quando e a situação. O plano é salvo sozinho.</li>
+              <li>Prazo adiado ganha uma bolinha de replanejamento; na 3ª vez a ação é marcada para <strong>Escalonar</strong>. Prazo vencido: <strong>Atrasada</strong>.</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-tip"><strong>Dica</strong>O CEP também publica nos Indicadores compartilhados do projeto quantas características têm ponto fora de controle, o menor Cpk e as ações em aberto: é o retrato da estabilidade de todas as características de uma vez.</div>
+          <div class="tut-box tut-warn"><strong>Atenção</strong>Sem ponto fora de controle, não ajuste: mexer num processo estável a cada medição só aumenta a variação. Para melhorar um processo estável, é preciso mudar o sistema.</div>
+        </article>
+
+        <article class="tut-card" id="card-14">
+          <header class="tut-head"><span class="tut-num">14</span><span class="tut-icon"><svg class="ico"><use href="#i-hourglass"/></svg></span><h3>Limites provisórios, período-base e pontos fora da conta</h3></header>
+          <p>Com menos de 20 amostras completas, a plataforma avisa que os limites são provisórios: ainda há pouca informação para dizer como o processo varia. Até lá, os limites são recalculados a cada amostra nova.</p>
+          <div class="tut-box tut-do"><strong>Na plataforma</strong>
+            <ol>
+              <li>Com umas 20 a 25 amostras estáveis, use <strong>Congelar os limites até a amostra</strong> (acima da carta): esse é o <strong>período-base</strong>. Os limites passam a sair só dele, e as amostras seguintes são comparadas a eles.</li>
+              <li>Na carta, uma linha vertical separa o período-base do acompanhamento.</li>
+              <li>Ponto fora de controle com a causa especial encontrada e resolvida? Anote a causa na observação da amostra e use <strong>Tirar da conta</strong>, na lista de pontos fora de controle: o ponto fica vazado na carta e deixa de distorcer os limites. <strong>Voltar à conta</strong> desfaz.</li>
+              <li>Mudou o processo de propósito (máquina nova, novo método)? <strong>Recalcular com todas</strong> e, depois de novas amostras, congele um novo período-base.</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-warn"><strong>Atenção</strong>Só tire da conta o ponto cuja causa você encontrou e resolveu. Tirar um ponto só porque ele “atrapalha” esconde justamente o que a carta quer mostrar.</div>
+        </article>
+
+        <article class="tut-card" id="card-15">
+          <header class="tut-head"><span class="tut-num">15</span><span class="tut-icon"><svg class="ico"><use href="#i-gauge"/></svg></span><h3>Capabilidade: o processo atende ao cliente?</h3></header>
+          <p>A carta de controle diz se o processo está <strong>estável</strong>. A capabilidade diz se, estável, ele cabe dentro da <strong>especificação</strong> do cliente (LIE e LSE). Uma só faz sentido com a outra: um processo instável não tem capabilidade que se possa confiar.</p>
+          <div class="tut-box tut-do"><strong>Na plataforma</strong>
+            <ol>
+              <li>Em Lançar amostras → Configuração, informe o <strong>LIE</strong> e o <strong>LSE</strong> (no exemplo, 9,95 e 10,05 mm).</li>
+              <li>Na página da característica, o bloco <strong>Capabilidade</strong> mostra Cp, Cpk, Pp e Ppk, as peças estimadas fora da especificação (ppm) e o histograma com a curva normal e os limites.</li>
+            </ol>
+          </div>
+          <p>No exemplo, com a amostra 18 tirada da conta (120 medidas):</p>
+          <div class="tut-data-wrap cap-example-wrap">
+            <table class="tut-data tut-scores">
+              <thead><tr><th>Índice</th><th>Valor</th><th>Leitura</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Cp</th><td>1,48</td><td><span class="band band-cap-capable">Capaz</span></td></tr><tr><th scope="row">Cpk</th><td>1,46</td><td><span class="band band-cap-capable">Capaz</span></td></tr><tr><th scope="row">Pp</th><td>1,57</td><td><span class="band band-cap-capable">Capaz</span></td></tr><tr><th scope="row">Ppk</th><td>1,54</td><td><span class="band band-cap-capable">Capaz</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="tut-list">
+            <li><strong>Cp e Cpk</strong> usam a variação dentro dos subgrupos (o potencial); <strong>Pp e Ppk</strong>, a variação total (o desempenho). O <strong>k</strong> considera o centro: se Cpk fica bem abaixo de Cp, o processo está descentrado em relação à especificação.</li>
+            <li>Deixe a amostra fora de controle na conta e o Pp cai de 1,57 para 1,35 (o Cp quase não muda: 1,48 e 1,48), e a plataforma avisa que o processo está instável. Por isso: primeiro estabilize, depois meça a capabilidade.</li>
+            <li>Leitura: 1,67 ou mais, excelente · 1,33 ou mais, capaz · 1,00 ou mais, marginal · abaixo de 1,00, incapaz. Muitos clientes exigem 1,33 de Cpk.</li>
+          </ul>
+          <div class="tut-box tut-warn"><strong>Atenção</strong>O ppm (no exemplo, cerca de 2,6 peças por milhão) SUPÕE distribuição normal e usa a variação total do período: é uma ordem de grandeza, não uma garantia. E vale só com cerca de 100 medidas ou mais.</div>
+        </article>
+
+        <article class="tut-card" id="card-16">
+          <header class="tut-head"><span class="tut-num">16</span><span class="tut-icon"><svg class="ico"><use href="#i-flow"/></svg></span><h3>A rotina do dia a dia</h3></header>
+          <ol class="tut-steps">
+            <li>Colete no horário combinado.</li>
+            <li>Lance na grade (ou cole da planilha).</li>
+            <li>Abra a carta.</li>
+            <li>Ponto fora de controle? Investigue, anote a causa e aja.</li>
+            <li>Tudo sob controle? Siga em frente, sem ajustar.</li>
+          </ol>
+          <div class="tut-box tut-do"><strong>Entregue ao cliente</strong>Na página da característica, clique em <strong>Relatório em PDF</strong>: capa com a situação do processo e o Cpk, a carta de controle com os pontos fora de controle, a capabilidade com o histograma, o plano de ação e as amostras em anexo.</div>
+          <a class="btn btn-primary tut-go" href="cep.html">Começar: ir para as características</a>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  </main>
+</div>
+
+      </div>
+  
+    </div>
+  </div>
+  
+<div class="demo-ribbon"><span>Demonstração · dados fictícios</span><a href="../">Voltar ao portfólio</a></div><div class="demo-toast" role="status" data-msg="Nesta demonstração, esta ação está desligada." hidden></div><link rel="stylesheet" href="static/demo.css"><script src="static/demo.js"></script>
+</body>
+</html>

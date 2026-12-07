@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  
+  <meta name="viewport" content="width=1180">
+  <title>EnxSol · SOP tutorial</title>
+  
+  <link rel="icon" href="../static/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../static/brand/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../static/brand/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../static/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#154193">
+  
+  
+  <meta name="description" content="Applied engineering for problem solving and decision making: value delivered to the client.">
+  
+  
+  
+  <link rel="stylesheet" href="../static/css/app.css">
+  <link rel="stylesheet" href="../static/pop/pop.css">
+</head>
+<body>
+  
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10.5h18" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.8"/><path d="M10 21v-4h4v4"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" style="fill:var(--ico-accent,#E67E22);stroke:var(--ico-accent,#E67E22)"/><path d="M12.5 11.5L20 4M16.2 4h3.8v3.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><rect x="3.5" y="11" width="4.5" height="9" rx="1.2"/><rect x="9.8" y="4" width="4.5" height="16" rx="1.2" style="stroke:var(--ico-accent,#E67E22)"/><rect x="16" y="8" width="4.5" height="12" rx="1.2"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><rect x="2.5" y="8" width="7" height="8" rx="1.8"/><rect x="14.5" y="8" width="7" height="8" rx="1.8"/><path d="M10.2 12h3.6M12.4 10l2 2-2 2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5.2 5 6 5 9s-5 3.8-5 9M17 3c0 5.2-5 6-5 9s5 3.8 5 9"/><path d="M9.6 18.4h4.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.5h12.5l-2.8 3.8 2.8 3.7H5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3.5" y="12.5" width="5" height="8" rx="1.2"/><rect x="15.5" y="4.5" width="5" height="16" rx="1.2"/><path d="M9.8 10.5l4-4M10.3 6.5h3.5v3.5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><rect x="2.5" y="4" width="6.5" height="5.5" rx="1.4"/><rect x="15" y="14.5" width="6.5" height="5.5" rx="1.4"/><path d="M9 6.8h3.5a3.5 3.5 0 0 1 3.5 3.5v4.2M13.9 12.6L16 14.6l2.1-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M9.3 13h6.4M9.3 17h6.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.8 17a8.2 8.2 0 1 1 16.4 0"/><path d="M12 17l4.2-5.2" style="stroke:var(--ico-accent,#E67E22)"/><circle cx="12" cy="17" r="1.4"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 2.8c3.6 1.9 5.6 5.3 5.6 9.4L12 17.2l-5.6-5c0-4.1 2-7.5 5.6-9.4z"/><circle cx="12" cy="9.4" r="1.9" style="stroke:var(--ico-accent,#E67E22)"/><path d="M8.2 19.2l-1 2.6M12 19.6v2.4M15.8 19.2l1 2.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-checklist" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="M8.6 12.6l2.2 2.2 4.6-4.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1.8"/><path d="M12 17v3.5M8.5 20.5h7"/><path d="M6.5 13.5l3-3.2 2.6 2 4.4-4.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-spc" viewBox="0 0 24 24"><path d="M3 5.5h3.5M9.5 5.5h3.5M16 5.5h3.5M3 18.5h3.5M9.5 18.5h3.5M16 18.5h3.5"/><path d="M3 12h18" style="opacity:.5"/><path d="M4 13l3.4-3.6 3.2 4.4 3.4-6 3.2 4.2 2.8-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-pop" viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14.5 3v4.5H19"/><path d="M9 11.5h1.4M9 15h1.4M9 18.4h1.4" style="stroke:var(--ico-accent,#E67E22)"/><path d="M12.6 11.5h3.6M12.6 15h3.6M12.6 18.4h3.6"/></symbol>
+    <symbol id="i-forecast" viewBox="0 0 24 24"><path d="M3 3.5V20.5H21"/><path d="M6 16l3.5-4.5 3 2.5 2-3"/><path d="M14.5 11l1.8-2M17.9 7.2l1.8-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-safety" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-quality" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6.5"/><path d="M8.5 15.5L7 21l5-2.5 5 2.5-1.5-5.5"/><path d="M9.4 10l1.8 1.8 3.4-3.5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-productivity" viewBox="0 0 24 24"><path d="M13.5 2.5L5 13.5h6l-1 8 8.5-11h-6z" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c2.8-1.2 5.5-1.2 8 .6v14c-2.5-1.8-5.2-1.8-8-.6z"/><path d="M20 5.5c-2.8-1.2-5.5-1.2-8 .6v14c2.5-1.8 5.2-1.8 8-.6z"/><path d="M14.6 9.2c1.3-.5 2.5-.5 3.6 0M14.6 12.4c1.3-.5 2.5-.5 3.6 0" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" style="stroke:var(--ico-accent,#E67E22)"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/><circle cx="12" cy="12" r="6.6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M14.8 4.8l3.4 3.4L8.6 17.8H5.2v-3.4z"/><path d="M12.6 7l3.4 3.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9.5 9v11"/><path d="M13 11.8h5M13 17.3h5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L21.5 20h-19z"/><path d="M12 9.5v5M12 17.4v.1" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8.5a2 2 0 0 1 2-2h2.3l1.6-2.2h5.2l1.6 2.2h2.3a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+  </defs>
+</svg>
+
+  
+  <div class="app">
+    <aside class="side">
+      <a class="side-brand" href="projetos.html" aria-label="EnxSol — home">
+        <svg class="logo" viewBox="0 0 42 42" aria-hidden="true">
+          <rect width="42" height="42" rx="11" fill="#154193"/>
+          <path d="M11 13l8 8-8 8" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 13l8 8-8 8" fill="none" stroke="#E67E22" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span><span class="mark">EnxSol</span><span class="sub">Lean Manufacturing Solutions</span></span>
+      </a>
+      <nav class="side-nav">
+        
+  <a class="navlink" href="projetos.html"><svg class="ico"><use href="#i-folder"/></svg>Clients and projects</a>
+  <div class="side-project"><strong>Semiconductors</strong><span>Cliente Exemplo (demonstração)</span></div>
+
+  <div class="navgroup-label">SOP</div>
+  <a class="navlink" href="pop.html"><svg class="ico"><use href="#i-pop"/></svg>Procedures</a>
+  <a class="navlink active" href="pop-tutorial.html"><svg class="ico"><use href="#i-book"/></svg>Tutorial</a>
+
+  <div class="navgroup-label">Project</div>
+  <a class="navlink" href="indicadores.html"><svg class="ico"><use href="#i-gauge"/></svg>Shared indicators</a>
+  <a class="navlink" href="plano-de-acao.html"><svg class="ico"><use href="#i-flag"/></svg>Action Plan</a>
+  <a class="navlink" href="projeto.html"><svg class="ico"><use href="#i-back"/></svg>Back to the project</a>
+
+      </nav>
+      <div class="side-user">
+        <span class="avatar" aria-hidden="true">d</span>
+        <span class="who">demo</span>
+        
+        <form method="post" action="#" data-demo-off><button type="submit">Sign out</button></form>
+      </div>
+      <div class="side-version"><span>EnxSol · v0.5.0</span><span class="lang-switch"><a class="lang-btn" style="text-decoration:none" href="../pop-tutorial.html">PT</a></span>
+</div>
+    </aside>
+    <div class="app-main">
+  
+      <div class="page page-flush">
+        
+        
+<div class="pop">
+  <main class="pop-main">
+    <a class="back-link" href="pop.html"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>Back to the procedures</a>
+
+    
+  <div class="crumbs"><a href="pop.html">SOP</a> › Tutorial</div>
+  <header class="banner">
+    <div>
+      <div class="kicker">SOP — Standard Operating Procedure</div>
+      <h1>SOP tutorial</h1>
+    </div>
+  </header>
+
+  
+  <div class="tutorial">
+    <p class="tut-intro">From the workstation to a trained team: what a standard procedure is, how to write it with the people who do the activity, how to build the document in the platform and how to approve, train and review. Read it in order the first time; later, come back to the card you need. About 15 minutes of reading.</p>
+    <nav class="tut-index" aria-label="Tutorial parts">
+      <a href="#parte-1"><span>1</span>Understand the SOP</a>
+      <a href="#parte-2"><span>2</span>Build the document</a>
+      <a href="#parte-3"><span>3</span>Approve, train and maintain</a>
+    </nav>
+
+    
+    <section class="tut-part tut-part-1" id="parte-1">
+      <h2 class="tut-part-title"><span>Part 1</span>Understand the SOP</h2>
+      <div class="tut-trail">
+
+        <article class="tut-card" id="card-1">
+          <header class="tut-head"><span class="tut-num">1</span><span class="tut-icon"><svg class="ico"><use href="#i-pop"/></svg></span><h3>What an SOP is</h3></header>
+          <p>The Standard Operating Procedure describes the <strong>best way known today</strong> to carry out an activity: who does it, with what, in what order and how to know it came out right.</p>
+          <ul class="tut-list">
+            <li>Every shift does it the same way: less variation, fewer defects.</li>
+            <li>Newcomers learn faster and with less risk.</li>
+            <li>It is the starting point for improvement: without a standard there is nothing to compare against.</li>
+          </ul>
+          <div class="tut-box tut-tip"><strong>Tip</strong>A standard is not forever. When someone finds a better way, the procedure gets a new revision.</div>
+        </article>
+
+        <article class="tut-card" id="card-2">
+          <header class="tut-head"><span class="tut-num">2</span><span class="tut-icon"><svg class="ico"><use href="#i-table"/></svg></span><h3>The 12 sections of the document</h3></header>
+          <table class="tut-rules">
+            <thead><tr><th>Section</th><th>What goes in it</th></tr></thead>
+            <tbody>
+              
+                <tr><th scope="row"><span class="tut-rule-num">1</span> Identification</th><td>Code, department, process, who prepared and approved it, the dates and the revision.</td></tr>
+              
+                <tr><th scope="row"><span class="tut-rule-num">2</span> Objective</th><td>Why the procedure exists: what is standardized and what is gained.</td></tr>
+              
+                <tr><th scope="row"><span class="tut-rule-num">3</span> Scope</th><td>Who and where it applies to: roles, shifts and machines.</td></tr>
+              
+                <tr><th scope="row"><span class="tut-rule-num">4</span> Responsibilities</th><td>Who does what.</td></tr>
+              
+                <tr><th scope="row"><span class="tut-rule-num">5</span> Definitions</th><td>Acronyms and terms that someone from outside the department does not know.</td></tr>
+              
+                <tr><th scope="row"><span class="tut-rule-num">6</span> Materials, equipment and PPE</th><td>What needs to be at hand before starting.</td></tr>
+              
+                <tr><th scope="row"><span class="tut-rule-num">7</span> Preconditions (before starting)</th><td>What to check before the first step.</td></tr>
+              
+                <tr><th scope="row"><span class="tut-rule-num">8</span> Step by step</th><td>How to do it, in order, with the key points and the photos.</td></tr>
+              
+                <tr><th scope="row"><span class="tut-rule-num">9</span> Safety</th><td>The risks of the activity and the rules to avoid them.</td></tr>
+              
+                <tr><th scope="row"><span class="tut-rule-num">10</span> Quality control points and indicators</th><td>How to know it came out right: indicator, target and record.</td></tr>
+              
+                <tr><th scope="row"><span class="tut-rule-num">11</span> Records and corrective actions</th><td>What to do when it goes wrong, and who does it.</td></tr>
+              
+                <tr><th scope="row"><span class="tut-rule-num">12</span> Revision and approval history</th><td>The platform writes it by itself at each approval.</td></tr>
+              
+            </tbody>
+          </table>
+        </article>
+
+        <article class="tut-card" id="card-3">
+          <header class="tut-head"><span class="tut-num">3</span><span class="tut-icon"><svg class="ico"><use href="#i-edit"/></svg></span><h3>Write it with the people who do it</h3></header>
+          <p>A procedure is written at the workstation, watching the activity and talking to the people who do it — not in the office.</p>
+          <ul class="tut-list">
+            <li>Start each step with a verb: position, check, tighten.</li>
+            <li>One action per step, in the order it happens.</li>
+            <li>Say what “right” means in a way that can be seen or measured: “complete seal”, “20 N·m torque”.</li>
+            <li>Photograph the standard condition: a good photo is worth a paragraph.</li>
+          </ul>
+          <div class="tut-box tut-warn"><strong>Watch out</strong>Write how the activity SHOULD be done, as agreed with the team and the leadership. A procedure nobody can follow is ignored — and the others lose credibility with it.</div>
+        </article>
+
+        <article class="tut-card" id="card-4">
+          <header class="tut-head"><span class="tut-num">4</span><span class="tut-icon"><svg class="ico"><use href="#i-key-safety"/></svg></span><h3>The key points</h3></header>
+          <p>From the TWI method (training within industry): the key point is the detail that makes the step work. The platform marks three kinds.</p>
+          <table class="tut-rules">
+            <thead><tr><th>Key point</th><th>Ask the team</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="doc-keys"><svg class="ico"><use href="#i-key-safety"/></svg></span> Safety</th><td>What here can hurt someone?</td></tr>
+              <tr><th scope="row"><span class="doc-keys"><svg class="ico"><use href="#i-key-quality"/></svg></span> Quality</th><td>What makes the product come out good or bad?</td></tr>
+              <tr><th scope="row"><span class="doc-keys"><svg class="ico"><use href="#i-key-productivity"/></svg></span> Productivity</th><td>Which way of doing it makes the step easier and faster?</td></tr>
+            </tbody>
+          </table>
+          <div class="tut-box tut-tip"><strong>Tip</strong>If everything is a key point, nothing is. Mark only what an experienced operator would insist on teaching.</div>
+        </article>
+      </div>
+    </section>
+
+    
+    <section class="tut-part tut-part-2" id="parte-2">
+      <h2 class="tut-part-title"><span>Part 2</span>Build the document</h2>
+      <div class="tut-trail">
+
+        <article class="tut-card" id="card-5">
+          <header class="tut-head"><span class="tut-num">5</span><span class="tut-icon"><svg class="ico"><use href="#i-building"/></svg></span><h3>Logo and first procedure</h3></header>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>In the client record, upload the logo: it goes in the header of all of the client’s documents.</li>
+              <li>On the SOP page, type the name of the activity and click <strong>+ New procedure</strong>.</li>
+              <li>It starts with the default content and a suggested code (POP-001), which you can change.</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-tip"><strong>Tip</strong>One procedure per activity, with a name that says what is done: “Changing the film roll on the packaging machine”.</div>
+          <a class="btn btn-small tut-go" href="pop.html">Go to the procedures</a>
+        </article>
+
+        <article class="tut-card" id="card-6">
+          <header class="tut-head"><span class="tut-num">6</span><span class="tut-icon"><svg class="ico"><use href="#i-checklist"/></svg></span><h3>Fill in what belongs to this company</h3></header>
+          <p>The default content is generic. What still needs filling in is highlighted in square brackets, like this:</p>
+          <p class="tut-example-text">Applies to the packaging machine operators, on the <mark class="todo">[fill in the shifts]</mark> shifts.</p>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>Fill in the identification and adjust the text of each section: everything saves by itself.</li>
+              <li>Use the + buttons to add rows, the arrows to reorder and the button with an X to remove.</li>
+              <li>The <strong>To complete</strong> counter at the top shows how many passages and fields are still missing.</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="tut-card" id="card-7">
+          <header class="tut-head"><span class="tut-num">7</span><span class="tut-icon"><svg class="ico"><use href="#i-camera"/></svg></span><h3>Write the steps</h3></header>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>In section 8, use <strong>+ Add step</strong> and fill in Step, Who, How to do it and Control point.</li>
+              <li>Mark the key points of the step.</li>
+              <li>With the <strong>Photo of the standard condition</strong> button, keep up to 3 photos per step. Moving a step takes its photos along.</li>
+            </ol>
+          </div>
+          <p class="tut-caption">Fictitious example — Changing the film roll on the packaging machine:</p>
+          <div class="tut-data-wrap tut-pop-wrap">
+            <table class="doc-table doc-grid doc-steps tut-pop-steps">
+              <thead><tr><th>No.</th><th>Step</th><th>How to do it</th><th>Who</th><th>Control point</th></tr></thead>
+              <tbody>
+                
+                  <tr><td>1</td>
+                    <td>Stop the machine safely<span class="doc-keys"><svg class="ico" role="img" aria-label="Safety key point"><use href="#i-key-safety"/></svg></span></td>
+                    <td>Press the stop button, wait for the cycle to end and switch off the main switch.</td><td>Operator</td><td>Panel switched off</td></tr>
+                
+                  <tr><td>2</td>
+                    <td>Remove the empty core</td>
+                    <td>Release the spindle lock and pull the core out with both hands.</td><td>Operator</td><td>Spindle free of film leftovers</td></tr>
+                
+                  <tr><td>3</td>
+                    <td>Fit the new roll<span class="doc-keys"><svg class="ico" role="img" aria-label="Quality key point"><use href="#i-key-quality"/></svg></span></td>
+                    <td>Check the code on the label and fit the roll in the direction of the arrow.</td><td>Operator</td><td>Code matches the production order</td></tr>
+                
+                  <tr><td>4</td>
+                    <td>Thread the film and splice it<span class="doc-keys"><svg class="ico" role="img" aria-label="Quality key point"><use href="#i-key-quality"/></svg><svg class="ico" role="img" aria-label="Productivity key point"><use href="#i-key-productivity"/></svg></span></td>
+                    <td>Follow the diagram stuck on the machine and splice with the blue tape.</td><td>Operator</td><td>Film stretched, without folds</td></tr>
+                
+                  <tr><td>5</td>
+                    <td>Restart and check the first 3 packages<span class="doc-keys"><svg class="ico" role="img" aria-label="Quality key point"><use href="#i-key-quality"/></svg></span></td>
+                    <td>Switch on, run 3 cycles and check the seal of each package.</td><td>Operator</td><td>Complete seal on all 3 packages</td></tr>
+                
+              </tbody>
+            </table>
+          </div>
+          <p>Note: step 2 has no key point, and step 4 has two (quality and productivity).</p>
+        </article>
+
+        <article class="tut-card" id="card-8">
+          <header class="tut-head"><span class="tut-num">8</span><span class="tut-icon"><svg class="ico"><use href="#i-book"/></svg></span><h3>Use the ready-made suggestions</h3></header>
+          <p>So you do not start from scratch, there are ready-made lists in the sections for definitions (5), materials and PPE (6), safety and regulatory standards (9) and common deviations (11).</p>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>Open the list of suggestions at the end of the section.</li>
+              <li>Tick what applies to the activity and click <strong>Insert checked</strong>.</li>
+              <li>Adjust the inserted text as you like.</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-warn"><strong>Watch out</strong>The company’s safety officer decides which PPE and regulatory standards apply.</div>
+        </article>
+
+        <article class="tut-card" id="card-9">
+          <header class="tut-head"><span class="tut-num">9</span><span class="tut-icon"><svg class="ico"><use href="#i-compare"/></svg></span><h3>Reuse: template and copy</h3></header>
+          <ul class="tut-list">
+            <li><strong>Use as the client template</strong>: adjust a procedure to the company’s way (roles, PPE, safety, acronyms) and the next ones for that client start that way, without the identification or the steps.</li>
+            <li><strong>Duplicate</strong>: for a similar activity, copies the content, the steps and the photos into a new procedure, at revision 00.</li>
+          </ul>
+        </article>
+
+        <article class="tut-card" id="card-10">
+          <header class="tut-head"><span class="tut-num">10</span><span class="tut-icon"><svg class="ico"><use href="#i-pdf"/></svg></span><h3>Check and generate the document</h3></header>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>Click <strong>View the document</strong> and check the preview: the highlighted passages are still missing.</li>
+              <li><strong>PDF document</strong>: the document in A4, to print and take to the workstation.</li>
+              <li><strong>Download page 1 (PNG)</strong>: an image to paste into reports.</li>
+              <li><strong>Download as Word</strong>: an editable copy.</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-warn"><strong>Watch out</strong>Whatever is changed in Word does not come back to the platform: the official procedure is the one here.</div>
+        </article>
+      </div>
+    </section>
+
+    
+    <section class="tut-part tut-part-3" id="parte-3">
+      <h2 class="tut-part-title"><span>Part 3</span>Approve, train and maintain</h2>
+      <div class="tut-trail">
+
+        <article class="tut-card" id="card-11">
+          <header class="tut-head"><span class="tut-num">11</span><span class="tut-icon"><svg class="ico"><use href="#i-target"/></svg></span><h3>Approve the procedure</h3></header>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>On the procedure, click <strong>Approve</strong>.</li>
+              <li>Enter who prepared and who approved it. The issue date comes as today and the next review one year later; change them if needed.</li>
+              <li>Click <strong>Approve and lock</strong>: the document can no longer be edited and the PDF of this revision is stored.</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-warn"><strong>Watch out</strong>The platform warns about what is still missing but does not block the approval: whatever is in square brackets goes into the document.</div>
+        </article>
+
+        <article class="tut-card" id="card-12">
+          <header class="tut-head"><span class="tut-num">12</span><span class="tut-icon"><svg class="ico"><use href="#i-checklist"/></svg></span><h3>Train the team and collect signatures</h3></header>
+          <p>A procedure in a drawer standardizes nothing. Show the activity, explain the key points and why, let the person do it and follow up.</p>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>On the approved procedure, click <strong>Training</strong>.</li>
+              <li>Write one employee per line, as “Name; role”, or paste two columns from Excel.</li>
+              <li>Enter the date and the instructor and click <strong>Record training</strong>.</li>
+              <li>Print the <strong>Sign-off sheet (PDF)</strong> — or the <strong>Blank sheet</strong> — and keep it signed.</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="tut-card" id="card-13">
+          <header class="tut-head"><span class="tut-num">13</span><span class="tut-icon"><svg class="ico"><use href="#i-flow"/></svg></span><h3>When it changes: new revision</h3></header>
+          <ul class="tut-list">
+            <li><strong>New revision</strong> asks what changes, raises the number and goes back to draft. The previous revision stays in force until the new one is approved; while nothing has been changed, it can be cancelled.</li>
+            <li>The history (section 12) writes itself, and the PDF of a superseded revision comes out marked SUPERSEDED.</li>
+            <li><strong>Make obsolete</strong>: for an activity that no longer exists. It can be reactivated.</li>
+            <li><strong>Overdue review</strong>: once the next review date has passed, the list and the procedure warn you. The numbers go to the project’s shared indicators.</li>
+          </ul>
+        </article>
+
+        <article class="tut-card" id="card-14">
+          <header class="tut-head"><span class="tut-num">14</span><span class="tut-icon"><svg class="ico"><use href="#i-rocket"/></svg></span><h3>Example: revision and training</h3></header>
+          <p>The history of the fictitious example “Changing the film roll on the packaging machine”:</p>
+          <div class="tut-data-wrap">
+            <table class="tut-data tut-pop-history">
+              <thead><tr><th>Rev.</th><th>Issued</th><th>Description</th></tr></thead>
+              <tbody>
+                
+                  <tr><th scope="row">00</th><td>03/02/2026</td><td>Initial issue</td></tr>
+                
+                  <tr><th scope="row">01</th><td>09/14/2026</td><td>Added the check of the first 3 packages (step 5)</td></tr>
+                
+              </tbody>
+            </table>
+          </div>
+          <ul class="tut-list">
+            <li>Revision 01 is in force; the next review is set for 09/14/2027.</li>
+            <li>Already trained in it: Ana, Bruno.</li>
+            <li>Shows up as <strong>to be trained</strong>: Carla (only recorded in revision 00).</li>
+          </ul>
+        </article>
+
+        <article class="tut-card" id="card-15">
+          <header class="tut-head"><span class="tut-num">15</span><span class="tut-icon"><svg class="ico"><use href="#i-board"/></svg></span><h3>The SOP routine</h3></header>
+          <ol class="tut-steps">
+            <li>Watch the activity at the workstation.</li>
+            <li>Write it with the team.</li>
+            <li>Approve it and take it to the workstation.</li>
+            <li>Train and collect signatures.</li>
+            <li>Review it when it changes or falls due.</li>
+          </ol>
+          <a class="btn btn-primary tut-go" href="pop.html">Start: go to the procedures</a>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  </main>
+</div>
+
+      </div>
+  
+    </div>
+  </div>
+  
+<div class="demo-ribbon"><span>Demo · sample data</span><a href="../../">Back to portfolio</a></div><div class="demo-toast" role="status" data-msg="This action is turned off in the demo." hidden></div><link rel="stylesheet" href="../static/demo.css"><script src="../static/demo.js"></script>
+</body>
+</html>

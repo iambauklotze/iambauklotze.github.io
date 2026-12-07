@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  
+  <meta name="viewport" content="width=1180">
+  <title>EnxSol · SPC tutorial</title>
+  
+  <link rel="icon" href="../static/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../static/brand/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../static/brand/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../static/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#154193">
+  
+  
+  <meta name="description" content="Applied engineering for problem solving and decision making: value delivered to the client.">
+  
+  
+  
+  <link rel="stylesheet" href="../static/css/app.css">
+  <link rel="stylesheet" href="../static/spc/spc.css"><script src="../static/spc/tutorial.js" defer></script>
+</head>
+<body>
+  
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10.5h18" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.8"/><path d="M10 21v-4h4v4"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" style="fill:var(--ico-accent,#E67E22);stroke:var(--ico-accent,#E67E22)"/><path d="M12.5 11.5L20 4M16.2 4h3.8v3.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><rect x="3.5" y="11" width="4.5" height="9" rx="1.2"/><rect x="9.8" y="4" width="4.5" height="16" rx="1.2" style="stroke:var(--ico-accent,#E67E22)"/><rect x="16" y="8" width="4.5" height="12" rx="1.2"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><rect x="2.5" y="8" width="7" height="8" rx="1.8"/><rect x="14.5" y="8" width="7" height="8" rx="1.8"/><path d="M10.2 12h3.6M12.4 10l2 2-2 2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5.2 5 6 5 9s-5 3.8-5 9M17 3c0 5.2-5 6-5 9s5 3.8 5 9"/><path d="M9.6 18.4h4.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.5h12.5l-2.8 3.8 2.8 3.7H5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3.5" y="12.5" width="5" height="8" rx="1.2"/><rect x="15.5" y="4.5" width="5" height="16" rx="1.2"/><path d="M9.8 10.5l4-4M10.3 6.5h3.5v3.5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><rect x="2.5" y="4" width="6.5" height="5.5" rx="1.4"/><rect x="15" y="14.5" width="6.5" height="5.5" rx="1.4"/><path d="M9 6.8h3.5a3.5 3.5 0 0 1 3.5 3.5v4.2M13.9 12.6L16 14.6l2.1-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M9.3 13h6.4M9.3 17h6.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.8 17a8.2 8.2 0 1 1 16.4 0"/><path d="M12 17l4.2-5.2" style="stroke:var(--ico-accent,#E67E22)"/><circle cx="12" cy="17" r="1.4"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 2.8c3.6 1.9 5.6 5.3 5.6 9.4L12 17.2l-5.6-5c0-4.1 2-7.5 5.6-9.4z"/><circle cx="12" cy="9.4" r="1.9" style="stroke:var(--ico-accent,#E67E22)"/><path d="M8.2 19.2l-1 2.6M12 19.6v2.4M15.8 19.2l1 2.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-checklist" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="M8.6 12.6l2.2 2.2 4.6-4.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1.8"/><path d="M12 17v3.5M8.5 20.5h7"/><path d="M6.5 13.5l3-3.2 2.6 2 4.4-4.8" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-spc" viewBox="0 0 24 24"><path d="M3 5.5h3.5M9.5 5.5h3.5M16 5.5h3.5M3 18.5h3.5M9.5 18.5h3.5M16 18.5h3.5"/><path d="M3 12h18" style="opacity:.5"/><path d="M4 13l3.4-3.6 3.2 4.4 3.4-6 3.2 4.2 2.8-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-pop" viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14.5 3v4.5H19"/><path d="M9 11.5h1.4M9 15h1.4M9 18.4h1.4" style="stroke:var(--ico-accent,#E67E22)"/><path d="M12.6 11.5h3.6M12.6 15h3.6M12.6 18.4h3.6"/></symbol>
+    <symbol id="i-forecast" viewBox="0 0 24 24"><path d="M3 3.5V20.5H21"/><path d="M6 16l3.5-4.5 3 2.5 2-3"/><path d="M14.5 11l1.8-2M17.9 7.2l1.8-2" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-safety" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-quality" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6.5"/><path d="M8.5 15.5L7 21l5-2.5 5 2.5-1.5-5.5"/><path d="M9.4 10l1.8 1.8 3.4-3.5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-key-productivity" viewBox="0 0 24 24"><path d="M13.5 2.5L5 13.5h6l-1 8 8.5-11h-6z" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c2.8-1.2 5.5-1.2 8 .6v14c-2.5-1.8-5.2-1.8-8-.6z"/><path d="M20 5.5c-2.8-1.2-5.5-1.2-8 .6v14c2.5-1.8 5.2-1.8 8-.6z"/><path d="M14.6 9.2c1.3-.5 2.5-.5 3.6 0M14.6 12.4c1.3-.5 2.5-.5 3.6 0" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" style="stroke:var(--ico-accent,#E67E22)"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/><circle cx="12" cy="12" r="6.6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M14.8 4.8l3.4 3.4L8.6 17.8H5.2v-3.4z"/><path d="M12.6 7l3.4 3.4" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9.5 9v11"/><path d="M13 11.8h5M13 17.3h5" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L21.5 20h-19z"/><path d="M12 9.5v5M12 17.4v.1" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8.5a2 2 0 0 1 2-2h2.3l1.6-2.2h5.2l1.6 2.2h2.3a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6" style="stroke:var(--ico-accent,#E67E22)"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+  </defs>
+</svg>
+
+  
+  <div class="app">
+    <aside class="side">
+      <a class="side-brand" href="projetos.html" aria-label="EnxSol — home">
+        <svg class="logo" viewBox="0 0 42 42" aria-hidden="true">
+          <rect width="42" height="42" rx="11" fill="#154193"/>
+          <path d="M11 13l8 8-8 8" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 13l8 8-8 8" fill="none" stroke="#E67E22" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span><span class="mark">EnxSol</span><span class="sub">Lean Manufacturing Solutions</span></span>
+      </a>
+      <nav class="side-nav">
+        
+  <a class="navlink" href="projetos.html"><svg class="ico"><use href="#i-folder"/></svg>Clients and projects</a>
+  <div class="side-project"><strong>Semiconductors</strong><span>Cliente Exemplo (demonstração)</span></div>
+
+  <div class="navgroup-label">SPC</div>
+  <a class="navlink" href="cep.html"><svg class="ico"><use href="#i-spc"/></svg>Characteristics</a>
+  <a class="navlink active" href="cep-tutorial.html"><svg class="ico"><use href="#i-book"/></svg>Tutorial</a>
+
+  <div class="navgroup-label">Project</div>
+  <a class="navlink" href="indicadores.html"><svg class="ico"><use href="#i-gauge"/></svg>Shared indicators</a>
+  <a class="navlink" href="plano-de-acao.html"><svg class="ico"><use href="#i-flag"/></svg>Action Plan</a>
+  <a class="navlink" href="projeto.html"><svg class="ico"><use href="#i-back"/></svg>Back to the project</a>
+
+      </nav>
+      <div class="side-user">
+        <span class="avatar" aria-hidden="true">d</span>
+        <span class="who">demo</span>
+        
+        <form method="post" action="#" data-demo-off><button type="submit">Sign out</button></form>
+      </div>
+      <div class="side-version"><span>EnxSol · v0.5.0</span><span class="lang-switch"><a class="lang-btn" style="text-decoration:none" href="../cep-tutorial.html">PT</a></span>
+</div>
+    </aside>
+    <div class="app-main">
+  
+      <div class="page page-flush">
+        
+        
+<div class="spc">
+  <main class="spc-main">
+    <a class="back-link" href="cep.html"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>Back to the characteristics</a>
+
+    
+  <div class="crumbs"><a href="cep.html">SPC</a> › Tutorial</div>
+  <header class="banner">
+    <div>
+      <div class="kicker">SPC — Statistical Process Control</div>
+      <h1>SPC tutorial</h1>
+    </div>
+  </header>
+
+  
+  <div class="tutorial">
+    <p class="tut-intro">From zero to routine: what SPC is, how to enter the data in the platform and how to read the chart to act at the right time. Read it in order the first time; afterwards, come back to the card you need. About a 15-minute read.</p>
+    <nav class="tut-index" aria-label="Tutorial parts">
+      <a href="#parte-1"><span>1</span>Understand SPC</a>
+      <a href="#parte-2"><span>2</span>Use the platform</a>
+      <a href="#parte-3"><span>3</span>Read the chart and act</a>
+    </nav>
+
+    
+    <section class="tut-part tut-part-1" id="parte-1">
+      <h2 class="tut-part-title"><span>Part 1</span>Understand SPC</h2>
+      <div class="tut-trail">
+
+        <article class="tut-card" id="card-1">
+          <header class="tut-head"><span class="tut-num">1</span><span class="tut-icon"><svg class="ico"><use href="#i-gauge"/></svg></span><h3>What SPC is</h3></header>
+          <p>No process repeats exactly the same result: two parts from the same lathe never have the same diameter down to the last decimal. Statistical Process Control (SPC) uses samples collected over time to answer a simple question: is this the usual variation, or did something happen?</p>
+          <p>With the answer, the team acts at the right time: it investigates when there is a sign of trouble and leaves the process alone when it is stable.</p>
+          <div class="tut-box tut-tip"><strong>Tip</strong>SPC does not tell whether a part is good or bad (that is inspection). It shows whether the process is behaving as usual — and warns before bad parts start coming out.</div>
+        </article>
+
+        <article class="tut-card" id="card-2">
+          <header class="tut-head"><span class="tut-num">2</span><span class="tut-icon"><svg class="ico"><use href="#i-compare"/></svg></span><h3>Common causes and special causes</h3></header>
+          <p>Variation has two kinds of origin:</p>
+          <ul class="tut-list">
+            <li><strong>Common causes</strong>: small, numerous and always present (machine play, small differences in raw material, the temperature of the day). They make up the natural variation of the process.</li>
+            <li><strong>Special causes</strong>: they show up now and then and have an identifiable reason (broken tool, a different material lot, a wrong adjustment, a new operator without training).</li>
+          </ul>
+          <div class="tut-box tut-do"><strong>How to act</strong>Special cause: investigate and remove it right away — that is the job of operations. Common cause: it only goes down by changing the system (machine, method, material) — that is improvement work, with management.</div>
+          <div class="tut-box tut-warn"><strong>Watch out</strong>Treating common variation as if it were special (adjusting the machine at every part) increases variation. The control chart exists precisely to tell one from the other.</div>
+        </article>
+
+        <article class="tut-card" id="card-3">
+          <header class="tut-head"><span class="tut-num">3</span><span class="tut-icon"><svg class="ico"><use href="#i-target"/></svg></span><h3>Control limits are not specification limits</h3></header>
+          <ul class="tut-list">
+            <li><strong>Control limits (UCL, CL, LCL)</strong>: calculated by the platform from your samples. They are the “voice of the process”: they show how far it varies on its own (the mean, plus or minus 3 standard deviations).</li>
+            <li><strong>Specification limits (LSL, USL)</strong>: they come from the drawing, the customer or the standard. They are the “voice of the customer”: what is acceptable.</li>
+          </ul>
+          <p>A process can be stable and still make parts out of specification — or be within specification and unstable. They are different questions: the control chart answers the first; capability, the second.</p>
+          <div class="tut-box tut-tip"><strong>Tip</strong>That is why the means chart does not show the LSL and USL: comparing the mean of several parts with the limit for one part is misleading.</div>
+        </article>
+
+        <article class="tut-card" id="card-4">
+          <header class="tut-head"><span class="tut-num">4</span><span class="tut-icon"><svg class="ico"><use href="#i-bars"/></svg></span><h3>Which chart to use</h3></header>
+          <div class="tut-choices">
+            <div class="tut-choice">
+              <h4>X̄-R</h4>
+              <p>You <strong>measure</strong> a number and collect <strong>several parts at once</strong> (2 to 10, made in sequence).</p>
+              <p class="tut-example">E.g.: diameter, length or weight of 5 parts every hour.</p>
+            </div>
+            <div class="tut-choice">
+              <h4>I-MR</h4>
+              <p>You <strong>measure</strong> a number, but only <strong>once per collection</strong>: slow production, batches, lab analysis.</p>
+              <p class="tut-example">E.g.: viscosity of each batch, oven temperature every shift.</p>
+            </div>
+            <div class="tut-choice">
+              <h4>p</h4>
+              <p>You <strong>count</strong> defective parts (pass / fail) in a sample, which can have different sizes.</p>
+              <p class="tut-example">E.g.: 3 defective parts out of 200 inspected in the shift.</p>
+            </div>
+          </div>
+          <div class="tut-box tut-tip"><strong>Tip</strong>Torn between X̄-R and I-MR? If you can measure several consecutive parts at a low cost, prefer X̄-R — it detects smaller changes.</div>
+        </article>
+
+        <article class="tut-card" id="card-5">
+          <header class="tut-head"><span class="tut-num">5</span><span class="tut-icon"><svg class="ico"><use href="#i-clock"/></svg></span><h3>How to collect: subgroup and frequency</h3></header>
+          <ul class="tut-list">
+            <li>The parts of a subgroup must be made in sequence, under the same conditions (same machine, operator and material). That way, the variation within the subgroup is only the natural one, and the chart sees the change from one subgroup to the next.</li>
+            <li>Do not mix machines, shifts or cavities in the same subgroup: create a characteristic for each one.</li>
+            <li>Collect at regular intervals (for example, every hour) and note the date and time.</li>
+            <li>For the limits to represent the process well, gather 20 to 25 subgroups.</li>
+          </ul>
+          <div class="tut-box tut-warn"><strong>Watch out</strong>Always measure with the same instrument and in the same way. A poor instrument creates variation that does not belong to the process.</div>
+        </article>
+      </div>
+    </section>
+
+    
+    <section class="tut-part tut-part-2" id="parte-2">
+      <h2 class="tut-part-title"><span>Part 2</span>Use the platform</h2>
+      <div class="tut-trail">
+
+        <article class="tut-card" id="card-6">
+          <header class="tut-head"><span class="tut-num">6</span><span class="tut-icon"><svg class="ico"><use href="#i-flag"/></svg></span><h3>Create the characteristic</h3></header>
+          <p>A characteristic is what you will monitor. Each one has its own samples and its own chart.</p>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>On the SPC page, type the name and click <strong>+ New characteristic</strong>.</li>
+              <li>Use a name that says what and where: “Bore diameter — Lathe 2”, “Bag weight — Bagger 1”.</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-tip"><strong>Tip</strong>Renaming and archiving are in the list of characteristics. Archiving deletes nothing: you can restore it later.</div>
+          <a class="btn btn-small tut-go" href="cep.html">Go to the characteristics</a>
+        </article>
+
+        <article class="tut-card" id="card-7">
+          <header class="tut-head"><span class="tut-num">7</span><span class="tut-icon"><svg class="ico"><use href="#i-gear"/></svg></span><h3>Set it up before entering data</h3></header>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>Open the characteristic and click <strong>Enter samples</strong>.</li>
+              <li>In Settings, choose the chart type and, for X̄-R, how many parts per subgroup.</li>
+              <li>Enter the unit (mm, g, °C) and, if there are any, the specification limits LSL and USL.</li>
+              <li>Click <strong>Save settings</strong>.</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-warn"><strong>Watch out</strong>With the first sample, the chart type and the parts per subgroup are locked, because the samples already entered would lose their meaning. To change them, create another characteristic. The unit and the specification limits can change at any time.</div>
+        </article>
+
+        <article class="tut-card" id="card-8">
+          <header class="tut-head"><span class="tut-num">8</span><span class="tut-icon"><svg class="ico"><use href="#i-edit"/></svg></span><h3>Enter the samples</h3></header>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>Click <strong>+ Sample</strong>: a row comes in with the current date and time (you can correct it).</li>
+              <li>Type the values. Each value is saved on its own — the “Saved at…” notice confirms it.</li>
+              <li>Next to it, the platform calculates the mean and the range (X̄-R), the moving range (I-MR) or the proportion (p).</li>
+              <li>Use the <strong>Note</strong> to record what happened: tool change, new lot, adjustment.</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-tip"><strong>Tip</strong>The order of the rows is the order of collection, and the chart follows it. A row with a missing value is marked as incomplete and stays out of the chart until it is completed.</div>
+          <div class="tut-box tut-warn"><strong>Watch out</strong>Notes are worth gold: when a point goes out of control, that is where you will look for the cause.</div>
+        </article>
+
+        <article class="tut-card" id="card-9">
+          <header class="tut-head"><span class="tut-num">9</span><span class="tut-icon"><svg class="ico"><use href="#i-table"/></svg></span><h3>Paste from Excel</h3></header>
+          <p>If the measurements are already in a spreadsheet, there is no need to type them again.</p>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>In the spreadsheet, select the rows (one row per sample) and copy (Ctrl+C).</li>
+              <li>In <strong>Paste from Excel</strong>, paste (Ctrl+V) and click <strong>Check</strong>.</li>
+              <li>Look at the preview: errors appear line by line. If there are any, fix them in the spreadsheet and paste again.</li>
+              <li>With no errors, click <strong>Add</strong>: the samples come in at the end, in the same order.</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-tip"><strong>Tip</strong>The first column can be the date and time (dd/mm/yyyy hh:mm). The headings line is ignored automatically. An empty cell becomes an incomplete sample.</div>
+        </article>
+
+        <article class="tut-card" id="card-10">
+          <header class="tut-head"><span class="tut-num">10</span><span class="tut-icon"><svg class="ico"><use href="#i-rocket"/></svg></span><h3>Practise with the example data</h3></header>
+          <p>To practise without customer data: create a test characteristic with the X̄-R chart and 5 parts per subgroup, click <strong>Copy the data</strong> and paste it in Paste from Excel. These are 25 fictitious subgroups of a 10 mm diameter.</p>
+          <div class="tut-data-bar">
+            <button type="button" class="btn btn-primary" data-copy="tut-example" data-done="Copied!">Copy the data</button>
+            <span class="muted">Date and time + 5 parts per sample, in mm</span>
+          </div>
+          <div class="tut-data-wrap">
+            <table class="tut-data">
+              <thead><tr><th>Sample</th><th>Date and time</th><th>Part 1</th><th>Part 2</th><th>Part 3</th><th>Part 4</th><th>Part 5</th></tr></thead>
+              <tbody>
+                
+                  <tr>
+                    <th scope="row">1</th><td class="when">03/11/2026 07:00</td><td>9.992</td><td>10.001</td><td>9.985</td><td>10.003</td><td>10.016</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">2</th><td class="when">03/11/2026 09:00</td><td>9.999</td><td>10.003</td><td>10.020</td><td>10.015</td><td>9.996</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">3</th><td class="when">03/11/2026 11:00</td><td>10.000</td><td>10.005</td><td>10.009</td><td>9.998</td><td>9.989</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">4</th><td class="when">03/11/2026 13:00</td><td>10.001</td><td>9.992</td><td>10.003</td><td>9.982</td><td>9.995</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">5</th><td class="when">03/11/2026 15:00</td><td>9.993</td><td>9.992</td><td>10.008</td><td>10.017</td><td>10.012</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">6</th><td class="when">04/11/2026 07:00</td><td>9.990</td><td>9.990</td><td>10.005</td><td>9.998</td><td>10.025</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">7</th><td class="when">04/11/2026 09:00</td><td>9.990</td><td>10.008</td><td>9.993</td><td>9.997</td><td>10.015</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">8</th><td class="when">04/11/2026 11:00</td><td>10.002</td><td>9.986</td><td>10.011</td><td>10.006</td><td>10.003</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">9</th><td class="when">04/11/2026 13:00</td><td>9.993</td><td>9.995</td><td>10.001</td><td>9.990</td><td>9.991</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">10</th><td class="when">04/11/2026 15:00</td><td>9.999</td><td>9.992</td><td>10.014</td><td>10.003</td><td>9.995</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">11</th><td class="when">05/11/2026 07:00</td><td>9.996</td><td>9.990</td><td>9.998</td><td>9.992</td><td>10.004</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">12</th><td class="when">05/11/2026 09:00</td><td>10.006</td><td>10.019</td><td>10.007</td><td>9.982</td><td>9.994</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">13</th><td class="when">05/11/2026 11:00</td><td>9.992</td><td>9.992</td><td>9.984</td><td>10.011</td><td>10.001</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">14</th><td class="when">05/11/2026 13:00</td><td>10.011</td><td>9.992</td><td>9.976</td><td>9.996</td><td>9.990</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">15</th><td class="when">05/11/2026 15:00</td><td>10.009</td><td>9.982</td><td>10.000</td><td>10.004</td><td>9.980</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">16</th><td class="when">06/11/2026 07:00</td><td>10.000</td><td>10.002</td><td>9.992</td><td>9.973</td><td>10.007</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">17</th><td class="when">06/11/2026 09:00</td><td>9.981</td><td>10.005</td><td>10.017</td><td>9.994</td><td>10.018</td>
+                  </tr>
+                
+                  <tr class="is-out" title="The sample that will go out of control">
+                    <th scope="row">18</th><td class="when">06/11/2026 11:00</td><td>10.040</td><td>10.022</td><td>10.021</td><td>10.027</td><td>10.047</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">19</th><td class="when">06/11/2026 13:00</td><td>9.993</td><td>9.991</td><td>9.989</td><td>10.021</td><td>9.999</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">20</th><td class="when">06/11/2026 15:00</td><td>9.993</td><td>10.003</td><td>9.992</td><td>9.985</td><td>10.010</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">21</th><td class="when">07/11/2026 07:00</td><td>10.014</td><td>10.005</td><td>9.996</td><td>9.991</td><td>9.987</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">22</th><td class="when">07/11/2026 09:00</td><td>9.990</td><td>10.004</td><td>9.985</td><td>9.990</td><td>9.996</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">23</th><td class="when">07/11/2026 11:00</td><td>10.002</td><td>9.996</td><td>9.993</td><td>10.001</td><td>9.995</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">24</th><td class="when">07/11/2026 13:00</td><td>10.007</td><td>10.003</td><td>10.014</td><td>10.008</td><td>9.990</td>
+                  </tr>
+                
+                  <tr>
+                    <th scope="row">25</th><td class="when">07/11/2026 15:00</td><td>9.981</td><td>10.020</td><td>10.009</td><td>10.015</td><td>10.007</td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+          <details class="tut-data-text">
+            <summary>See as text (to copy by hand)</summary>
+            <label for="tut-example" class="visually-hidden">Example data</label>
+            <textarea id="tut-example" class="tut-example-data" rows="7" readonly spellcheck="false">Date	Part 1	Part 2	Part 3	Part 4	Part 5
+03/11/2026 07:00	9.992	10.001	9.985	10.003	10.016
+03/11/2026 09:00	9.999	10.003	10.020	10.015	9.996
+03/11/2026 11:00	10.000	10.005	10.009	9.998	9.989
+03/11/2026 13:00	10.001	9.992	10.003	9.982	9.995
+03/11/2026 15:00	9.993	9.992	10.008	10.017	10.012
+04/11/2026 07:00	9.990	9.990	10.005	9.998	10.025
+04/11/2026 09:00	9.990	10.008	9.993	9.997	10.015
+04/11/2026 11:00	10.002	9.986	10.011	10.006	10.003
+04/11/2026 13:00	9.993	9.995	10.001	9.990	9.991
+04/11/2026 15:00	9.999	9.992	10.014	10.003	9.995
+05/11/2026 07:00	9.996	9.990	9.998	9.992	10.004
+05/11/2026 09:00	10.006	10.019	10.007	9.982	9.994
+05/11/2026 11:00	9.992	9.992	9.984	10.011	10.001
+05/11/2026 13:00	10.011	9.992	9.976	9.996	9.990
+05/11/2026 15:00	10.009	9.982	10.000	10.004	9.980
+06/11/2026 07:00	10.000	10.002	9.992	9.973	10.007
+06/11/2026 09:00	9.981	10.005	10.017	9.994	10.018
+06/11/2026 11:00	10.040	10.022	10.021	10.027	10.047
+06/11/2026 13:00	9.993	9.991	9.989	10.021	9.999
+06/11/2026 15:00	9.993	10.003	9.992	9.985	10.010
+07/11/2026 07:00	10.014	10.005	9.996	9.991	9.987
+07/11/2026 09:00	9.990	10.004	9.985	9.990	9.996
+07/11/2026 11:00	10.002	9.996	9.993	10.001	9.995
+07/11/2026 13:00	10.007	10.003	10.014	10.008	9.990
+07/11/2026 15:00	9.981	10.020	10.009	10.015	10.007</textarea>
+          </details>
+          <p>Then open the chart: sample 18 will show up out of control, by rule 1. In its note, write “tool change” — that is how the cause is recorded.</p>
+        </article>
+      </div>
+    </section>
+
+    
+    <section class="tut-part tut-part-3" id="parte-3">
+      <h2 class="tut-part-title"><span>Part 3</span>Read the chart and act</h2>
+      <div class="tut-trail">
+
+        <article class="tut-card" id="card-11">
+          <header class="tut-head"><span class="tut-num">11</span><span class="tut-icon"><svg class="ico"><use href="#i-spc"/></svg></span><h3>How to read the chart</h3></header>
+          <p class="tut-caption">X̄ — subgroup means — the chart of the example data</p>
+          <div class="tut-chart"><svg class="spc-chart" viewBox="0 0 960 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="X̄ — subgroup means" font-family="Inter, system-ui, sans-serif"><line x1="56" y1="220.0" x2="856" y2="220.0" stroke="#D5DDEB" stroke-width="1"/><text x="50" y="223.5" text-anchor="end" font-size="10" fill="#667799">9.9816</text><line x1="56" y1="170.5" x2="856" y2="170.5" stroke="#D5DDEB" stroke-width="1"/><text x="50" y="174.0" text-anchor="end" font-size="10" fill="#667799">9.9950</text><line x1="56" y1="121.0" x2="856" y2="121.0" stroke="#D5DDEB" stroke-width="1"/><text x="50" y="124.5" text-anchor="end" font-size="10" fill="#667799">10.0084</text><line x1="56" y1="71.5" x2="856" y2="71.5" stroke="#D5DDEB" stroke-width="1"/><text x="50" y="75.0" text-anchor="end" font-size="10" fill="#667799">10.0217</text><line x1="56" y1="22.0" x2="856" y2="22.0" stroke="#D5DDEB" stroke-width="1"/><text x="50" y="25.5" text-anchor="end" font-size="10" fill="#667799">10.0351</text><line x1="56" y1="94.7" x2="856" y2="94.7" stroke="#E67E22" stroke-width="2" stroke-dasharray="7 5"/><line x1="56" y1="206.3" x2="856" y2="206.3" stroke="#E67E22" stroke-width="2" stroke-dasharray="7 5"/><line x1="56" y1="150.5" x2="856" y2="150.5" stroke="#1B8A4B" stroke-width="2"/><text x="864" y="98.2" font-size="11" font-weight="700" fill="#E67E22">UCL 10.0154</text><text x="864" y="154.0" font-size="11" font-weight="700" fill="#1B8A4B">CL 10.0004</text><text x="864" y="209.8" font-size="11" font-weight="700" fill="#E67E22">LCL 9.9853</text><polyline points="56.0,154.2 89.3,127.5 122.7,151.2 156.0,171.9 189.3,135.6 222.7,146.0 256.0,149.7 289.3,146.0 322.7,174.1 356.0,149.7 389.3,166.7 422.7,146.0 456.0,166.7 489.3,177.8 522.7,170.4 556.0,171.2 589.3,140.8 622.7,35.7 656.0,157.1 689.3,164.5 722.7,157.1 756.0,177.8 789.3,161.6 822.7,135.6 856.0,128.2" fill="none" stroke="#154193" stroke-width="1.6" stroke-linejoin="round"/><g><title>Sample 1 · 11/03/2026 7 a.m. · 9.9994</title><circle cx="56.0" cy="154.2" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Sample 2 · 11/03/2026 9 a.m. · 10.0066</title><circle cx="89.3" cy="127.5" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Sample 3 · 11/03/2026 11 a.m. · 10.0002</title><circle cx="122.7" cy="151.2" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Sample 4 · 11/03/2026 1 p.m. · 9.9946</title><circle cx="156.0" cy="171.9" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Sample 5 · 11/03/2026 3 p.m. · 10.0044</title><circle cx="189.3" cy="135.6" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Sample 6 · 11/04/2026 7 a.m. · 10.0016</title><circle cx="222.7" cy="146.0" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Sample 7 · 11/04/2026 9 a.m. · 10.0006</title><circle cx="256.0" cy="149.7" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Sample 8 · 11/04/2026 11 a.m. · 10.0016</title><circle cx="289.3" cy="146.0" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Sample 9 · 11/04/2026 1 p.m. · 9.9940</title><circle cx="322.7" cy="174.1" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Sample 10 · 11/04/2026 3 p.m. · 10.0006</title><circle cx="356.0" cy="149.7" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Sample 11 · 11/05/2026 7 a.m. · 9.9960</title><circle cx="389.3" cy="166.7" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Sample 12 · 11/05/2026 9 a.m. · 10.0016</title><circle cx="422.7" cy="146.0" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Sample 13 · 11/05/2026 11 a.m. · 9.9960</title><circle cx="456.0" cy="166.7" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Sample 14 · 11/05/2026 1 p.m. · 9.9930</title><circle cx="489.3" cy="177.8" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Sample 15 · 11/05/2026 3 p.m. · 9.9950</title><circle cx="522.7" cy="170.4" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Sample 16 · 11/06/2026 7 a.m. · 9.9948</title><circle cx="556.0" cy="171.2" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Sample 17 · 11/06/2026 9 a.m. · 10.0030</title><circle cx="589.3" cy="140.8" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g class="out"><title>Sample 18 · 11/06/2026 11 a.m. · 10.0314</title><circle cx="622.7" cy="35.7" r="6.5" fill="#B9560A" stroke="#fff" stroke-width="1.5"/><text x="622.7" y="25.7" text-anchor="middle" font-size="10" font-weight="700" fill="#B9560A">1</text></g><g><title>Sample 19 · 11/06/2026 1 p.m. · 9.9986</title><circle cx="656.0" cy="157.1" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Sample 20 · 11/06/2026 3 p.m. · 9.9966</title><circle cx="689.3" cy="164.5" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Sample 21 · 11/07/2026 7 a.m. · 9.9986</title><circle cx="722.7" cy="157.1" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Sample 22 · 11/07/2026 9 a.m. · 9.9930</title><circle cx="756.0" cy="177.8" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Sample 23 · 11/07/2026 11 a.m. · 9.9974</title><circle cx="789.3" cy="161.6" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Sample 24 · 11/07/2026 1 p.m. · 10.0044</title><circle cx="822.7" cy="135.6" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><g><title>Sample 25 · 11/07/2026 3 p.m. · 10.0064</title><circle cx="856.0" cy="128.2" r="4" fill="#154193" stroke="#fff" stroke-width="1"/></g><text x="56.0" y="240" text-anchor="middle" font-size="10" fill="#667799">1</text><text x="122.7" y="240" text-anchor="middle" font-size="10" fill="#667799">3</text><text x="189.3" y="240" text-anchor="middle" font-size="10" fill="#667799">5</text><text x="256.0" y="240" text-anchor="middle" font-size="10" fill="#667799">7</text><text x="322.7" y="240" text-anchor="middle" font-size="10" fill="#667799">9</text><text x="389.3" y="240" text-anchor="middle" font-size="10" fill="#667799">11</text><text x="456.0" y="240" text-anchor="middle" font-size="10" fill="#667799">13</text><text x="522.7" y="240" text-anchor="middle" font-size="10" fill="#667799">15</text><text x="589.3" y="240" text-anchor="middle" font-size="10" fill="#667799">17</text><text x="656.0" y="240" text-anchor="middle" font-size="10" fill="#667799">19</text><text x="722.7" y="240" text-anchor="middle" font-size="10" fill="#667799">21</text><text x="789.3" y="240" text-anchor="middle" font-size="10" fill="#667799">23</text><text x="856.0" y="240" text-anchor="middle" font-size="10" fill="#667799">25</text></svg></div>
+          <ul class="tut-list tut-legend">
+            <li><span class="sw sw-point"></span><strong>Blue points</strong>: the samples, in order of collection.</li>
+            <li><span class="sw sw-center"></span><strong>Green line (CL)</strong>: the process mean.</li>
+            <li><span class="sw sw-limit"></span><strong>Dashed orange lines (UCL and LCL)</strong>: the control limits.</li>
+            <li><span class="sw sw-out"></span><strong>Dark orange point with a number</strong>: out of control; the number is the rule it triggered.</li>
+          </ul>
+          <p>Hover over (or tap) a point to see the sample, the date and the value.</p>
+          <div class="tut-box tut-tip"><strong>Tip</strong>X̄-R and I-MR have two charts. Look at the range chart (R or MR) first: if the variation is out of control, the limits of the means chart are not reliable.</div>
+        </article>
+
+        <article class="tut-card" id="card-12">
+          <header class="tut-head"><span class="tut-num">12</span><span class="tut-icon"><svg class="ico"><use href="#i-alert"/></svg></span><h3>The 4 alarm rules</h3></header>
+          <p>σ (sigma) is the standard deviation: the measure of how much the process varies. Rule 1 catches what broke through the limit; rules 2, 3 and 4 catch smaller changes that have not broken through yet but are no longer chance.</p>
+          <table class="tut-rules">
+            <thead><tr><th>Rule</th><th>What the chart shows</th><th>What it usually means</th></tr></thead>
+            <tbody>
+              
+                <tr><th scope="row"><span class="tut-rule-num">1</span></th><td>1 point beyond 3σ (outside the control limits)</td>
+                  <td>Something one-off and strong: a breakdown, a measurement error, a part from another lot.</td></tr>
+              
+                <tr><th scope="row"><span class="tut-rule-num">2</span></th><td>2 of 3 consecutive points beyond 2σ, on the same side</td>
+                  <td>The mean has started to shift.</td></tr>
+              
+                <tr><th scope="row"><span class="tut-rule-num">3</span></th><td>4 of 5 consecutive points beyond 1σ, on the same side</td>
+                  <td>A smaller but persistent shift.</td></tr>
+              
+                <tr><th scope="row"><span class="tut-rule-num">4</span></th><td>8 consecutive points on the same side of the center line</td>
+                  <td>The mean changed and stayed: new lot, adjustment, wear.</td></tr>
+              
+            </tbody>
+          </table>
+        </article>
+
+        <article class="tut-card" id="card-13">
+          <header class="tut-head"><span class="tut-num">13</span><span class="tut-icon"><svg class="ico"><use href="#i-checklist"/></svg></span><h3>Out-of-control point: what to do</h3></header>
+          <ol class="tut-list">
+            <li>Investigate right away, while people can still remember what happened.</li>
+            <li>Ask what changed: machine, method, material, manpower, measurement or environment (the 6Ms).</li>
+            <li>Write the cause in the sample note.</li>
+            <li>Fix it and prevent it from happening again (standard, training, maintenance). If it keeps coming back, take it to an action plan.</li>
+          </ol>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>In the <strong>Action plan</strong> block of the characteristic page, click <strong>Generate plan from the out-of-control points</strong>: one action is created for each out-of-control sample, with the rule that was triggered.</li>
+              <li>Complete each action: who does it, by when and the status. The plan is saved on its own.</li>
+              <li>A postponed deadline gets a replanning dot; the 3rd time the action is flagged to <strong>Escalate</strong>. Deadline passed: <strong>Late</strong>.</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-tip"><strong>Tip</strong>SPC also publishes in the project’s Shared indicators how many characteristics have an out-of-control point, the lowest Cpk and the open actions: it is the picture of the stability of all the characteristics at once.</div>
+          <div class="tut-box tut-warn"><strong>Watch out</strong>With no out-of-control point, do not adjust: tweaking a stable process at every measurement only increases variation. To improve a stable process, the system has to change.</div>
+        </article>
+
+        <article class="tut-card" id="card-14">
+          <header class="tut-head"><span class="tut-num">14</span><span class="tut-icon"><svg class="ico"><use href="#i-hourglass"/></svg></span><h3>Provisional limits, base period and points left out</h3></header>
+          <p>With fewer than 20 complete samples, the platform warns that the limits are provisional: there is still little information to tell how the process varies. Until then, the limits are recalculated with each new sample.</p>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>With some 20 to 25 stable samples, use <strong>Freeze the limits up to sample</strong> (above the chart): that is the <strong>base period</strong>. The limits then come only from it, and the following samples are compared to them.</li>
+              <li>On the chart, a vertical line separates the base period from monitoring.</li>
+              <li>An out-of-control point whose special cause was found and solved? Write the cause in the sample note and use <strong>Leave out</strong>, in the list of out-of-control points: the point becomes hollow on the chart and stops distorting the limits. <strong>Bring back</strong> undoes it.</li>
+              <li>Did you change the process on purpose (new machine, new method)? <strong>Recalculate with all</strong> and, after new samples, freeze a new base period.</li>
+            </ol>
+          </div>
+          <div class="tut-box tut-warn"><strong>Watch out</strong>Only leave out a point whose cause you found and solved. Leaving a point out just because it “gets in the way” hides exactly what the chart is trying to show.</div>
+        </article>
+
+        <article class="tut-card" id="card-15">
+          <header class="tut-head"><span class="tut-num">15</span><span class="tut-icon"><svg class="ico"><use href="#i-gauge"/></svg></span><h3>Capability: does the process meet the customer’s needs?</h3></header>
+          <p>The control chart tells whether the process is <strong>stable</strong>. Capability tells whether, being stable, it fits within the customer’s <strong>specification</strong> (LSL and USL). One only makes sense with the other: an unstable process has no capability you can trust.</p>
+          <div class="tut-box tut-do"><strong>In the platform</strong>
+            <ol>
+              <li>In Enter samples → Settings, enter the <strong>LSL</strong> and the <strong>USL</strong> (in the example, 9.95 and 10.05 mm).</li>
+              <li>On the characteristic page, the <strong>Capability</strong> block shows Cp, Cpk, Pp and Ppk, the estimated parts out of specification (ppm) and the histogram with the normal curve and the limits.</li>
+            </ol>
+          </div>
+          <p>In the example, with sample 18 left out of the calculation (120 measurements):</p>
+          <div class="tut-data-wrap cap-example-wrap">
+            <table class="tut-data tut-scores">
+              <thead><tr><th>Index</th><th>Value</th><th>Reading</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Cp</th><td>1.48</td><td><span class="band band-cap-capable">Capable</span></td></tr><tr><th scope="row">Cpk</th><td>1.46</td><td><span class="band band-cap-capable">Capable</span></td></tr><tr><th scope="row">Pp</th><td>1.57</td><td><span class="band band-cap-capable">Capable</span></td></tr><tr><th scope="row">Ppk</th><td>1.54</td><td><span class="band band-cap-capable">Capable</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="tut-list">
+            <li><strong>Cp and Cpk</strong> use the variation within the subgroups (the potential); <strong>Pp and Ppk</strong>, the total variation (the performance). The <strong>k</strong> takes the centre into account: if Cpk is well below Cp, the process is off-centre in relation to the specification.</li>
+            <li>Leave the out-of-control sample in the calculation and Pp drops from 1.57 to 1.35 (Cp hardly changes: 1.48 and 1.48), and the platform warns that the process is unstable. That is why: stabilize first, then measure capability.</li>
+            <li>Reading: 1.67 or more, excellent · 1.33 or more, capable · 1.00 or more, marginal · below 1.00, incapable. Many customers require a Cpk of 1.33.</li>
+          </ul>
+          <div class="tut-box tut-warn"><strong>Watch out</strong>The ppm (in the example, about 2.6 parts per million) ASSUMES a normal distribution and uses the total variation of the period: it is an order of magnitude, not a guarantee. And it holds only with about 100 measurements or more.</div>
+        </article>
+
+        <article class="tut-card" id="card-16">
+          <header class="tut-head"><span class="tut-num">16</span><span class="tut-icon"><svg class="ico"><use href="#i-flow"/></svg></span><h3>The daily routine</h3></header>
+          <ol class="tut-steps">
+            <li>Collect at the agreed time.</li>
+            <li>Enter them in the grid (or paste from the spreadsheet).</li>
+            <li>Open the chart.</li>
+            <li>Out-of-control point? Investigate, write down the cause and act.</li>
+            <li>Everything in control? Carry on, without adjusting.</li>
+          </ol>
+          <div class="tut-box tut-do"><strong>Deliver to the client</strong>On the characteristic page, click <strong>PDF report</strong>: a cover with the process status and the Cpk, the control chart with the out-of-control points, the capability with the histogram, the action plan and the samples in an appendix.</div>
+          <a class="btn btn-primary tut-go" href="cep.html">Start: go to the characteristics</a>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  </main>
+</div>
+
+      </div>
+  
+    </div>
+  </div>
+  
+<div class="demo-ribbon"><span>Demo · sample data</span><a href="../../">Back to portfolio</a></div><div class="demo-toast" role="status" data-msg="This action is turned off in the demo." hidden></div><link rel="stylesheet" href="../static/demo.css"><script src="../static/demo.js"></script>
+</body>
+</html>

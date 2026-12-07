@@ -1,0 +1,9 @@
+/* Só da demonstração: a etiqueta no canto e o aviso das ações desligadas. */
+.demo-ribbon { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: flex; gap: 12px; align-items: center;
+  padding: 9px 14px; border-radius: 999px; background: #FDF2E3; border: 1px solid #F6CFA6; color: #8F4208;
+  font: 600 12px 'Inter', sans-serif; box-shadow: 0 4px 14px rgba(15, 47, 115, .14); }
+.demo-ribbon a { color: #154193; font-weight: 700; }
+.demo-toast { position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%); z-index: 61; padding: 10px 16px;
+  border-radius: 10px; background: #0F2F73; color: #fff; font: 500 13px 'Inter', sans-serif; }
+.demo-toast[hidden] { display: none; }
+@media print { .demo-ribbon, .demo-toast { display: none; } }
