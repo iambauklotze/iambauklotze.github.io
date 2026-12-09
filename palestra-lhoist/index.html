@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Inovar para transformar — resumo da palestra</title>
+<meta name="description" content="Resumo em uma página da palestra “Inovar para transformar: a engenharia como alavanca para o progresso”, sobre inteligência artificial na indústria." />
+<meta property="og:title" content="Inovar para transformar — resumo da palestra" />
+<meta property="og:description" content="IA na indústria em uma página: de onde viemos, onde estamos, como fazemos e o que muda para a liderança." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07080a; --surface:#101318; --surface-2:#15191f; --border:#23282f;
+    --text:#f3f5f8; --text-dim:#9aa3ae; --text-faint:#6b7480;
+    --accent:#4ee8c9; --accent-2:#7c8cf8; --warn:#fbbf24;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#f3f4f7; --surface:#ffffff; --surface-2:#eef0f4; --border:#dde1e8;
+      --text:#0d0f13; --text-dim:#4b5262; --text-faint:#6b7280;
+      --accent:#0f8f7a; --accent-2:#4c5bd4; --warn:#9a6700;
+    }
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--bg); color:var(--text); font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  a{color:var(--accent);}
+  .wrap{max-width:1040px; margin:0 auto; padding:28px 20px 56px;}
+  .top{display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:28px; font-size:.9rem;}
+  .top a{color:var(--text-dim); text-decoration:none;}
+  .top a:hover{color:var(--text);}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .eyebrow{font-family:'JetBrains Mono',monospace; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent);}
+  h1{font-size:clamp(2rem,5vw,3.1rem); line-height:1.08; letter-spacing:-.02em; margin:.35rem 0 .4rem;}
+  .sub{font-size:clamp(1.05rem,2.4vw,1.3rem); color:var(--text-dim); margin:0 0 1rem;}
+  .meta{font-size:.92rem; color:var(--text-dim); margin:0;}
+  .meta b{color:var(--text); font-weight:600;}
+  .quote{margin:28px 0; padding:20px 24px; border-left:4px solid var(--accent); background:var(--surface); border-radius:0 var(--radius) var(--radius) 0; font-size:clamp(1.1rem,2.6vw,1.35rem); font-weight:600;}
+  .quote span{color:var(--accent);}
+  .grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px;}
+  .card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px 22px;}
+  .card h2{font-size:1.05rem; margin:.25rem 0 .7rem; letter-spacing:-.01em;}
+  .card .act{font-family:'JetBrains Mono',monospace; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-2);}
+  ul{margin:0; padding-left:1.1rem;}
+  li{margin:.3rem 0; color:var(--text-dim); font-size:.93rem;}
+  li b{color:var(--text); font-weight:600;}
+  .nums{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:16px 0;}
+  .num{background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:14px;}
+  .num b{display:block; font-size:1.6rem; letter-spacing:-.02em; color:var(--accent); line-height:1.1;}
+  .num span{font-size:.8rem; color:var(--text-dim);}
+  .steps{display:flex; flex-wrap:wrap; gap:6px; margin:.2rem 0 .6rem; padding:0; list-style:none;}
+  .steps li{margin:0; font-size:.8rem; padding:.2rem .6rem; border-radius:999px; border:1px solid var(--border); background:var(--surface-2); color:var(--text);}
+  .full{grid-column:1 / -1;}
+  .hyp{font-size:.8rem; color:var(--warn);}
+  .contact{display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; align-items:center; margin-top:16px;}
+  .contact p{margin:0; color:var(--text-dim);}
+  .contact a{font-weight:600;}
+  .sources{margin-top:28px; font-size:.78rem; color:var(--text-faint); line-height:1.5;}
+  .sources b{color:var(--text-dim);}
+  .print{font:inherit; font-size:.85rem; color:var(--text); background:var(--surface); border:1px solid var(--border); border-radius:999px; padding:.35rem .9rem; cursor:pointer;}
+  @media (max-width:760px){ .grid{grid-template-columns:1fr;} .nums{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media print{
+    :root{--bg:#fff; --surface:#fff; --surface-2:#f6f7f9; --border:#d6d9df; --text:#0d0f13; --text-dim:#3f4654; --text-faint:#5b6270; --accent:#0f7a68; --accent-2:#3f4cc0; --warn:#8a5a00;}
+    @page{size:A4; margin:8mm;}
+    body{font-size:8pt; line-height:1.35;}
+    .wrap{padding:0; max-width:none;}
+    .top{display:none;}
+    .eyebrow{font-size:6.5pt;} .meta{font-size:7.5pt;}
+    .quote{margin:6px 0; padding:5px 10px; font-size:10pt;}
+    .grid{gap:6px;} .card{padding:7px 10px; break-inside:avoid;}
+    .card h2{font-size:9pt; margin:.1rem 0 .3rem;} .card .act{font-size:6pt;}
+    li{font-size:7.4pt; margin:.05rem 0;}
+    .steps{margin:.1rem 0 .3rem; gap:3px;} .steps li{font-size:6.5pt; padding:.05rem .4rem;}
+    .nums{margin:6px 0; gap:5px;} .num{padding:4px 7px;} .num b{font-size:10.5pt;} .num span{font-size:6.6pt; line-height:1.25; display:block;}
+    h1{font-size:17pt; margin:.1rem 0;} .sub{font-size:9pt; margin-bottom:2px;}
+    .contact{margin-top:4px;} .contact p{font-size:7.5pt;}
+    .sources{margin-top:6px; font-size:6.2pt;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../">← Portfólio</a>
+    <button class="print" type="button" onclick="window.print()">Imprimir / salvar PDF</button>
+  </div>
+
+  <p class="eyebrow">Resumo da palestra · 10 de dezembro de 2026</p>
+  <h1>Inovar para transformar</h1>
+  <p class="sub">A engenharia como alavanca para o progresso: inteligência artificial na indústria, do conceito à liderança.</p>
+  <p class="meta"><b>Luiz Eduardo F. Menezes</b> · Consultor de Eficiência Operacional · SENAI-IST/EO · Palestra para a liderança da Lhoist, Golden Tulip Porto Vitória</p>
+
+  <p class="quote">A IA não substitui o método. Ela <span>multiplica quem tem método.</span></p>
+
+  <div class="nums">
+    <div class="num"><b>≈ 2 meses</b><span>para o ChatGPT chegar a 100 milhões de usuários (estimativa UBS)</span></div>
+    <div class="num"><b>4–5×</b><span>por ano: crescimento da computação de treino dos modelos de fronteira (Epoch AI)</span></div>
+    <div class="num"><b>41,9%</b><span>das indústrias brasileiras usavam IA em 2024; eram 16,9% em 2022 (IBGE)</span></div>
+    <div class="num"><b>10-20-70</b><span>algoritmo · dados e tecnologia · pessoas e processos (BCG)</span></div>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <span class="act">Ato 1 · De onde viemos</span>
+      <h2>70 anos de IA, e um ritmo novo</h2>
+      <ul>
+        <li><b>1950–1966:</b> Turing pergunta se máquinas pensam; Dartmouth batiza a IA; o Perceptron aprende; ELIZA conversa.</li>
+        <li><b>1997–2017:</b> Deep Blue, AlexNet, AlphaGo e o Transformer, a base dos modelos de linguagem.</li>
+        <li><b>2020–2024:</b> GPT-3, AlphaFold, ChatGPT, agentes e dois Prêmios Nobel ligados à IA.</li>
+        <li>IA ⊃ aprendizado de máquina ⊃ aprendizado profundo ⊃ IA generativa ⊃ modelos de linguagem. <b>Forno e manutenção usam as camadas de fora.</b></li>
+        <li><b>O que levou 60 anos para amadurecer agora muda a cada 6 meses.</b></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <span class="act">Ato 2 · Onde estamos</span>
+      <h2>A IA já está dentro das empresas</h2>
+      <ul>
+        <li><b>88%</b> das organizações usam IA em ao menos uma função (Stanford AI Index 2026); <b>57,5%</b> entre as indústrias brasileiras com 500+ empregados.</li>
+        <li>De <b>responder</b> (chatbot) para <b>sugerir</b> (copiloto) e <b>executar</b> (agente, com aprovação humana).</li>
+        <li>Microsoft Copilot em empresas: <b>Vibra</b> +55% de produtividade nas atividades priorizadas; <b>Kohler</b> 98% de adoção em 6 semanas; <b>Localiza</b> 8,3 h por mês por colaborador; <b>Tecban</b> até 35% de produtividade.</li>
+        <li>Indústria: caminhões autônomos com +11% de produtividade (Vale); IA no controle do forno de cimento com −4,1% de combustível (Heidelberg).</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <span class="act">Ato 3 · Como fazemos</span>
+      <h2>Método primeiro, tecnologia depois</h2>
+      <ul class="steps"><li>Problema</li><li>Modelagem</li><li>Especificação</li><li>Construção com IA</li><li>Teste e revisão humana</li><li>Implantação</li><li>Melhoria contínua</li></ul>
+      <ul>
+        <li>VSM, 5S e Ishikawa antes do código: a IA acelera um passo; os outros seis são método.</li>
+        <li><b>Instituto SENAI de Tecnologia:</b> nove competências (robôs, realidade aumentada, simulação, integração, redes 5G e IoT, cibersegurança, nuvem, gêmeos digitais, IA) e frentes de pesquisa em IA industrial, visão computacional, IA física, edge AI e robótica.</li>
+        <li>Quatro projetos de P&amp;D, do dado à planta: estimativa de perda de solo com aprendizado profundo, resfriamento guiado por visão computacional, medição de área de placas de MDF e detecção de EPIs.</li>
+        <li><b>Funciona:</b> especificar bem, ciclos curtos, revisar tudo. <b>Não funciona:</b> pedir sem contexto, confiar sem testar, automatizar desperdício.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <span class="act">Ato 4 · O que muda para a liderança</span>
+      <h2>A distância entre quem faz e quem espera aumenta</h2>
+      <ul>
+        <li>Só <b>5%</b> das empresas geram valor com IA em escala; <b>60%</b> ainda não geram valor relevante (BCG, 2025).</li>
+        <li><b>75%</b> dos profissionais do conhecimento já usam IA no trabalho, e 78% deles levam a própria ferramenta (Microsoft e LinkedIn, 2024).</li>
+        <li>Viradas de chave: de projeto de TI para jeito de trabalhar; de proibir para governar; de errar é falha para errar pequeno, cedo e com métrica; <b>o líder usa primeiro</b>.</li>
+        <li>Oportunidades: forno (manutenção preditiva, combustível, controle avançado, visão), descarbonização medida com dados, apoio técnico-comercial e memória técnica. <span class="hyp">Hipóteses do palestrante, a validar.</span></li>
+        <li>Quatro alavancas: pessoas especializadas, <b>times multidisciplinares</b> liderados pelo dono do processo, tecnologia (comprar o que é commodity, construir o diferencial) e infraestrutura de dados.</li>
+      </ul>
+    </section>
+
+    <section class="card full">
+      <span class="act">Para continuar aprendendo</span>
+      <ul>
+        <li><b>Pouco tempo:</b> IA em 6 minutos · <b>Gestão, em português:</b> IA: Modo de Usar (InvestNews) · <b>Base sólida:</b> MIT OpenCourseWare e Stanford Online · <b>Prática:</b> DeepLearning.AI · <b>Visão:</b> The Age of A.I. (YouTube Originals)</li>
+      </ul>
+      <div class="contact">
+        <p>Contato: <a href="mailto:lfigueiredo@findes.org.br">lfigueiredo@findes.org.br</a></p>
+        <p><a href="../">Ver outros projetos no portfólio →</a></p>
+      </div>
+    </section>
+  </div>
+
+  <p class="sources"><b>Fontes:</b> UBS/Similarweb via Reuters (2023); Epoch AI (2026); Stanford HAI, AI Index 2026; IBGE, Pintec Semestral 2024; Microsoft, estudos de caso e notícias (2025–2026); Vale (2021); Cambridge Enterprise e World Cement (2024); BCG, The Widening AI Value Gap (2025) e regra 10-20-70; Microsoft e LinkedIn, Work Trend Index 2024; Instituto SENAI de Tecnologia, material institucional de P&amp;D. Os números de empresas são divulgados pelas próprias empresas ou fornecedores.</p>
+</div>
+</body>
+</html>
